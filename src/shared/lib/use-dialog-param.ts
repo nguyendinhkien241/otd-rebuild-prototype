@@ -4,7 +4,7 @@ import { usePathname, useRouter, useSearchParams } from "next/navigation";
 
 /** Open state of a dialog addressable as `?dialog=<slug>`:
  *  `const d = useDialogParam("case-create")` then `<FormDialog isOpen={d.isOpen} onOpenChange={d.onOpenChange} …>`
- *  and `<Button onPress={d.open}>`. Wrap the page in <Suspense> if it is statically rendered. */
+ *  and `<Button onPress={d.open}>`. The app shell already wraps every page in <Suspense> (useSearchParams). */
 export function useDialogParam(slug: string) {
 	const router = useRouter();
 	const pathname = usePathname() ?? "/";

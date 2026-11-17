@@ -145,6 +145,9 @@ Lưu ý cho builder:
 - Trang: gốc là `<PageBody data-testid="page-<slug>">` (lề 32px), không render `<main>` (shell đã có). Trang danh sách: `<PageBody fill>` + DataTable `fillHeight`. `FormFooter` nhận thêm `placement` ("page" dính đáy, "dialog").
 - Phiên: `useSession()` đọc `sessionStorage["otd-session"]` (`SESSION_KEY`); ghi một `SessionUser` vai ROLE-STAFF vào khoá đó rồi tải lại trang là đổi vai khi kiểm. `ROLE_LABEL` cho chữ "Admin"/"Staff". Đăng xuất về `/login` (route trần, `BARE_ROUTES` trong `src/app/nav.ts`, module firm-setup dựng).
 - `useEntityStore(store)` trả mảng bản ghi; ghi qua `store.create/update/remove`.
+- `AppShell` bọc vùng trang trong đúng một `<Suspense>`: trang dùng `useDialogParam`/`useEditParam` (đọc `useSearchParams`) không tự thêm Suspense.
+- `ConfirmDialog` đặt focus đầu ở Cancel cho mọi `tone`: Enter không tự xác nhận thao tác phá dữ liệu.
+- `DataTable` về trang 1 khi tập hàng đổi (lọc, tab) hoặc chữ tìm đổi; đổi sắp xếp giữ trang hiện tại.
 - Sau khi sửa file nền, khởi động lại dev server (Next có thể phục vụ SSR cũ, gây hydration mismatch). Máy hết giới hạn file watcher: chạy dev với `WATCHPACK_POLLING=true`.
 
 ## 7. Cấm

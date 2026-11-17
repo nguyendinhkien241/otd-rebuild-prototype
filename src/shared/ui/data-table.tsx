@@ -13,7 +13,6 @@ import {
 	type CSSProperties,
 	isValidElement,
 	type ReactNode,
-	useEffect,
 	useState,
 } from "react";
 import {
@@ -148,12 +147,14 @@ export function DataTable<T>({
 	const testId = rest["data-testid"];
 	const slug = slugOf(testId);
 	const [page, setPage] = useState(1);
-	const searchValue = search?.value;
-
-	// a new search starts on page 1
-	useEffect(() => {
-		if (searchValue !== undefined) setPage(1);
-	}, [searchValue]);
+	// Back to page 1 when the set of rows changes (filter, tab) or the search text changes; sorting keeps the
+	// same set of rows, so it keeps the page. Adjusted during render (no effect, no flash of the old page).
+	const rowSetKey = `${search?.value ?? ""}\u0000${rows.map(getRowId).sort().join("\u0001")}`;
+	const [lastRowSetKey, setLastRowSetKey] = useState(rowSetKey);
+	if (rowSetKey !== lastRowSetKey) {
+		setLastRowSetKey(rowSetKey);
+		setPage(1);
+	}
 
 	const pageCount = Math.max(1, Math.ceil(rows.length / pageSize));
 	const current = Math.min(page, pageCount);

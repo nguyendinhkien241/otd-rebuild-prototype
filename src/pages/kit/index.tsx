@@ -1,6 +1,5 @@
 "use client";
 
-import { Suspense } from "react";
 import { Link, PageBody, PageHeader } from "@/shared/ui";
 import { KitButtons } from "./buttons";
 import { KitDialogSample } from "./dialog-sample";
@@ -52,11 +51,8 @@ function Kit() {
 	);
 }
 
-/** /_kit: foundation components and screen patterns (not linked from any user page). */
+/** /_kit: foundation components and screen patterns (not linked from any user page).
+ *  The app shell's <Suspense> covers useSearchParams (?edit=1, ?dialog=kit-form). */
 export default function KitPage() {
-	return (
-		<Suspense fallback={null}>
-			<Kit />
-		</Suspense>
-	);
+	return <Kit />;
 }

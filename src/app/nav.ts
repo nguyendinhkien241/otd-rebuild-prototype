@@ -149,7 +149,9 @@ export const NAV: NavItem[] = [
 		label: "Firm Setup",
 		href: "/firm-setup",
 		group: "admin",
-		roles: ADMIN,
+		// both roles (controller ruling R18): rbac lets ROLE-STAFF maintain business catalogs, surcharge table
+		// and court notes; the admin-only pages inside Firm Setup are hidden by the module itself
+		roles: ALL,
 		icon: Building2,
 	},
 ];

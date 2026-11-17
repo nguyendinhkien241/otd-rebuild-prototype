@@ -62,7 +62,9 @@ export function ConfirmDialog({
 							</Heading>
 							<div className="text-body text-fg-2 mt-2">{message}</div>
 							<div className="mt-6 flex justify-end gap-2">
+								{/* focus starts on Cancel for every tone: Enter never confirms a destructive action by accident */}
 								<Button
+									autoFocus
 									data-testid={`${scope}-btn-cancel`}
 									onPress={close}
 									variant="secondary"
@@ -70,7 +72,6 @@ export function ConfirmDialog({
 									Cancel
 								</Button>
 								<Button
-									autoFocus
 									data-testid={`${scope}-btn-confirm`}
 									onPress={() => {
 										onConfirm();
