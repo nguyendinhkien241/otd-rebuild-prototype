@@ -1,3 +1,3 @@
 export default {
-  devIndicators: false,
+	devIndicators: false,
 };

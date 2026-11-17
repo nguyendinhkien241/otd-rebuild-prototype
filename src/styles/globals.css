@@ -1,2 +1,147 @@
 @import "tailwindcss";
 @plugin "tailwindcss-react-aria-components";
+
+/*
+ * OTD v4 tokens (DESIGN.md §3–§4, direction B "Ink Ledger").
+ * Paper white, one zinc family for text, hairlines and quiet surfaces,
+ * ink (near-black) for the single primary action, cobalt only for links,
+ * focus rings and the selected-tab underline. Status colours are desaturated
+ * and carry meaning only. The logo red never appears outside the logo image.
+ */
+
+/* State variants: React Aria data attributes, plus data-force for the /_kit state matrix. */
+@custom-variant is-hover (&:where([data-hovered], [data-force~="hover"]));
+@custom-variant is-focus (&:where([data-focus-visible], [data-force~="focus"]));
+@custom-variant is-focus-within (
+	&:where([data-focus-within], [data-force~="focus"])
+);
+@custom-variant is-pressed (&:where([data-pressed], [data-force~="pressed"]));
+
+@theme inline {
+	--font-sans: var(--font-geist), ui-sans-serif, system-ui, sans-serif;
+	--font-mono:
+		var(--font-geist-mono), ui-monospace, "SFMono-Regular", Menlo, monospace;
+}
+
+@theme {
+	--color-*: initial;
+	--color-white: #ffffff;
+	--color-transparent: transparent;
+	--color-current: currentColor;
+
+	/* Surfaces */
+	--color-paper: #ffffff;
+	--color-rail: #fafafa;
+	--color-hover: #f5f5f6;
+	--color-subtle: #efeff1;
+	--color-scrim: #18181b;
+
+	/* Lines */
+	--color-line: #e6e6e9;
+	--color-line-strong: #d4d4d8;
+	--color-line-hover: #a1a1aa;
+
+	/* Text */
+	--color-fg: #18181b;
+	--color-fg-2: #3f3f46;
+	--color-fg-muted: #6b6b75;
+	--color-fg-faint: #a1a1aa;
+
+	/* Ink: the one primary action */
+	--color-ink: #18181b;
+	--color-ink-hover: #2e2e33;
+	--color-ink-pressed: #000000;
+	--color-on-ink: #fafafa;
+	--color-on-ink-muted: #b4b4bc;
+
+	/* Cobalt: links, focus, selected tab underline. Nothing else. */
+	--color-accent: #2f5bd3;
+	--color-accent-hover: #2349b4;
+
+	/* Status (desaturated, meaning only) */
+	--color-open: #2d6a4f;
+	--color-open-bg: #eef5f1;
+	--color-open-line: #cfe2d7;
+	--color-closed: #52525b;
+	--color-closed-bg: #f2f2f3;
+	--color-closed-line: #dedee2;
+	--color-danger: #a8362f;
+	--color-danger-hover: #8f2c26;
+	--color-danger-bg: #fbf3f2;
+	--color-danger-line: #ecd2cf;
+	--color-warning: #7a5810;
+	--color-warning-bg: #fbf7ea;
+	--color-warning-line: #eadfbd;
+
+	/* Type scale. Body is 14px; 13px (caption) only for column headers, field labels and help text. */
+	--text-*: initial;
+	--text-caption: 0.8125rem;
+	--text-caption--line-height: 1.125rem;
+	--text-body: 0.875rem;
+	--text-body--line-height: 1.25rem;
+	--text-lead: 0.9375rem;
+	--text-lead--line-height: 1.375rem;
+	--text-heading: 1.125rem;
+	--text-heading--line-height: 1.5rem;
+	--text-heading--letter-spacing: -0.01em;
+	--text-title: 1.5rem;
+	--text-title--line-height: 2rem;
+	--text-title--letter-spacing: -0.02em;
+	--text-metric: 1.875rem;
+	--text-metric--line-height: 2.25rem;
+	--text-metric--letter-spacing: -0.025em;
+	--text-display: 2.25rem;
+	--text-display--line-height: 2.5rem;
+	--text-display--letter-spacing: -0.03em;
+
+	/* Shape: 6px for controls and surfaces, 4px for badges and list options */
+	--radius-*: initial;
+	--radius-control: 6px;
+	--radius-surface: 6px;
+	--radius-badge: 4px;
+	--radius-full: 9999px;
+
+	/* Elevation: only popovers, dialogs and toasts. Tinted to zinc, never pure black. */
+	--shadow-*: initial;
+	--shadow-popover:
+		0 8px 24px -8px rgb(24 24 27 / 0.18), 0 1px 3px rgb(24 24 27 / 0.08);
+	--shadow-dialog:
+		0 24px 56px -16px rgb(24 24 27 / 0.28), 0 2px 8px -2px rgb(24 24 27 / 0.1);
+
+	/* Layout */
+	--spacing-sidebar: 17rem;
+	--spacing-header: 3.5rem;
+	--spacing-row: 2.5rem;
+	--spacing-control: 2.25rem;
+	--spacing-menu-item: 2rem;
+	--spacing-page: 2rem;
+}
+
+@layer base {
+	html {
+		-webkit-font-smoothing: antialiased;
+		-moz-osx-font-smoothing: grayscale;
+		text-rendering: optimizeLegibility;
+	}
+	body {
+		background: var(--color-paper);
+		color: var(--color-fg);
+		font-family: var(--font-sans);
+		font-size: var(--text-body);
+		line-height: var(--text-body--line-height);
+	}
+	::selection {
+		background: color-mix(in oklab, var(--color-accent) 18%, transparent);
+	}
+}
+
+@media (prefers-reduced-motion: reduce) {
+	*,
+	*::before,
+	*::after {
+		/* biome-ignore lint/complexity/noImportantStyles: reduced motion must beat every component transition */
+		animation-duration: 0.01ms !important;
+		/* biome-ignore lint/complexity/noImportantStyles: reduced motion must beat every component transition */
+		transition-duration: 0.01ms !important;
+	}
+}
