@@ -1,0 +1,22 @@
+<!doctype html><html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Chọn hướng giao diện</title><style>
+:root{--bg:#f6f6f4;--fg:#1c1c1a;--muted:#6b6a66;--line:#dddcd8;--card:#fff}
+@media (prefers-color-scheme: dark){:root{--bg:#161615;--fg:#ecebe8;--muted:#a3a29d;--line:#353431;--card:#1f1f1d}}
+body{margin:0;background:var(--bg);color:var(--fg);font:15px/1.5 system-ui,sans-serif}
+main{padding:16px;max-width:2000px;margin:0 auto}section{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:14px;margin-bottom:18px}
+.row{display:grid;grid-template-columns:repeat(var(--n),minmax(0,1fr));gap:14px}img{width:100%;border:1px solid var(--line);border-radius:4px;background:#fff}
+figcaption{font-weight:600}.vote{margin-top:8px;display:flex;gap:14px;flex-wrap:wrap}textarea{width:100%;min-height:120px;font:13px ui-monospace,monospace}
+@media (max-width:800px){.row{grid-template-columns:1fr}}</style></head><body><main>
+<h1>Chọn hướng giao diện</h1><p>Mỗi hàng là một màn, mỗi cột một hướng. Chọn hướng tốt nhất từng màn, ghi ý trộn (vd "màu của A, mật độ của B") rồi chép ô cuối gửi lại.</p>
+<section><h2>detail</h2><div class="row" style="--n:3"><figure><figcaption>A</figcaption><img loading="lazy" src="A/shots/detail.png"></figure><figure><figcaption>B</figcaption><img loading="lazy" src="B/shots/detail.png"></figure><figure><figcaption>C</figcaption><img loading="lazy" src="C/shots/detail.png"></figure></div><div class="vote"><label><input type="radio" name="detail" value="A"> A</label><label><input type="radio" name="detail" value="B"> B</label><label><input type="radio" name="detail" value="C"> C</label></div></section>
+<section><h2>form-errors</h2><div class="row" style="--n:3"><figure><figcaption>A</figcaption><img loading="lazy" src="A/shots/form-errors.png"></figure><figure><figcaption>B</figcaption><img loading="lazy" src="B/shots/form-errors.png"></figure><figure><figcaption>C</figcaption><img loading="lazy" src="C/shots/form-errors.png"></figure></div><div class="vote"><label><input type="radio" name="form-errors" value="A"> A</label><label><input type="radio" name="form-errors" value="B"> B</label><label><input type="radio" name="form-errors" value="C"> C</label></div></section>
+<section><h2>form</h2><div class="row" style="--n:3"><figure><figcaption>A</figcaption><img loading="lazy" src="A/shots/form.png"></figure><figure><figcaption>B</figcaption><img loading="lazy" src="B/shots/form.png"></figure><figure><figcaption>C</figcaption><img loading="lazy" src="C/shots/form.png"></figure></div><div class="vote"><label><input type="radio" name="form" value="A"> A</label><label><input type="radio" name="form" value="B"> B</label><label><input type="radio" name="form" value="C"> C</label></div></section>
+<section><h2>kit</h2><div class="row" style="--n:3"><figure><figcaption>A</figcaption><img loading="lazy" src="A/shots/kit.png"></figure><figure><figcaption>B</figcaption><img loading="lazy" src="B/shots/kit.png"></figure><figure><figcaption>C</figcaption><img loading="lazy" src="C/shots/kit.png"></figure></div><div class="vote"><label><input type="radio" name="kit" value="A"> A</label><label><input type="radio" name="kit" value="B"> B</label><label><input type="radio" name="kit" value="C"> C</label></div></section>
+<section><h2>list</h2><div class="row" style="--n:3"><figure><figcaption>A</figcaption><img loading="lazy" src="A/shots/list.png"></figure><figure><figcaption>B</figcaption><img loading="lazy" src="B/shots/list.png"></figure><figure><figcaption>C</figcaption><img loading="lazy" src="C/shots/list.png"></figure></div><div class="vote"><label><input type="radio" name="list" value="A"> A</label><label><input type="radio" name="list" value="B"> B</label><label><input type="radio" name="list" value="C"> C</label></div></section>
+<section><h2>Ý trộn</h2><textarea id="mix"></textarea><h2>Tổng kết</h2><textarea id="sum" readonly></textarea></section>
+</main><script>
+const shots = ["detail", "form-errors", "form", "kit", "list"]; const v = {};
+function r(){document.getElementById('sum').value = shots.map(s => s + ': ' + (v[s] || '-')).join('\n') + '\ntrộn: ' + document.getElementById('mix').value;}
+document.addEventListener('change', e => { if (e.target.type === 'radio') { v[e.target.name] = e.target.value; r(); } });
+document.getElementById('mix').addEventListener('input', r); r();
+</script></body></html>

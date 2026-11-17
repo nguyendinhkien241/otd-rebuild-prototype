@@ -1,0 +1,8 @@
+# Khảo sát giao diện: chỉ giữ ảnh, ghi chú của từng hướng và trang so sánh.
+/*
+!/.gitignore
+!/index.html
+!/*/
+/*/*
+!/*/shots/
+!/*/NOTES.md
