@@ -204,3 +204,4 @@ Lưu ý cho builder:
 ```
 
 <!-- FOUNDATION-CONFIRMED: 2026-11-18 người dùng (◆B plan 3) @7f755cd -->
+<!-- FOUNDATION-CONFIRMED: 2026-11-18 người dùng (◆C plan 3, Đợt 0) @ffa88df -->
