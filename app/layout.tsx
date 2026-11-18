@@ -16,7 +16,6 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
-	title: "OTD",
 	icons: { icon: "/favicon.png" },
 };
 

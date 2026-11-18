@@ -9,7 +9,7 @@ export function Providers({ children }: { children: ReactNode }) {
 	const router = useRouter();
 	return (
 		<RouterProvider navigate={(href) => router.push(href)}>
-			<I18nProvider locale="en-CA">
+			<I18nProvider locale="en-US">
 				{children}
 				<ToastRegionHost />
 			</I18nProvider>

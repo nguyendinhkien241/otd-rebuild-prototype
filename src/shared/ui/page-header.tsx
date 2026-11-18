@@ -1,7 +1,7 @@
 "use client";
 
 import { Ellipsis } from "lucide-react";
-import type { ReactNode } from "react";
+import { type ReactNode, useEffect, useRef, useState } from "react";
 import { cn } from "@/shared/lib/cn";
 import { Breadcrumbs, type Crumb } from "./breadcrumbs";
 import { IconButton } from "./icon-button";
@@ -57,17 +57,35 @@ export function PageHeader({
 	children,
 	className,
 }: PageHeaderProps) {
+	// Browser tab and history show the page: "<title> · OTD" (title may hold <Mono>, so read its text).
+	// Rendered as a React <title> (hoisted to <head>), so Next's streamed metadata title does not overwrite it.
+	const titleRef = useRef<HTMLHeadingElement>(null);
+	const [docTitle, setDocTitle] = useState("");
+	useEffect(() => {
+		// Join the title's parts with spaces (e.g. <Mono>24117</Mono> + name sit side by side without one).
+		const parts = Array.from(titleRef.current?.childNodes ?? []).map((n) =>
+			(n.textContent ?? "").trim(),
+		);
+		const text = parts.filter(Boolean).join(" ");
+		setDocTitle((prev) => (prev === text ? prev : text));
+	});
 	const shownSecondary = (secondary ?? []).slice(0, 2);
 	const hasActions =
 		Boolean(primary) || shownSecondary.length > 0 || (more?.length ?? 0) > 0;
 	return (
 		<header className={cn("pt-6 pb-6", className)}>
+			{docTitle ? <title>{`${docTitle} · OTD`}</title> : null}
 			<div className="flex h-5 items-center">
 				{breadcrumbs?.length ? <Breadcrumbs items={breadcrumbs} /> : null}
 			</div>
 			<div className="min-h-control mt-2 flex items-center justify-between gap-6">
 				<div className="flex min-w-0 items-center gap-3">
-					<h1 className="text-fg text-title truncate font-semibold">{title}</h1>
+					<h1
+						className="text-fg text-title truncate font-semibold"
+						ref={titleRef}
+					>
+						{title}
+					</h1>
 					{status ? (
 						<div className="flex shrink-0 items-center">{status}</div>
 					) : null}

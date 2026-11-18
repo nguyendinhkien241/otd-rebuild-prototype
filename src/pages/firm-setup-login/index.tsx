@@ -179,6 +179,7 @@ export default function FirmSetupLoginPage() {
 			className="bg-paper flex min-h-screen items-start justify-center px-4 pt-[20vh]"
 			data-testid="page-firm-setup-login"
 		>
+			<title>Sign in · OTD</title>
 			<div className="flex w-96 max-w-full flex-col gap-6">
 				{/* biome-ignore lint/performance/noImgElement: static logo */}
 				<img

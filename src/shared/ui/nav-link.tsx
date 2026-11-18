@@ -29,7 +29,7 @@ export function NavLink({
 				"h-menu-item rounded-control text-body text-fg-2 flex items-center gap-2.5 px-2.5 transition-colors outline-none",
 				"is-hover:bg-hover is-hover:text-fg",
 				"is-focus:outline-2 is-focus:outline-accent is-focus:-outline-offset-2",
-				isCurrent && "bg-subtle text-fg is-hover:bg-subtle font-medium",
+				isCurrent && "bg-subtle text-fg is-hover:bg-subtle",
 			)}
 			data-force={forceState}
 			data-testid={rest["data-testid"]}
