@@ -164,3 +164,5 @@ Lưu ý cho builder:
 
 ```lint
 ```
+
+<!-- FOUNDATION-CONFIRMED: 2026-11-18 người dùng (◆B plan 3) @7f755cd -->
