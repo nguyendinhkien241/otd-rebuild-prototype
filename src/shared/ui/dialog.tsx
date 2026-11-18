@@ -17,7 +17,12 @@ export const overlayClass =
 export const dialogSurface =
 	"flex max-h-[88vh] flex-col rounded-surface border border-line bg-paper shadow-dialog outline-none";
 
-const widths = { sm: "max-w-md", md: "max-w-lg", lg: "max-w-3xl" } as const;
+const widths = {
+	sm: "max-w-md",
+	md: "max-w-lg",
+	lg: "max-w-3xl",
+	xl: "max-w-6xl",
+} as const;
 
 export interface DialogProps {
 	/** `dlg-<slug>` on the dialog. Wrap the body in `<div data-testid="page-<slug>">` (DialogBody does). */
@@ -26,7 +31,8 @@ export interface DialogProps {
 	isOpen: boolean;
 	onOpenChange: (open: boolean) => void;
 	children: ReactNode;
-	size?: "sm" | "md" | "lg";
+	/** xl: wide read-only tables (HistoryDialog). */
+	size?: "sm" | "md" | "lg" | "xl";
 	/** Backdrop click closes (default false: long forms are not lost by a stray click). Esc always closes. */
 	isDismissable?: boolean;
 	/** Always `dlg-<slug>` (the default). Module code writes it out: check's static lint looks for it on the tag. */

@@ -59,14 +59,17 @@ export function MultiSelect({
 				data-testid={testId}
 			>
 				<SelectValue className="data-[placeholder]:text-fg-muted min-w-0 flex-1 truncate">
-					{({ selectedItems, isPlaceholder }) =>
-						isPlaceholder
-							? placeholder
-							: selectedItems
-									.filter((o): o is SelectOption => o !== null)
-									.map((o) => o.label)
-									.join(", ")
-					}
+					{({ isPlaceholder, state }) => {
+						if (isPlaceholder) return placeholder;
+						// Labels from the live selection (selectedItems carries no value when the list is closed)
+						const keys = new Set(
+							[...state.selectionManager.selectedKeys].map(String),
+						);
+						return options
+							.filter((o) => keys.has(String(o.id)))
+							.map((o) => o.label)
+							.join(", ");
+					}}
 				</SelectValue>
 				<ChevronDown
 					aria-hidden="true"

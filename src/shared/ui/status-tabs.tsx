@@ -47,6 +47,8 @@ export function StatusTabs({
 				{items.map((t) => (
 					<RACTab
 						aria-describedby={`${base}-${t.id}`}
+						// name = label only (the count is described, not named): check finds tabs with get_by_label(label, exact)
+						aria-label={t.label}
 						className={tabClass}
 						data-testid={`${testId}-${t.id}`}
 						id={t.id}

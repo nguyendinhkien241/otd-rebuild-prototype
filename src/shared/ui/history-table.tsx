@@ -26,17 +26,18 @@ const COLUMNS: (Column<HistoryRow> & { key?: OptionalKey })[] = [
 	{
 		id: "date",
 		name: "Date",
-		width: 200,
+		width: 184,
 		isRowHeader: true,
 		render: (r) => formatDateTime(r.date),
 	},
-	{ id: "user", name: "User", width: 168, render: (r) => r.user },
-	{ id: "action", name: "Action", width: 136, render: (r) => r.action },
+	{ id: "user", name: "User", width: 144, render: (r) => r.user },
+	{ id: "action", name: "Action", width: 112, render: (r) => r.action },
 	{
 		id: "field",
 		key: "field",
 		name: "Field",
-		width: 160,
+		width: 144,
+		wrap: true,
 		render: (r) => r.field ?? "",
 	},
 	{
@@ -112,7 +113,7 @@ export function HistoryDialog({
 			data-testid={`dlg-${slug}`}
 			isOpen={isOpen}
 			onOpenChange={onOpenChange}
-			size="lg"
+			size="xl"
 			slug={slug}
 			title={title}
 		>
