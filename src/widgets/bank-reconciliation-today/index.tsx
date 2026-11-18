@@ -1,0 +1,62 @@
+"use client";
+
+import { useMemo } from "react";
+import { useBankAccounts } from "@/entities/bank-account";
+import { useBankAccountReconcileds } from "@/entities/bank-account-reconciled";
+import { useBankTypes } from "@/entities/bank-type";
+import { localDate } from "@/shared/lib/format";
+import { formatMonth, monthsToReconcile } from "@/shared/lib/reconcile";
+import { Link, TodayCard, TodayLine } from "@/shared/ui";
+
+/** Home block "Months to reconcile" (REQ-BNK-01, BR-BNK-04, BR-BNK-05, BR-BNK-19): trust accounts whose next month has
+ *  ended without being reconciled, oldest month first; the link opens the reconciliation page. */
+export function MonthsToReconcileToday() {
+	const accounts = useBankAccounts();
+	const types = useBankTypes();
+	const closed = useBankAccountReconcileds();
+	const rows = useMemo(() => {
+		const trust = new Set(
+			types.filter((t) => t.SystemCode === "trust").map((t) => t.id),
+		);
+		return monthsToReconcile(
+			accounts.filter((a) => trust.has(a.fkBankTypeID)),
+			closed,
+			localDate(),
+		);
+	}, [accounts, types, closed]);
+	const href =
+		rows.length === 1 && rows[0]
+			? `/bank-reconciliation?account=${rows[0].account.id}`
+			: "/bank-reconciliation";
+
+	return (
+		<TodayCard
+			count={rows.length}
+			data-testid="card-months-to-reconcile"
+			href={href}
+			linkLabel="Open reconciliation"
+			title="Months to reconcile"
+			tone={rows.length > 0 ? "warning" : "default"}
+		>
+			{rows.length === 0 ? (
+				<TodayLine>Every trust account is up to date.</TodayLine>
+			) : (
+				rows.slice(0, 5).map(({ account, month }) => (
+					<TodayLine key={account.id}>
+						<Link
+							className="flex w-full items-center justify-between gap-4"
+							data-testid={`card-months-to-reconcile-row-${account.id}`}
+							href={`/bank-reconciliation?account=${account.id}&month=${month}`}
+							tone="plain"
+						>
+							<span className="truncate">{account.AccountName}</span>
+							<span className="text-fg-muted shrink-0 tabular-nums">
+								{formatMonth(month)}
+							</span>
+						</Link>
+					</TodayLine>
+				))
+			)}
+		</TodayCard>
+	);
+}
