@@ -44,7 +44,7 @@ Ghi chú: Vai trò: ROLE-STAFF và ROLE-ADMIN: danh mục nghiệp vụ (`catalo
 
 ## Module clients
 
-<!-- MODULE-FP: clients=a06c6658655d -->
+<!-- MODULE-FP: clients=beac019c553c -->
 | Route | Trang | Nguồn màn | REQ thể hiện | MSG |
 |---|---|---|---|---|
 | /clients | page-clients-list | SCR-CLI-07 | REQ-CLI-03 | MSG_CLI_C01, MSG_CLI_I02 |
@@ -66,7 +66,7 @@ Ghi chú: Vai trò: chỉ ROLE-ADMIN: `/clients/deleted`, báo cáo REQ-CLI-14, 
 
 ## Module cases
 
-<!-- MODULE-FP: cases=b7e71f5d3324 -->
+<!-- MODULE-FP: cases=479a8a458d73 -->
 | Route | Trang | Nguồn màn | REQ thể hiện | MSG |
 |---|---|---|---|---|
 | /cases | page-cases-list | SCR-CASE-15 | REQ-CASE-17, REQ-CASE-06 | MSG_CASE_C08, MSG_CASE_C09 |
@@ -97,7 +97,7 @@ Ghi chú: MSG_TSK_E09, MSG_TSK_I01, MSG_TSK_I02 và REQ-TSK-06 hiện ở nút I
 
 ## Module disclosure
 
-<!-- MODULE-FP: disclosure=f107cfd2d0d8 -->
+<!-- MODULE-FP: disclosure=ef660c47a396 -->
 | Route | Trang | Nguồn màn | REQ thể hiện | MSG |
 |---|---|---|---|---|
 | /disclosure | page-disclosure-list | SCR-DISC-09 | REQ-DISC-06, REQ-DISC-12, REQ-DISC-17, REQ-DISC-18 | MSG_DISC_C06, MSG_DISC_C07, MSG_DISC_E06, MSG_DISC_E13, MSG_DISC_E15, MSG_DISC_E16, MSG_GLOBAL_E13, MSG_GLOBAL_E14, MSG_GLOBAL_E18 |
@@ -118,7 +118,7 @@ Ghi chú: Đích liên kết: nút Mở ticket của `/disclosure/overdue` (SCR-
 
 ## Module tasks
 
-<!-- MODULE-FP: tasks=05041bcf3385 -->
+<!-- MODULE-FP: tasks=13b406c7f33b -->
 | Route | Trang | Nguồn màn | REQ thể hiện | MSG |
 |---|---|---|---|---|
 | /tasks | page-tasks-list | SCR-TSK-04 | REQ-TSK-08, REQ-TSK-04, REQ-TSK-05 | MSG_TSK_C01, MSG_TSK_E04, MSG_TSK_E08, MSG_GLOBAL_E05, MSG_GLOBAL_E14 |
@@ -136,7 +136,7 @@ Ghi chú: MSG_TSK_E09, MSG_TSK_I01, MSG_TSK_I02 (tạo task khởi tạo) hiện
 
 ## Module billing
 
-<!-- MODULE-FP: billing=a7a15d7d5266 -->
+<!-- MODULE-FP: billing=ed884afdf2b5 -->
 | Route | Trang | Nguồn màn | REQ thể hiện | MSG |
 |---|---|---|---|---|
 | /billing | page-billing-invoices | SCR-BIL-06 | REQ-BIL-18 |  |
@@ -160,7 +160,7 @@ Ghi chú: Vai trò: chỉ ROLE-ADMIN: Void Invoice, History, Delete dòng phí v
 
 ## Module payments
 
-<!-- MODULE-FP: payments=4562d5b88d39 -->
+<!-- MODULE-FP: payments=88b7cc7d2a0a -->
 | Route | Trang | Nguồn màn | REQ thể hiện | MSG |
 |---|---|---|---|---|
 | /payments | page-payments-list | SCR-PAY-06 | REQ-PAY-02, REQ-PAY-04, REQ-PAY-11, REQ-PAY-13 | MSG_PAY_E04, MSG_PAY_E13, MSG_PAY_E17, MSG_GLOBAL_E06, MSG_GLOBAL_E07 |
@@ -179,7 +179,7 @@ Ghi chú: Vai trò: ROLE-STAFF và ROLE-ADMIN: `/payments` (xem, mở receipt, s
 
 ## Module trust-accounting
 
-<!-- MODULE-FP: trust-accounting=4d16e584470e -->
+<!-- MODULE-FP: trust-accounting=1c140316d2dd -->
 | Route | Trang | Nguồn màn | REQ thể hiện | MSG |
 |---|---|---|---|---|
 | /trust-accounting | page-trust-accounting-ledger | SCR-TRU-09 | REQ-TRU-03, REQ-TRU-09, REQ-TRU-11, REQ-TRU-12, REQ-TRU-24, REQ-TRU-25 | MSG_TRU_E08, MSG_TRU_E13, MSG_TRU_E14, MSG_TRU_W04, MSG_GLOBAL_E08, MSG_GLOBAL_E13, MSG_GLOBAL_E27, MSG_GLOBAL_W01 |
@@ -201,7 +201,7 @@ Ghi chú: Vai trò: ROLE-STAFF chỉ thấy khoản nhận và receipt của cas
 
 ## Module bank-reconciliation
 
-<!-- MODULE-FP: bank-reconciliation=ae8cf71dde27 -->
+<!-- MODULE-FP: bank-reconciliation=079863d6abac -->
 | Route | Trang | Nguồn màn | REQ thể hiện | MSG |
 |---|---|---|---|---|
 | /bank-reconciliation | page-bank-reconciliation-month | SCR-BNK-01 | REQ-BNK-01, REQ-BNK-02, REQ-BNK-03, REQ-BNK-04, REQ-BNK-05, REQ-BNK-06 | MSG_BNK_E01, MSG_BNK_E02, MSG_BNK_E03, MSG_BNK_E10, MSG_BNK_E11, MSG_BNK_I01, MSG_BNK_W01, MSG_GLOBAL_E07, MSG_GLOBAL_E13, MSG_GLOBAL_E14, MSG_GLOBAL_E22 |
@@ -213,7 +213,7 @@ Ghi chú: `/bank-reconciliation` là SCR-BNK-01 (trang); SCR-BNK-02 là dialog t
 
 ## Module subcontracting
 
-<!-- MODULE-FP: subcontracting=a8b4c97292b6 -->
+<!-- MODULE-FP: subcontracting=4d1c520b0fc0 -->
 | Route | Trang | Nguồn màn | REQ thể hiện | MSG |
 |---|---|---|---|---|
 | /subcontracting | page-subcontracting-list | SCR-SUB-04 | REQ-SUB-14 |  |
