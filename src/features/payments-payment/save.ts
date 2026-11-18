@@ -1,10 +1,10 @@
 import { logAudit } from "@/entities/audit-entry";
+import type { Case } from "@/entities/case";
 import {
-	createClientTrustTransaction,
 	type ClientTrustTransactionCreditCardType,
+	createClientTrustTransaction,
 } from "@/entities/client-trust-transaction";
 import { createClientTrustTransactionTickets } from "@/entities/client-trust-transaction-tickets";
-import type { Case } from "@/entities/case";
 import { type Cost, updateCost } from "@/entities/cost";
 import { createDeposit } from "@/entities/deposit";
 import { createDepositLine } from "@/entities/deposit-line";

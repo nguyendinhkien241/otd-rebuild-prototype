@@ -5,18 +5,18 @@ import { useEffect, useMemo, useRef, useState } from "react";
 import { logAudit } from "@/entities/audit-entry";
 import { useBankAccounts } from "@/entities/bank-account";
 import { useBankTypes } from "@/entities/bank-type";
-import { useInvoices } from "@/entities/invoice";
 import { useBillableItems } from "@/entities/billable-item";
 import { useCases } from "@/entities/case";
 import { useClients } from "@/entities/client";
 import { useClientTrustTransfers } from "@/entities/client-trust-transfer";
 import { updateCost, useCosts } from "@/entities/cost";
+import { useInvoices } from "@/entities/invoice";
 import { useOffices } from "@/entities/office";
 import {
 	createPayment,
 	PaymentBalanceModeLabels,
-	PaymentRefundReasonValues,
 	type PaymentRefundReason,
+	PaymentRefundReasonValues,
 	usePayments,
 } from "@/entities/payment";
 import {
@@ -57,8 +57,8 @@ import {
 	MoneyCell,
 	Mono,
 	NumberField,
-	type Selection,
 	Select,
+	type Selection,
 	TextField,
 	toast,
 } from "@/shared/ui";
@@ -613,7 +613,6 @@ function RefundBody({
 					<FieldSpan span={6}>
 						<ComboBox
 							data-testid={F.ticket}
-							placeholder="Search by offence # or client"
 							isInvalid={invalid(F.ticket)}
 							isRequired
 							label="Offence #"
@@ -622,6 +621,7 @@ function RefundBody({
 								chooseTicket(k);
 							}}
 							options={ticketOptions}
+							placeholder="Search by offence # or client"
 							selectedKey={ticketId}
 						/>
 					</FieldSpan>

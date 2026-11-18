@@ -1,6 +1,6 @@
 export {
-	removeAgent,
 	reissueWorksheet,
+	removeAgent,
 	type SaveLine,
 	savePayments,
 	transferTickets,
@@ -19,6 +19,11 @@ export {
 	stillOwed,
 } from "./model/derive";
 export {
+	type PaymentRow,
+	usePaymentRows,
+	useTicketPayments,
+} from "./model/queries";
+export {
 	buildReport,
 	type IncomingRow,
 	type PaidRow,
@@ -29,11 +34,6 @@ export {
 	type TbpRow,
 	UNASSIGNED,
 } from "./model/report";
-export {
-	type PaymentRow,
-	usePaymentRows,
-	useTicketPayments,
-} from "./model/queries";
 export { PaymentStatusBadge } from "./ui/status-badge";
-export { type Warning, useWarningQueue } from "./ui/warning-queue";
 export { W03Message } from "./ui/w03-message";
+export { useWarningQueue, type Warning } from "./ui/warning-queue";

@@ -402,8 +402,8 @@ function PaymentsBody({
 					<NumberField
 						className="[&>div:first-child]:sr-only"
 						data-testid={fieldOf("amount", l.id)}
-						isInvalid={fieldOf("amount", l.id) in fieldErr}
 						formatOptions={CAD}
+						isInvalid={fieldOf("amount", l.id) in fieldErr}
 						label="Amount"
 						minValue={0}
 						onChange={(v) => {
@@ -425,8 +425,8 @@ function PaymentsBody({
 					<DatePicker
 						className="[&>div:first-child]:sr-only"
 						data-testid={fieldOf("date-paid", l.id)}
-						isInvalid={fieldOf("date-paid", l.id) in fieldErr}
 						incomplete="clear"
+						isInvalid={fieldOf("date-paid", l.id) in fieldErr}
 						label="Date Paid"
 						onChange={(v) => {
 							clearError(fieldOf("date-paid", l.id));

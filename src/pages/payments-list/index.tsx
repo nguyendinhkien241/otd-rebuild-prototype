@@ -6,13 +6,13 @@ import { useMemo, useState } from "react";
 import { historyRows, useAuditEntries } from "@/entities/audit-entry";
 import { useBillableItems } from "@/entities/billable-item";
 import { useCosts } from "@/entities/cost";
-import { usePaymentBillables } from "@/entities/payment-billable";
-import { usePaymentCosts } from "@/entities/payment-cost";
 import {
-	PaymentRecordTypeLabels,
 	type PaymentRecordType,
+	PaymentRecordTypeLabels,
 	usePayments,
 } from "@/entities/payment";
+import { usePaymentBillables } from "@/entities/payment-billable";
+import { usePaymentCosts } from "@/entities/payment-cost";
 import { openSnapshot } from "@/entities/snap-shot";
 import { useTicketBillables } from "@/entities/ticket-billable";
 import { useUsers } from "@/entities/user";
@@ -494,12 +494,12 @@ export default function PaymentsListPage() {
 			/>
 			<ReasonDialog
 				confirmLabel="Void Payment"
+				isOpen={voiding !== null}
 				message={
 					voiding
 						? `${voiding.client} · ${formatMoney(voiding.amount)}`
 						: undefined
 				}
-				isOpen={voiding !== null}
 				notice={
 					voidNotice ? (
 						<Banner data-testid="banner-payments-list-void" tone="warning">

@@ -7,8 +7,8 @@ import { useBankAccounts } from "@/entities/bank-account";
 import { useBankAccountReconcileds } from "@/entities/bank-account-reconciled";
 import { useBankTypes } from "@/entities/bank-type";
 import { useClients } from "@/entities/client";
-import { useClientTrustTransactionStatuses } from "@/entities/client-trust-transaction-status";
 import { useClientTrustTransactions } from "@/entities/client-trust-transaction";
+import { useClientTrustTransactionStatuses } from "@/entities/client-trust-transaction-status";
 import {
 	updateClientTrustTransfer,
 	useClientTrustTransfers,
@@ -17,10 +17,10 @@ import { useClientTrustTransferTypes } from "@/entities/client-trust-transfer-ty
 import { createDeposit } from "@/entities/deposit";
 import { createDepositLine } from "@/entities/deposit-line";
 import { issueNumber } from "@/entities/number-sequence";
+import { useOffices } from "@/entities/office";
 import { updatePayment, usePayments } from "@/entities/payment";
 import { createPaymentCheques } from "@/entities/payment-cheques";
 import { usePaymentTypes } from "@/entities/payment-type";
-import { useOffices } from "@/entities/office";
 import { useProgramSettings } from "@/entities/program-settings";
 import { createSnapShot, openSnapshot } from "@/entities/snap-shot";
 import { useUsers } from "@/entities/user";
@@ -48,8 +48,8 @@ import {
 	type Key,
 	MoneyCell,
 	NumberField,
-	type Selection,
 	Select,
+	type Selection,
 	TextField,
 	toast,
 } from "@/shared/ui";
