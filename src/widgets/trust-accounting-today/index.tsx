@@ -1,0 +1,78 @@
+"use client";
+
+import { useMemo } from "react";
+import { useClients } from "@/entities/client";
+import { useClientTrustTransactions } from "@/entities/client-trust-transaction";
+import { useClientTrustTransactionStatuses } from "@/entities/client-trust-transaction-status";
+import { useClientTrustTransactionTickets } from "@/entities/client-trust-transaction-tickets";
+import { useDepositTrusts } from "@/entities/deposit-trust";
+import { usePaymentTypes } from "@/entities/payment-type";
+import { useProgramSettings } from "@/entities/program-settings";
+import { useTickets } from "@/entities/ticket";
+import { formatMoney, localDate } from "@/shared/lib/format";
+import { msg } from "@/shared/lib/messages";
+import { shortfallTickets, trustBalances } from "@/shared/lib/trust-balance";
+import { Mono, TodayCard, TodayLine } from "@/shared/ui";
+
+/** Home block "Trust shortfalls" (REQ-TRU-12, BR-TRU-04, MSG_GLOBAL_W01): tickets whose trust book balance is
+ *  negative, lowest first; the link opens the Balances tab on "Shortfalls only". */
+export function TrustAccountingTodayShortfalls() {
+	const [settings] = useProgramSettings();
+	const entries = useClientTrustTransactions();
+	const entryTickets = useClientTrustTransactionTickets();
+	const statuses = useClientTrustTransactionStatuses();
+	const paymentTypes = usePaymentTypes();
+	const deposits = useDepositTrusts();
+	const tickets = useTickets();
+	const clients = useClients();
+	const days = settings?.DaysChequeClears ?? 0;
+
+	const rows = useMemo(() => {
+		const balances = trustBalances({
+			entries,
+			entryTickets,
+			statuses,
+			paymentTypes,
+			deposits,
+			daysChequeClears: days,
+			today: localDate(),
+		});
+		return shortfallTickets(balances)
+			.map((id) => ({
+				ticket: tickets.find((t) => t.id === id),
+				book: balances.get(id)?.book ?? 0,
+			}))
+			.filter((r) => r.ticket && !r.ticket.ynDeleted)
+			.sort((a, b) => a.book - b.book);
+	}, [entries, entryTickets, statuses, paymentTypes, deposits, days, tickets]);
+
+	return (
+		<TodayCard
+			count={rows.length}
+			data-testid="card-trust-shortfalls"
+			href="/trust-accounting?tab=balances&shortfalls=1"
+			linkLabel="Open balances"
+			title="Trust shortfalls"
+			tone={rows.length > 0 ? "danger" : "default"}
+		>
+			<p className="text-caption text-fg-muted mb-2">{msg("MSG_GLOBAL_W01")}</p>
+			{rows.length === 0 ? (
+				<TodayLine>No ticket is in shortfall.</TodayLine>
+			) : (
+				rows.slice(0, 4).map(({ ticket, book }) => {
+					const client = clients.find((c) => c.id === ticket?.fkClientID);
+					const name = client
+						? client.FirstName
+							? `${client.Lastname}, ${client.FirstName}`
+							: client.Lastname
+						: "";
+					return (
+						<TodayLine aside={formatMoney(book)} key={ticket?.id}>
+							<Mono>{ticket?.POT}</Mono> · {name}
+						</TodayLine>
+					);
+				})
+			)}
+		</TodayCard>
+	);
+}
