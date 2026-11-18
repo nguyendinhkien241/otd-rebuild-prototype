@@ -1,4 +1,6 @@
 import type { ComponentType } from "react";
+import { CasesSearchGroup, TicketsSearchGroup } from "@/widgets/cases-search";
+import { ClientsSearchGroup } from "@/widgets/clients-search";
 
 /** One group of the global search (DESIGN.md §5 App shell; `specs/overview.md` §Ô tìm toàn cục).
  *  `Group` renders its results for `query` with <SearchResultList items onNavigate data-testid="search-<id>">,
@@ -12,4 +14,8 @@ export interface SearchGroup {
 }
 
 /** Filled by the modules that own the groups (clients: "Clients"; cases: "Cases", "Tickets"). */
-export const SEARCH_GROUPS: SearchGroup[] = [];
+export const SEARCH_GROUPS: SearchGroup[] = [
+	{ id: "clients", label: "Clients", Group: ClientsSearchGroup },
+	{ id: "cases", label: "Cases", Group: CasesSearchGroup },
+	{ id: "tickets", label: "Tickets", Group: TicketsSearchGroup },
+];
