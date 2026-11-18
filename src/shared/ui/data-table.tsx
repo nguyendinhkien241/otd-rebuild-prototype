@@ -46,6 +46,8 @@ export interface Column<T> {
 	allowsSorting?: boolean;
 	/** Let long text wrap (the row grows past 40px) instead of cutting it with "…". */
 	wrap?: boolean;
+	/** Let a long header wrap to two lines instead of cutting it with "…" (many narrow money columns). */
+	headerWrap?: boolean;
 	render: (row: T) => ReactNode;
 }
 
@@ -271,7 +273,10 @@ export function DataTable<T>({
 							<RACColumn
 								allowsSorting={c.allowsSorting}
 								className={cn(
-									"group border-line bg-paper text-caption text-fg-muted h-10 border-b px-3 font-medium whitespace-nowrap outline-none",
+									"group border-line bg-paper text-caption text-fg-muted border-b px-3 font-medium outline-none",
+									c.headerWrap
+										? "h-10 py-1.5 leading-tight"
+										: "h-10 whitespace-nowrap",
 									edge,
 									c.align === "right" ? "text-right" : "text-left",
 									c.allowsSorting && "data-[hovered]:text-fg cursor-default",
@@ -290,7 +295,11 @@ export function DataTable<T>({
 											c.align === "right" && "flex-row-reverse",
 										)}
 									>
-										<span className="truncate">{c.name}</span>
+										<span
+											className={c.headerWrap ? "line-clamp-2" : "truncate"}
+										>
+											{c.name}
+										</span>
 										{sortDirection === "ascending" ? (
 											<ArrowUp
 												aria-hidden="true"

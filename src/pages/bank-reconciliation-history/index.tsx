@@ -198,6 +198,7 @@ export default function BankReconciliationHistoryPage() {
 		{
 			id: "balance",
 			name: "Balance on Statement",
+			headerWrap: true,
 			width: 146,
 			align: "right",
 			render: (r) => <MoneyCell value={r.BalanceOnStatement} />,
@@ -205,6 +206,7 @@ export default function BankReconciliationHistoryPage() {
 		{
 			id: "cheques",
 			name: "Outstanding Cheques",
+			headerWrap: true,
 			width: 140,
 			align: "right",
 			render: (r) => <MoneyCell value={r.OutstandingCheques} />,
@@ -212,6 +214,7 @@ export default function BankReconciliationHistoryPage() {
 		{
 			id: "deposits",
 			name: "Outstanding Deposits",
+			headerWrap: true,
 			width: 140,
 			align: "right",
 			render: (r) => <MoneyCell value={r.OutstandingDeposits} />,
@@ -219,6 +222,7 @@ export default function BankReconciliationHistoryPage() {
 		{
 			id: "errors",
 			name: "Bank Errors",
+			headerWrap: true,
 			width: 100,
 			align: "right",
 			render: (r) => <MoneyCell value={r.BankErrors} />,
@@ -226,6 +230,7 @@ export default function BankReconciliationHistoryPage() {
 		{
 			id: "reconciled",
 			name: "Reconciled Balance",
+			headerWrap: true,
 			width: 136,
 			align: "right",
 			render: (r) => <MoneyCell value={r.ReconciledBalance} />,
@@ -233,6 +238,7 @@ export default function BankReconciliationHistoryPage() {
 		{
 			id: "liabilities",
 			name: "Trust Liabilities",
+			headerWrap: true,
 			width: 112,
 			align: "right",
 			render: (r) => <MoneyCell value={r.TrustLiabilities} />,
