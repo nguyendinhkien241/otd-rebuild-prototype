@@ -29,7 +29,7 @@ function add(tone: ToastTone, title: string, description?: string) {
 	);
 }
 
-/** Transient message, bottom right. Text through msg("MSG_…") where the spec has one.
+/** Transient message, bottom right, raised above a sticky FormFooter. Text through msg("MSG_…") where the spec has one.
  *  `toast.success("Case 24238 created")`. */
 export const toast = {
 	success: (title: string, description?: string) =>
@@ -80,7 +80,7 @@ export const toastClass =
 export function ToastRegionHost() {
 	return (
 		<ToastRegion
-			className="fixed right-6 bottom-6 z-50 flex flex-col gap-2 outline-none"
+			className="fixed right-6 bottom-24 z-50 flex flex-col gap-2 outline-none"
 			queue={queue}
 		>
 			{({ toast: t }) => (
