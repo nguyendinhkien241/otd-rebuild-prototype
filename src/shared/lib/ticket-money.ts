@@ -95,12 +95,13 @@ function sum<T>(rows: readonly T[], of: (row: T) => number): number {
 
 // ── One line ──────────────────────────────────────────────────────────────────────────────────────
 
-/** Tax of a fee line: round(round(Rate × Qty) × taxPercent / 100), half to even (BR-BIL-03, CBR-14). */
+/** Tax of a fee line = Rate × Qty × taxPercent / 100, rounded once to the cent half to even (BR-BIL-03, CBR-14). */
 export function lineTax(rate: number, qty: number, taxPercent: number): number {
-	return roundHalfEven((roundHalfEven(rate * qty) * taxPercent) / 100);
+	return roundHalfEven((rate * qty * taxPercent) / 100);
 }
 
-/** TicketBillable.SubTotal = round(Rate × Qty) + lineTax (BR-BIL-03). Qty is not rounded (BR-BIL-02). */
+/** TicketBillable.SubTotal = Rate × Qty + lineTax (BR-BIL-03); Rate × Qty is rounded to the cent only because money
+ *  is stored in cents (CBR-14). Qty is not rounded (BR-BIL-02). */
 export function lineSubTotal(
 	rate: number,
 	qty: number,

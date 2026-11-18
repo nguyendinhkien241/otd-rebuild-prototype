@@ -48,6 +48,12 @@ export function formatMoney(n: number | null | undefined): string {
 	return `${n < 0 ? "-" : ""}$${grouped}.${dec}`;
 }
 
+/** Local calendar date "YYYY-MM-DD" (office time zone = the browser's, BR-TRU-04 SA-02); default today. */
+export function localDate(d: Date = new Date()): string {
+	const pad = (n: number) => String(n).padStart(2, "0");
+	return `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}`;
+}
+
 export function formatYesNo(v: boolean | null | undefined): string {
 	return v ? "Yes" : "No";
 }

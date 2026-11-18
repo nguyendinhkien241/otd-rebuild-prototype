@@ -7,8 +7,9 @@
  * Do not import `@/entities` here.
  *
  * Sources: CBR-15, CBR-17, BR-TRU-04, BR-TRU-09, BR-TRU-10, BR-TRU-11, BR-TRU-13, BR-TRU-14, BR-TRU-18, REQ-TRU-12,
- * REQ-TRU-15, REQ-TRU-28, BR-BNK-03, D-GLOBAL-46.
+ * REQ-TRU-15, REQ-TRU-28, BR-BNK-03, BR-BNK-08, D-GLOBAL-46.
  */
+import type { ReconDeposit, ReconUnfiledReceipt } from "./reconcile";
 
 // ── Input types (structural; pass entity records) ─────────────────────────────────────────────────
 
@@ -270,6 +271,69 @@ export function trustLiabilities(
 			0,
 		),
 	);
+}
+
+export interface ReconcileDepositInputsInput {
+	/** Every ClientTrustTransaction (all dates: the function cuts at `asAt`). */
+	entries: readonly TrustEntry[];
+	entryTickets: readonly TrustEntryTicket[];
+	statuses: readonly TrustStatus[];
+	/** Every DepositTrust. */
+	deposits: readonly {
+		id: string;
+		fkBankAccountID: string;
+		ReconciledDate?: string;
+	}[];
+	accountId: string;
+	/** Month end being reconciled: `monthEnd(month)` of reconcile.ts. */
+	asAt: string;
+}
+
+/** `deposits` and `unfiledReceipts` of computeReconcile for one account and month end (BR-BNK-08): every
+ *  `trust-receipt` of the account with TimeStamp ≤ asAt that is Effective AT asAt (a reversal or NSF dated later
+ *  still counts; one dated ≤ asAt removes it), at its amount at asAt (original + adjustments dated ≤ asAt). Receipts
+ *  on a slip are summed per slip (whatever the slip's date; computeReconcile keeps slips not reconciled by asAt);
+ *  receipts on no slip are listed one by one. `trust-opening` and internal credits are never outstanding. */
+export function reconcileDepositInputs(input: ReconcileDepositInputsInput): {
+	deposits: ReconDeposit[];
+	unfiledReceipts: ReconUnfiledReceipt[];
+} {
+	const { entryTickets, statuses, accountId } = input;
+	const atEnd = input.entries.filter(
+		(e) => day(e.TimeStamp) <= day(input.asAt),
+	);
+	const receipts = atEnd
+		.filter(
+			(r) =>
+				r.fkBankAccountID === accountId &&
+				entryCode(r, statuses) === "trust-receipt" &&
+				receiptState(r, atEnd, statuses) === "Effective",
+		)
+		.map((r) => ({
+			entry: r,
+			amount: effectiveAmounts(r, atEnd, entryTickets, statuses).total,
+		}));
+	const deposits = input.deposits
+		.filter((d) => d.fkBankAccountID === accountId)
+		.map((d) => ({
+			id: d.id,
+			fkBankAccountID: d.fkBankAccountID,
+			ReconciledDate: d.ReconciledDate,
+			amount: cents(
+				receipts
+					.filter((r) => r.entry.fkDepositID === d.id)
+					.reduce((s, r) => s + r.amount, 0),
+			),
+		}));
+	const unfiledReceipts = receipts
+		.filter((r) => !r.entry.fkDepositID)
+		.map((r) => ({
+			id: r.entry.id,
+			fkBankAccountID: r.entry.fkBankAccountID,
+			TimeStamp: r.entry.TimeStamp,
+			amount: r.amount,
+		}));
+	return { deposits, unfiledReceipts };
 }
 
 // ── Disbursements ─────────────────────────────────────────────────────────────────────────────────

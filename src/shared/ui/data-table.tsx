@@ -49,20 +49,28 @@ export interface Column<T> {
 	render: (row: T) => ReactNode;
 }
 
-export interface RowAction<T> {
+interface RowActionBase<T> {
 	id: string;
 	label: string | ((row: T) => string);
 	onAction: (row: T) => void;
 	/** No permission for the role (rbac X): the item is not shown. */
 	isHidden?: (row: T) => boolean;
-	/** Not possible in the row's state: the item shows dimmed with `disabledReason` under its label. */
-	isDisabled?: (row: T) => boolean;
-	/** Why the item is dimmed (required with `isDisabled`); linked with aria-describedby. */
-	disabledReason?: (row: T) => string;
 	danger?: boolean;
 	/** Default `<slug>-btn-<id>`. */
 	"data-testid"?: string;
 }
+
+/** A row menu item. `isDisabled` and `disabledReason` come together (a dimmed item always says why). */
+export type RowAction<T> = RowActionBase<T> &
+	(
+		| { isDisabled?: undefined; disabledReason?: undefined }
+		| {
+				/** Not possible in the row's state: the item shows dimmed with `disabledReason` under its label. */
+				isDisabled: (row: T) => boolean;
+				/** Why the item is dimmed; linked with aria-describedby. */
+				disabledReason: (row: T) => string;
+		  }
+	);
 
 export interface DataTableProps<T> {
 	/** `tbl-<slug>` on the outer block, always present (plus `tbl-<slug>-empty|loading|error`). */

@@ -2,7 +2,7 @@
 
 Tài liệu cho người viết plan module và builder. Mỗi việc dưới đây có **đúng một cách** làm; plan module ghi "dùng X của Đợt 0" thay vì tự mô tả lại. Luật bố cục và chọn component ở `DESIGN.md` §5–§6; file này là chữ ký, kiểu, ví dụ gọi và nguồn spec.
 
-Kiểm bằng số thật: `node --experimental-strip-types ../.superpowers/sdd/2026-11-17-otd-prototype-v4/dot0-money-check.mjs` (chạy từ `prototype/`), 44 phép so với mock.
+Kiểm bằng số thật: `node --experimental-strip-types ../.superpowers/sdd/2026-11-17-otd-prototype-v4/dot0-money-check.mjs` (chạy từ `prototype/`), 64 phép so với mock; mọi ngày kỳ vọng dựng bằng `mo(k, ngày)` như mock nên xanh ở mọi ngày chạy.
 
 | Việc | Dùng | Import |
 |---|---|---|
@@ -47,8 +47,8 @@ interface CapCase   { FeeTotal?; ynDisableCappedBilling }                       
 | Chữ ký | Trả | Ghi |
 |---|---|---|
 | `roundHalfEven(x: number): number` | số | làm tròn cent, nửa về chẵn (CBR-14) |
-| `lineTax(rate, qty, taxPercent): number` | số | `round(round(rate × qty) × p / 100)` (BR-BIL-03) |
-| `lineSubTotal(rate, qty, taxPercent): number` | số | `round(rate × qty) + lineTax` = `TicketBillable.SubTotal` |
+| `lineTax(rate, qty, taxPercent): number` | số | `round(rate × qty × p / 100)`, làm tròn một lần (BR-BIL-03) |
+| `lineSubTotal(rate, qty, taxPercent): number` | số | `round(rate × qty) + lineTax` = `TicketBillable.SubTotal` (thành tiền làm tròn cent vì tiền lưu theo cent, CBR-14) |
 | `lineTaxRateFor(ticketTaxRateId, date, taxRates, defaultTaxRateId): TaxRateRef \| undefined` | thuế suất | thuế của ticket còn hiệu lực tại `date`; ticket mang `mixed` lấy `ProgramSettings.fkTaxRateID` nếu đang hoạt động và hiệu lực; `undefined` → `MSG_GLOBAL_E16` (BR-FIRM-15, 16) |
 | `isInvoiced(line): boolean` | cờ | có `fkInvoiceID` |
 | `isBeforeCap(line: FeeLine): boolean` | cờ | dòng phí chưa xoá, chưa lên invoice = cờ "chưa áp giảm CAP" (nhãn "Not yet capped", D-CASE-66) |
@@ -212,12 +212,15 @@ interface TrustTransfer { id; DateCleared? }                                    
 | `effectiveAmounts(receipt, entries, entryTickets, statuses): { total: number; byTicket: Map<ticketId, number> }` | số hiệu lực = dòng gốc ± `trust-adjustment` trỏ khoản đó (BR-TRU-10, 11); đảo và NSF dùng số này |
 | `transferState(transfer, entries, statuses): "Outstanding" \| "Cleared" \| "Undone"` | Undone khi bút toán `trust-payout` của lệnh đã bị `trust-reversal`; Cleared khi `DateCleared` (BR-TRU-18) |
 | `transferReversedOn(transfer, entries, statuses): string \| undefined` | ngày đảo lệnh chi (cho `ReconTransfer.reversedOn`, BR-BNK-07) |
+| `reconcileDepositInputs({ entries, entryTickets, statuses, deposits, accountId, asAt }): { deposits: ReconDeposit[]; unfiledReceipts: ReconUnfiledReceipt[] }` | đầu vào `deposits`, `unfiledReceipts` của `computeReconcile` cho một tài khoản và một ngày cuối tháng (BR-BNK-08); xem mục 3 |
 
 `available` = `book` − phần của khoản `trust-receipt` **Effective** chưa lên phiếu nộp, hoặc cheque đã lên phiếu, chưa clear và hôm nay (hoặc `asAt`) chưa qua `mốc + DaysChequeClears` ngày, `mốc` = ngày muộn nhất của `DepositTrust.Date`, `DepositTrust.DateRecorded`, `TimeStamp`. Credit nội bộ và `trust-opening` khả dụng ngay. CBR-16 (chặn khi `available − số xin < 0` → `MSG_GLOBAL_E08`) kiểm trên `balances.get(ticketId)?.available ?? 0`.
 
-Đoạn chuẩn gom dữ liệu (viết y nguyên ở nơi cần; feature không import feature nên không có hook chung):
+Đoạn chuẩn gom dữ liệu. Không có chỗ cho một hook chung: hook này đọc sáu entity slice, mà slice không import nhau (`src/entities/README.md`), feature không import feature, `shared` không import entities. Công thức nằm trọn trong `trustBalances`; đoạn dưới chỉ gom hook, viết y nguyên (kể cả `localDate()`: ngày theo giờ địa phương, BR-TRU-04 SA-02):
 
 ```ts
+import { localDate } from "@/shared/lib/format";
+
 function useTrustBalances() {
   const [settings] = useProgramSettings();
   return trustBalances({
@@ -227,10 +230,13 @@ function useTrustBalances() {
     paymentTypes: usePaymentTypes(),
     deposits: useDepositTrusts(),
     daysChequeClears: settings?.DaysChequeClears ?? 0,
-    today: new Date().toISOString().slice(0, 10),
+    today: localDate(),
   });
 }
-// tkt-0001 → { book: 500, available: 500 }; shortfallTickets(...) → ["tkt-0049"] (book −150)
+// tkt-0001 → { book: 500, available: 500 }
+// tkt-0074 → { book: 270, available: 120, hasUnavailable: true }  (khoản tiền mặt 150 chưa lên phiếu)
+// tkt-0037 → { book: 200, available: 0, hasUnavailable: true }
+// shortfallTickets(...) → ["tkt-0049"] (book −150)
 ```
 
 ---
@@ -249,21 +255,29 @@ Nguồn: BR-BNK-01, 02, 03, 04, 05, 07, 08, 09, 15, 19; REQ-BNK-06, 09; CBR-09. 
 | `monthsToReconcile(accounts, closed[], today): { account, month }[]` | người gọi truyền **tài khoản trust** (`BankType.SystemCode = "trust"`); hàm bỏ tài khoản tắt, xoá, không ngày cắt; sắp theo tháng |
 | `computeReconcile({ accountId, month, balanceOnStatement, transfers, deposits, unfiledReceipts, txs, trustLiabilities }): ReconcileResult` | tên trường của `BankAccountReconciled` (`OutstandingCheques`, `OutstandingDeposits`, `BankErrors`, `ReconciledBalance`, `TrustLiabilities`, `DateReconciledFrom/To`) + `Difference`, `isBalanced` |
 
-Kiểu cần nối trước khi gọi `computeReconcile` (bank-reconciliation tự gom trong `useReconcileView`):
+**Khoản nộp treo (BR-BNK-08)** tính theo **từng khoản nhận**, ở **trạng thái và số tiền tại ngày cuối tháng**: mọi `trust-receipt` của tài khoản có `TimeStamp` ≤ cuối tháng, còn Effective tại cuối tháng (đảo hoặc NSF có ngày sau cuối tháng vẫn tính; có ngày ≤ cuối tháng thì không), số tiền = gốc + điều chỉnh có ngày ≤ cuối tháng; khoản nằm trên phiếu chưa đối chiếu hoặc `ReconciledDate` sau cuối tháng (ngày của phiếu không xét), hoặc chưa lên phiếu nào. Người gọi **không tự dựng** `deposits`/`unfiledReceipts`: lấy từ `reconcileDepositInputs` của `trust-balance`, mỗi tháng một lần. `ReconDeposit` không còn trường `Date`.
+
+Nối dữ liệu trước khi gọi `computeReconcile` (bank-reconciliation gom trong `useReconcileView`):
 
 ```ts
-ReconTransfer = ClientTrustTransfer & { method: ClientTrustTransferType.SystemCode; reversedOn: transferReversedOn(t, entries, statuses) }
-ReconDeposit = DepositTrust & { amount: Σ DepositTrustLine.Amount của khoản còn Effective }
-ReconUnfiledReceipt = trust-receipt Effective không fkDepositID & { amount: effectiveAmounts(...).total }
-ReconTx = BankTransaction & { type: BankTransactionType.BankTransactionType }
+const end = monthEnd(month);
+const r = computeReconcile({
+  accountId, month, balanceOnStatement,
+  transfers: transfers.map((t) => ({ ...t, method: transferTypeCode(t.fkClientTrustTransferTypeID), reversedOn: transferReversedOn(t, entries, statuses) })),
+  ...reconcileDepositInputs({ entries, entryTickets, statuses, deposits: useDepositTrusts(), accountId, asAt: end }),
+  txs: bankTxs.map((t) => ({ ...t, type: txTypeName(t.fkBankTransactionTypeID) })),
+  trustLiabilities: trustLiabilities(entries, entryTickets, accountId, end),
+});
+// method = ClientTrustTransferType.SystemCode; type = BankTransactionType.BankTransactionType
 ```
 
 ```ts
 // trust-accounting, payments: ngày khoá (CBR-09)
 const last = lastReconciledDate(getBankAccount(accountId)!, useBankAccountReconcileds());
 if (last && date <= last) { /* MSG_GLOBAL_E27 ghép với last */ }
-// Today "Months to reconcile": 5 dòng với mock ngày 2026-11-18 (bka-0005, bka-0006 August 2026; bka-0003, 0004, 0008 October 2026)
-// computeReconcile(bka-0003, "2026-09", 2283.25, …) khớp bar-0005: 80 / 1,500 / −3.75 / 3,699.50, chênh 0
+// Mock (ngày tạo theo tháng hiện tại M): Today "Months to reconcile" 5 dòng: bka-0003, bka-0004 → M−1 (đã chốt tới M−2);
+// bka-0005, bka-0006, bka-0008 → tháng chứa ngày cắt của chúng; bka-0007 không ngày cắt → không có dòng.
+// computeReconcile(bka-0003, tháng của bar-0005 = M−2) khớp từng số của bar-0005: 80 / 1,500 / −3.75 / 3,699.50, chênh 0
 ```
 
 ---
@@ -373,7 +387,7 @@ Mỗi ô 256px, canh đáy, xuống dòng khi hẹp. Một ô lọc thì đặt 
   onAction: (r) => setVoiding(r) }
 ```
 
-Mục mờ hiện lý do dưới nhãn, nối `aria-describedby`; không bấm được. SCR ghi rõ "ẩn" (vd SCR-TRU-09) thì vẫn dùng `isHidden`.
+Mục mờ hiện lý do dưới nhãn, nối `aria-describedby`; không bấm được. `isDisabled` và `disabledReason` đi cùng nhau (kiểu `RowAction` báo lỗi nếu thiếu một). SCR ghi rõ "ẩn" (vd SCR-TRU-09) thì vẫn dùng `isHidden`.
 
 ### `deleteLabel` (P17, X6)
 
@@ -426,3 +440,5 @@ Dialog chỉ đọc không phải lịch sử (cases Quick View, Preview): ghi c
 | 26 | Đóng dialog để lại `?ticket=` (X8) | "bỏ tham số, giữ tham số khác" | `useDialogParam(slug, { clear: [...] })`; mở kèm tham số `openWith` |
 | 27 | Làm tròn tự viết (subcontracting S8) | "làm tròn nửa về chẵn" tại chỗ | `roundHalfEven` của `ticket-money` |
 | 28 | Dialog chỉ đọc bằng `Dialog` trần | `slug` | thêm `data-testid="dlg-<slug>"` (lint của `check`) |
+| 29 | Khoản nộp treo của đối chiếu (bank-reconciliation.md "Logic giả" `OutstandingDeposits`; fix round 1) | phiếu lọc theo `Date ≤ to`, `amount` = Σ khoản **còn** Effective (trạng thái hiện tại) | theo `TimeStamp` của từng khoản, trạng thái và số tiền **tại cuối tháng** (BR-BNK-08): `...reconcileDepositInputs({ entries, entryTickets, statuses, deposits, accountId, asAt: monthEnd(month) })` vào `computeReconcile`. `ReconDeposit` bỏ `Date` |
+| 30 | Ngày "hôm nay" của trust | `new Date().toISOString().slice(0, 10)` (UTC) | `localDate()` của `@/shared/lib/format` (giờ văn phòng, BR-TRU-04 SA-02) |

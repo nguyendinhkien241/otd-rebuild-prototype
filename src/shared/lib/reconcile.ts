@@ -41,16 +41,19 @@ export interface ReconTransfer {
 	reversedOn?: string;
 }
 
-/** A trust deposit slip (DepositTrust) with `amount` = Σ DepositTrustLine.Amount of its receipts still Effective. */
+/** A trust deposit slip (DepositTrust) with `amount` AS AT THE MONTH END (BR-BNK-08): Σ of its `trust-receipt`
+ *  entries with TimeStamp ≤ month end that are Effective at the month end, each at its amount at the month end
+ *  (original + adjustments dated ≤ month end). The slip's own Date is not read: the receipt's TimeStamp decides.
+ *  Build with `reconcileDepositInputs(...)` of trust-balance.ts for the month being computed. */
 export interface ReconDeposit {
 	id: string;
 	fkBankAccountID: string;
-	Date: string;
 	ReconciledDate?: string;
 	amount: number;
 }
 
-/** A `trust-receipt` still Effective and not on a deposit slip, with `amount` = effectiveAmounts(...).total. */
+/** A `trust-receipt` on no deposit slip, Effective at the month end, with its amount at the month end (BR-BNK-08).
+ *  Built by `reconcileDepositInputs(...)` of trust-balance.ts with `deposits`. */
 export interface ReconUnfiledReceipt {
 	id: string;
 	fkBankAccountID: string;
@@ -194,6 +197,8 @@ export interface ComputeReconcileInput {
 	/** "Balance on Statement"; `undefined` while empty (then the balance and the difference are `undefined`). */
 	balanceOnStatement: number | undefined;
 	transfers: readonly ReconTransfer[];
+	/** `deposits` and `unfiledReceipts` come from `reconcileDepositInputs({ …, asAt: monthEnd(month) })` of
+	 *  trust-balance.ts: amounts and states AS AT THE MONTH END (BR-BNK-08), so build them for this month. */
 	deposits: readonly ReconDeposit[];
 	unfiledReceipts: readonly ReconUnfiledReceipt[];
 	txs: readonly ReconTx[];
@@ -217,7 +222,8 @@ export interface ReconcileResult {
 }
 
 /** The six numbers of one account and month (BR-BNK-01, 02, 03, 07, 08, 09). Filters by account and dates itself:
- *  pass every row of each kind. */
+ *  pass every row of `transfers` and `txs`; `deposits` and `unfiledReceipts` are built for this month by
+ *  `reconcileDepositInputs` (trust-balance.ts). */
 export function computeReconcile(
 	input: ComputeReconcileInput,
 ): ReconcileResult {
@@ -246,14 +252,10 @@ export function computeReconcile(
 			)
 			.reduce((s, t) => s + t.DebitAmount, 0);
 
+	// BR-BNK-08: receipts with TimeStamp ≤ to (already in `amount`) on a slip not reconciled by `to`, or on no slip.
 	const depositsOut =
 		input.deposits
-			.filter(
-				(d) =>
-					d.fkBankAccountID === accountId &&
-					day(d.Date) <= to &&
-					open(d.ReconciledDate),
-			)
+			.filter((d) => d.fkBankAccountID === accountId && open(d.ReconciledDate))
 			.reduce((s, d) => s + d.amount, 0) +
 		input.unfiledReceipts
 			.filter((r) => r.fkBankAccountID === accountId && day(r.TimeStamp) <= to)
