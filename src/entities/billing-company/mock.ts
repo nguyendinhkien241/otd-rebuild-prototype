@@ -1,0 +1,52 @@
+import type { BillingCompany } from "./model/types";
+
+export const mockBillingCompanies: BillingCompany[] = [
+	{
+		id: "blc-0001",
+		CompanyName: "Maple Ridge Freight Ltd.",
+		CompanyAddress: "4500 Dixie Road\nMississauga, ON L4W 1V5",
+		ContactName: "Frank Delgado",
+		Phone: "905-555-3001",
+		Ext: "221",
+		Fax: "905-555-3002",
+		CVORNumber: "123-456-789",
+		Notes: "Pays invoices on 30-day terms.",
+		ynIsActive: true,
+		ynDeleted: false,
+	},
+	{
+		id: "blc-0002",
+		CompanyName: "Eastbound Couriers Inc.",
+		CompanyAddress: "88 Kingston Road\nPickering, ON L1V 1A6",
+		ContactName: "Lena Markovic",
+		Phone: "905-555-3010",
+		CVORNumber: "234-567-890",
+		ynIsActive: true,
+		ynDeleted: false,
+	},
+	{
+		id: "blc-0003",
+		CompanyName: "Greenline Transport Group",
+		CompanyAddress: "12 Industrial Parkway\nNewmarket, ON L3Y 7B7",
+		ContactName: "Aaron Pike",
+		Phone: "905-555-3020",
+		Fax: "905-555-3021",
+		ynIsActive: true,
+		ynDeleted: false,
+	},
+	{
+		id: "blc-0004",
+		CompanyName: "Harbourview Delivery (inactive)",
+		CompanyAddress: "9 Wharf Street\nHamilton, ON L8L 1A1",
+		Phone: "905-555-3030",
+		Notes: "Account closed.",
+		ynIsActive: false,
+		ynDeleted: false,
+	},
+	{
+		id: "blc-0005",
+		CompanyName: "Test Billing Company",
+		ynIsActive: false,
+		ynDeleted: true,
+	},
+];
