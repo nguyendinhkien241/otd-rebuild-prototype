@@ -244,7 +244,7 @@ function RelatedDialog({
 			size="md"
 			slug="disclosure-related"
 			submitLabel="Apply"
-			title="Related Tickets"
+			title={`Related Tickets: ${related.items.map((i) => i.pot).join(", ")}`}
 		>
 			<MessageParts
 				code={code}

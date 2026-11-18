@@ -118,7 +118,7 @@ export function useDeleteTask(options: { onDone?: () => void } = {}): {
 				if (!open) setTarget(null);
 			}}
 			slug="tasks-task-delete"
-			title="Delete Task"
+			title={`Delete Task${target ? `: ${target.TaskDescription}` : ""}`}
 			tone="danger"
 		/>
 	);

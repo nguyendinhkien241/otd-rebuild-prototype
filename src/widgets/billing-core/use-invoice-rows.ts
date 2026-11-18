@@ -18,6 +18,7 @@ export interface InvoiceRow {
 	invoiceDate: string;
 	ticketId: string;
 	client: string;
+	clientId: string | undefined;
 	fileNumber: number | undefined;
 	pot: string;
 	status: Invoice["Status"];
@@ -51,6 +52,7 @@ export function useInvoiceRows(): InvoiceRow[] {
 				client: clientName(
 					ticket ? clientById.get(ticket.fkClientID) : undefined,
 				),
+				clientId: ticket?.fkClientID,
 				fileNumber: ticket
 					? caseById.get(ticket.fkTicketFileNumberID)?.FileNumber
 					: undefined,

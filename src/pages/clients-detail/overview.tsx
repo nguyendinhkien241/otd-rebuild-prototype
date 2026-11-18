@@ -313,6 +313,7 @@ export function ClientOverview({ client }: { client: Client }) {
 			onPress={() => router.push(casesCreateHref(client.id, here))}
 			variant="secondary"
 		>
+			<Plus aria-hidden="true" className="-ml-1 size-4" strokeWidth={2} />
 			Add New Case
 		</Button>
 	) : undefined;
@@ -364,6 +365,11 @@ export function ClientOverview({ client }: { client: Client }) {
 									onPress={() => router.push(trustPaymentHref(client.id))}
 									variant="secondary"
 								>
+									<Plus
+										aria-hidden="true"
+										className="-ml-1 size-4"
+										strokeWidth={2}
+									/>
 									Trust Payment
 								</Button>,
 							]

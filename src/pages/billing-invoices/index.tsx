@@ -55,7 +55,22 @@ const columns: Column<InvoiceRow>[] = [
 		allowsSorting: true,
 		render: (r) => <DateCell value={r.invoiceDate} />,
 	},
-	{ id: "client", name: "Client", render: (r) => r.client },
+	{
+		id: "client",
+		name: "Client",
+		render: (r) =>
+			r.clientId ? (
+				<Link
+					className="block truncate"
+					data-testid="billing-invoices-link-client"
+					href={`/clients/${r.clientId}`}
+				>
+					{r.client}
+				</Link>
+			) : (
+				r.client
+			),
+	},
 	{
 		id: "case-file",
 		name: "Case File #",

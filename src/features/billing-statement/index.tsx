@@ -3,7 +3,7 @@
 import { useSearchParams } from "next/navigation";
 import { useEffect, useMemo, useRef, useState } from "react";
 import { useCases } from "@/entities/case";
-import { useClients } from "@/entities/client";
+import { clientTitleName, useClients } from "@/entities/client";
 import { useClientTrustTransactions } from "@/entities/client-trust-transaction";
 import { useClientTrustTransactionStatuses } from "@/entities/client-trust-transaction-status";
 import { useClientTrustTransactionTickets } from "@/entities/client-trust-transaction-tickets";
@@ -375,7 +375,7 @@ function StatementBody({
 			size="lg"
 			slug="billing-statement"
 			submitLabel="Issue PDF"
-			title={`Account Statement${clientLabel ? ` · ${clientLabel}` : ""}`}
+			title={`Account Statement${client ? `: ${clientTitleName(client)}` : ""}`}
 		>
 			<FormSection title="Statement">
 				<FieldSpan span={6}>

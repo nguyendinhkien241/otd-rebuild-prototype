@@ -117,7 +117,7 @@ export default function BillingCostTypesPage() {
 						? "billing-cost-type-delete"
 						: "billing-cost-types-delete"
 				}
-				title="Delete Cost Type"
+				title={`Delete Cost Type: ${types.find((t) => t.id === deleting?.id)?.Description ?? ""}`}
 				tone="danger"
 			/>
 		</CatalogPage>

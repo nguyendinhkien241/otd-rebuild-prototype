@@ -282,41 +282,12 @@ export default function PaymentsDepositsPage() {
 						onPress={() => depositDialog.openWith({ kind: "card-debit" })}
 						variant="secondary"
 					>
+						<Plus aria-hidden="true" className="-ml-1 size-4" strokeWidth={2} />
 						New Card/Debit Deposit
 					</Button>,
 				]}
 				title="Deposits"
 			/>
-			<FilterBar data-testid="pnl-payments-deposits-filters">
-				<DateRangePicker
-					data-testid="input-payments-deposits-date-range"
-					label="Date Range"
-					onChange={setRange}
-					value={range}
-				/>
-				<Select
-					data-testid="select-payments-deposits-account"
-					label="Account"
-					onChange={(k) => setAccount(String(k))}
-					options={[
-						{ id: ALL, label: "All accounts" },
-						...generalAccounts.map((a) => ({ id: a.id, label: a.AccountName })),
-					]}
-					value={account}
-				/>
-				<Select
-					data-testid="select-payments-deposits-office"
-					label="Office"
-					onChange={(k) => setOffice(String(k))}
-					options={[
-						{ id: ALL, label: "All offices" },
-						...offices
-							.filter((o) => !o.ynDeleted)
-							.map((o) => ({ id: o.id, label: o.OfficeName })),
-					]}
-					value={office}
-				/>
-			</FilterBar>
 			<DataTable
 				aria-label="Deposits"
 				columns={columns}
@@ -331,6 +302,11 @@ export default function PaymentsDepositsPage() {
 									onPress={newCashCheque}
 									variant="secondary"
 								>
+									<Plus
+										aria-hidden="true"
+										className="-ml-1 size-4"
+										strokeWidth={2}
+									/>
 									New Cash/Cheque Deposit
 								</Button>
 							) : undefined
@@ -381,6 +357,43 @@ export default function PaymentsDepositsPage() {
 					searchPlaceholder: "Deposit # or account",
 				}}
 				sortDescriptor={sort}
+				toolbarStart={
+					<div className="[&>fieldset]:flex-nowrap [&>fieldset]:pb-2 [&>fieldset>*]:w-48! [&>fieldset>*:first-child]:w-64!">
+						<FilterBar data-testid="pnl-payments-deposits-filters">
+							<DateRangePicker
+								data-testid="input-payments-deposits-date-range"
+								label="Date Range"
+								onChange={setRange}
+								value={range}
+							/>
+							<Select
+								data-testid="select-payments-deposits-account"
+								label="Account"
+								onChange={(k) => setAccount(String(k))}
+								options={[
+									{ id: ALL, label: "All accounts" },
+									...generalAccounts.map((a) => ({
+										id: a.id,
+										label: a.AccountName,
+									})),
+								]}
+								value={account}
+							/>
+							<Select
+								data-testid="select-payments-deposits-office"
+								label="Office"
+								onChange={(k) => setOffice(String(k))}
+								options={[
+									{ id: ALL, label: "All offices" },
+									...offices
+										.filter((o) => !o.ynDeleted)
+										.map((o) => ({ id: o.id, label: o.OfficeName })),
+								]}
+								value={office}
+							/>
+						</FilterBar>
+					</div>
+				}
 			/>
 			<PaymentsDepositDialog kind={params?.get("kind") ?? undefined} />
 			<Dialog
@@ -389,7 +402,7 @@ export default function PaymentsDepositsPage() {
 				onOpenChange={(open) => !open && setViewing(null)}
 				size="lg"
 				slug="payments-deposit-lines"
-				title={`Deposit ${viewing?.number ?? ""} · Lines`}
+				title={`Deposit Lines: Deposit ${viewing?.number ?? ""}`}
 			>
 				<DialogBody slug="payments-deposit-lines">
 					<DataTable

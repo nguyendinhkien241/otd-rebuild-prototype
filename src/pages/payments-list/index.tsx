@@ -206,6 +206,7 @@ export default function PaymentsListPage() {
 			allowsSorting: true,
 			render: (r) => (
 				<Link
+					className="block truncate"
 					data-testid="payments-list-link-client"
 					href={`/clients/${r.clientId}`}
 				>
@@ -326,6 +327,7 @@ export default function PaymentsListPage() {
 			onPress={() => paymentDialog.open()}
 			variant="secondary"
 		>
+			<Plus aria-hidden="true" className="-ml-1 size-4" strokeWidth={2} />
 			Record Payment
 		</Button>
 	);
@@ -472,14 +474,16 @@ export default function PaymentsListPage() {
 							onSelectionChange={(id) => setStatus(id as StatusFilter)}
 							selectedKey={status}
 						/>
-						<Select
-							className="mb-2 w-44 [&>div:first-child]:sr-only"
-							data-testid="select-payments-list-type"
-							label="Type"
-							onChange={(k) => setType(String(k) as TypeFilter)}
-							options={TYPE_OPTIONS}
-							value={type}
-						/>
+						<div className="mb-2 w-60">
+							<Select
+								className="flex-row! items-center gap-3 [&>button]:flex-1 [&>label]:shrink-0 [&>label]:whitespace-nowrap"
+								data-testid="select-payments-list-type"
+								label="Type"
+								onChange={(k) => setType(String(k) as TypeFilter)}
+								options={TYPE_OPTIONS}
+								value={type}
+							/>
+						</div>
 					</div>
 				}
 			/>

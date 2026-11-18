@@ -76,7 +76,7 @@ export function CasesCourtHistoryDialog({ caseRow }: { caseRow: Case }) {
 			onOpenChange={dialog.onOpenChange}
 			size="xl"
 			slug={SLUG}
-			title={`Court History · Case ${caseRow.FileNumber}`}
+			title={`Court History: Case ${caseRow.FileNumber}`}
 		>
 			<DialogBody slug={SLUG}>
 				<DataTable

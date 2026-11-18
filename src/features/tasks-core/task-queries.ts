@@ -3,7 +3,7 @@
 import { useMemo } from "react";
 import { type Case, useCases } from "@/entities/case";
 import { type CaseTask, useCaseTasks } from "@/entities/case-task";
-import { type Client, useClients } from "@/entities/client";
+import { type Client, clientTableName, useClients } from "@/entities/client";
 import { type Ticket, useTickets } from "@/entities/ticket";
 import { type User, useUsers } from "@/entities/user";
 import { localDate } from "@/shared/lib/format";
@@ -70,7 +70,7 @@ export function useTaskRows(
 				task,
 				ticket,
 				kase: caseById.get(ticket.fkTicketFileNumberID),
-				client: personName(clientById.get(ticket.fkClientID)),
+				client: clientTableName(clientById.get(ticket.fkClientID)),
 				assignee: task.fkUserToID ? userById.get(task.fkUserToID) : undefined,
 				status: taskStatus(task),
 				overdue: isOverdue(task, today),

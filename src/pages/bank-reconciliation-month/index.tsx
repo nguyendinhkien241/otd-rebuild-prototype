@@ -1,5 +1,6 @@
 "use client";
 
+import { Plus } from "lucide-react";
 import { useRouter } from "next/navigation";
 import { type ReactNode, useEffect, useRef, useState } from "react";
 import { logAudit } from "@/entities/audit-entry";
@@ -413,6 +414,7 @@ export default function BankReconciliationMonthPage() {
 						key="new"
 						onPress={() => dialog.openWith({ account: accountId, month })}
 					>
+						<Plus aria-hidden="true" className="-ml-1 size-4" strokeWidth={2} />
 						New Bank Error/Adjustment
 					</Button>,
 					<Button

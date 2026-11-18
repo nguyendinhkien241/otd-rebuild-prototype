@@ -1,6 +1,6 @@
 "use client";
 
-import { CalendarClock, Pencil } from "lucide-react";
+import { Pencil, Plus } from "lucide-react";
 import { usePathname, useRouter, useSearchParams } from "next/navigation";
 import { useMemo } from "react";
 import type { Case } from "@/entities/case";
@@ -298,12 +298,18 @@ export function CasesDetailOverview({ kase }: { kase: Case }) {
 					...(isOpen
 						? [
 								<Button
+									aria-label="+ New Ticket"
 									data-testid="cases-detail-btn-new-ticket"
 									key="ticket"
 									onPress={newTicket}
 									variant="secondary"
 								>
-									+ New Ticket
+									<Plus
+										aria-hidden="true"
+										className="-ml-1 size-4"
+										strokeWidth={2}
+									/>
+									New Ticket
 								</Button>,
 							]
 						: []),
@@ -313,11 +319,7 @@ export function CasesDetailOverview({ kase }: { kase: Case }) {
 						onPress={courtDateDialog.open}
 						variant="secondary"
 					>
-						<CalendarClock
-							aria-hidden="true"
-							className="text-fg-muted -ml-0.5 size-4"
-							strokeWidth={1.75}
-						/>
+						<Plus aria-hidden="true" className="-ml-1 size-4" strokeWidth={2} />
 						New Court Date
 					</Button>,
 				]}
@@ -495,11 +497,17 @@ export function CasesDetailOverview({ kase }: { kase: Case }) {
 									action={
 										isOpen ? (
 											<Button
+												aria-label="+ New Ticket"
 												data-testid="cases-detail-empty-btn-new-ticket"
 												onPress={newTicket}
 												variant="secondary"
 											>
-												+ New Ticket
+												<Plus
+													aria-hidden="true"
+													className="-ml-1 size-4"
+													strokeWidth={2}
+												/>
+												New Ticket
 											</Button>
 										) : undefined
 									}

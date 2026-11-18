@@ -3,7 +3,7 @@
 import { useState } from "react";
 import { logAudit } from "@/entities/audit-entry";
 import { allCases, updateCase } from "@/entities/case";
-import { type Client, updateClient } from "@/entities/client";
+import { type Client, clientTitleName, updateClient } from "@/entities/client";
 import { allClientTrustTransactions } from "@/entities/client-trust-transaction";
 import { allTickets } from "@/entities/ticket";
 import { type MessageCode, msg } from "@/shared/lib/messages";
@@ -64,7 +64,7 @@ export function useDeleteClient(options: { onDeleted?: () => void } = {}) {
 				if (!open) setTarget(null);
 			}}
 			slug="clients-delete"
-			title="Delete Client"
+			title={`Delete Client${target ? `: ${clientTitleName(target)}` : ""}`}
 			tone="danger"
 		/>
 	);

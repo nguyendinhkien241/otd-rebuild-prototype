@@ -62,7 +62,7 @@ export default function CasesDetailPage() {
 				onOpenChange={(open) => {
 					if (!open) setLetterFor(null);
 				}}
-				title="Trial Notice"
+				title={`Trial Notice: Case ${kase.FileNumber}`}
 			/>
 		</>
 	);

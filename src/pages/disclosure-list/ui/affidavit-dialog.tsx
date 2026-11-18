@@ -1,6 +1,6 @@
 "use client";
 
-import { X } from "lucide-react";
+import { Plus, X } from "lucide-react";
 import { useSearchParams } from "next/navigation";
 import { useMemo, useState } from "react";
 import { useAgents } from "@/entities/agent";
@@ -373,6 +373,11 @@ function AffidavitForm({
 									onPress={add}
 									variant="secondary"
 								>
+									<Plus
+										aria-hidden="true"
+										className="-ml-1 size-4"
+										strokeWidth={2}
+									/>
 									Add
 								</Button>
 							</div>

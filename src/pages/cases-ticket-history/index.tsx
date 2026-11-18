@@ -1,5 +1,6 @@
 "use client";
 
+import { Plus } from "lucide-react";
 import { useParams, useRouter, useSearchParams } from "next/navigation";
 import { useMemo, useState } from "react";
 import { logAudit } from "@/entities/audit-entry";
@@ -183,6 +184,7 @@ export default function CasesTicketHistoryPage() {
 						onPress={() => setAttaching(true)}
 						variant="primary"
 					>
+						<Plus aria-hidden="true" className="-ml-1 size-4" strokeWidth={2} />
 						New From File
 					</Button>
 				}

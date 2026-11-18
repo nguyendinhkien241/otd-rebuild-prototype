@@ -1,9 +1,11 @@
 "use client";
 
+import { Plus } from "lucide-react";
 import { useParams, useRouter, useSearchParams } from "next/navigation";
 import { useMemo, useState } from "react";
 import { historyRows, logAudit, useAuditEntries } from "@/entities/audit-entry";
 import { useBillableItems } from "@/entities/billable-item";
+import { clientTitleName } from "@/entities/client";
 import { type Cost, updateCost } from "@/entities/cost";
 import { useCostTypes } from "@/entities/cost-type";
 import { createInvoice, type Invoice, updateInvoice } from "@/entities/invoice";
@@ -60,7 +62,7 @@ import {
 	Tabs,
 	toast,
 } from "@/shared/ui";
-import { clientName, useTicketBilling } from "@/widgets/billing-core";
+import { useTicketBilling } from "@/widgets/billing-core";
 
 type DeleteTarget = {
 	kind: "line" | "cost";
@@ -579,6 +581,7 @@ export default function BillingTicketPage() {
 						onPress={lineDialog.open}
 						variant="secondary"
 					>
+						<Plus aria-hidden="true" className="-ml-1 size-4" strokeWidth={2} />
 						Add Billing
 					</Button>,
 					<Button
@@ -587,6 +590,7 @@ export default function BillingTicketPage() {
 						onPress={expenseDialog.open}
 						variant="secondary"
 					>
+						<Plus aria-hidden="true" className="-ml-1 size-4" strokeWidth={2} />
 						Add Disbursement
 					</Button>,
 				]}
@@ -594,7 +598,7 @@ export default function BillingTicketPage() {
 					<>
 						<Mono>{ticket.POT}</Mono>
 						<span className="text-fg-2 ml-3 font-normal">
-							{clientName(client)}
+							{clientTitleName(client)}
 						</span>
 					</>
 				}
@@ -670,7 +674,7 @@ export default function BillingTicketPage() {
 												data-testid="billing-ticket-link-client"
 												href={`/clients/${client.id}`}
 											>
-												{clientName(client)}
+												{clientTitleName(client)}
 											</Link>
 										) : null}
 									</DataField>

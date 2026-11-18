@@ -1,5 +1,6 @@
 "use client";
 
+import { Plus } from "lucide-react";
 import { useRouter, useSearchParams } from "next/navigation";
 import { useCases } from "@/entities/case";
 import { useClients } from "@/entities/client";
@@ -202,6 +203,7 @@ export function CasesQuickViewDialog() {
 					onPress={() => router.push(newCaseHref(kase?.fkClientID))}
 					variant="secondary"
 				>
+					<Plus aria-hidden="true" className="-ml-1 size-4" strokeWidth={2} />
 					Add New Case
 				</Button>
 				<Button

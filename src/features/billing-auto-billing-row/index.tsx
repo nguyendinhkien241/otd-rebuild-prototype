@@ -132,7 +132,7 @@ function RowDialogBody({
 			requiredNote={false}
 			size="md"
 			slug="billing-auto-billing-row"
-			title="Assign Billable Item"
+			title={`Assign Billable Item: ${action.Description}`}
 		>
 			<FormSection title="Appearance fee">
 				<FieldSpan span={6}>

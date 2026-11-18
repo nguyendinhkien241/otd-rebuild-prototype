@@ -196,7 +196,7 @@ function DocumentsForm({
 				size="md"
 				slug={SLUG}
 				submitLabel="Generate"
-				title={`Court Documents · Case ${caseRow.FileNumber}`}
+				title={`Court Documents: Case ${caseRow.FileNumber}`}
 			>
 				<FormSection>
 					<FieldSpan span={3}>
@@ -320,7 +320,7 @@ function DocumentsForm({
 				message={msg("MSG_CASE_W07")}
 				onConfirm={generate}
 				onOpenChange={setConfirmCancel}
-				title="Interpreter Cancellation"
+				title={`Interpreter Cancellation: Case ${caseRow.FileNumber}`}
 			/>
 		</>
 	);
@@ -341,7 +341,7 @@ export function CasesCourtDocumentsDialog({ caseRow }: { caseRow: Case }) {
 					onOpenChange={dialog.onOpenChange}
 					size="md"
 					slug={SLUG}
-					title={`Court Documents · Case ${caseRow.FileNumber}`}
+					title={`Court Documents: Case ${caseRow.FileNumber}`}
 				>
 					<DialogBody slug={SLUG}>
 						<EmptyState

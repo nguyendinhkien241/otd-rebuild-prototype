@@ -1,6 +1,6 @@
 import type { AdditionalDisclosureItem } from "@/entities/additional-disclosure-item";
 import type { Case } from "@/entities/case";
-import type { Client } from "@/entities/client";
+import { type Client, clientTitleName } from "@/entities/client";
 import type { Court } from "@/entities/court";
 import type { Disclosure } from "@/entities/disclosure";
 import type { DisclosurePdf } from "@/entities/disclosure-pdf";
@@ -41,8 +41,8 @@ export type DisclosureState =
 	| "Reviewed";
 export type RequestStatus = "Unsent" | "Sent" | "Cancelled";
 
-export const nameOf = (c: Client | undefined): string =>
-	c ? [c.Lastname, c.FirstName].filter(Boolean).join(", ") : "";
+/** Titles, breadcrumbs and info blocks: "FirstName Lastname". */
+export const nameOf = (c: Client | undefined): string => clientTitleName(c);
 
 /** L1 (BR-DISC-16): state of a FULL request, dates on the Ticket. `null` = no request date. */
 export function ticketState(t: Ticket): DisclosureState | null {

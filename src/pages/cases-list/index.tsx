@@ -4,10 +4,10 @@ import { Plus } from "lucide-react";
 import { useRouter } from "next/navigation";
 import { useMemo, useState } from "react";
 import { type Case, CaseStatusValues } from "@/entities/case";
+import { clientTableName } from "@/entities/client";
 import {
 	type CaseMoneyRow,
 	caseHref,
-	clientName,
 	letterTemplatesHref,
 	useCaseLookups,
 	useCaseMoneyMap,
@@ -89,7 +89,7 @@ export default function CasesListPage() {
 			cases.map((c) => ({
 				id: c.id,
 				kase: c,
-				client: clientName(lookups.clientById(c.fkClientID)),
+				client: clientTableName(lookups.clientById(c.fkClientID)),
 				court: lookups.courtName(c.fkCourtID),
 				money: money.get(c.id),
 			})),
@@ -134,7 +134,19 @@ export default function CasesListPage() {
 				</Link>
 			),
 		},
-		{ id: "client", name: "Client", render: (r) => r.client },
+		{
+			id: "client",
+			name: "Client",
+			render: (r) => (
+				<Link
+					className="block truncate"
+					data-testid="cases-link-client"
+					href={`/clients/${r.kase.fkClientID}`}
+				>
+					{r.client}
+				</Link>
+			),
+		},
 		{
 			id: "status",
 			name: "Status",
@@ -237,6 +249,11 @@ export default function CasesListPage() {
 									onPress={create.open}
 									variant="secondary"
 								>
+									<Plus
+										aria-hidden="true"
+										className="-ml-1 size-4"
+										strokeWidth={2}
+									/>
 									Create Case
 								</Button>
 							}

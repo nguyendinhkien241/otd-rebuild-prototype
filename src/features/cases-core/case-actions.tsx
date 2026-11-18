@@ -125,7 +125,7 @@ export function useAddOfficer(onAdded: (officerId: string) => void): {
 						// the confirm button moves on to the form before the dialog closes itself
 						if (!open) setStep((s) => (s === "confirm" ? "idle" : s));
 					}}
-					title="Add Officer"
+					title={`Add Officer: Badge ${badge.trim()}`}
 				/>
 				<FormDialog
 					errors={
@@ -156,7 +156,7 @@ export function useAddOfficer(onAdded: (officerId: string) => void): {
 					size="md"
 					slug="cases-officer"
 					submitLabel="Save"
-					title="Add Officer"
+					title={`Add Officer${badge.trim() ? `: Badge ${badge.trim()}` : ""}`}
 				>
 					<FormSection>
 						<FieldSpan span={6}>

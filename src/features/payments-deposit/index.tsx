@@ -1,6 +1,7 @@
 "use client";
 
 import { parseDate } from "@internationalized/date";
+import { Plus } from "lucide-react";
 import { useEffect, useMemo, useRef, useState } from "react";
 import { logAudit } from "@/entities/audit-entry";
 import { useBankAccounts } from "@/entities/bank-account";
@@ -769,6 +770,11 @@ function DepositBody({
 												onPress={addOther}
 												variant="secondary"
 											>
+												<Plus
+													aria-hidden="true"
+													className="-ml-1 size-4"
+													strokeWidth={2}
+												/>
 												Add Other Payment
 											</Button>
 										</div>

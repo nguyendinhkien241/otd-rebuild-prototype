@@ -4,13 +4,13 @@ import { parseDate } from "@internationalized/date";
 import { useRouter } from "next/navigation";
 import { useMemo, useState } from "react";
 import type { Case } from "@/entities/case";
+import { clientTableName } from "@/entities/client";
 import { useDispositions } from "@/entities/disposition";
 import { useOffenseSections } from "@/entities/offense-section";
 import { type Ticket, useTickets } from "@/entities/ticket";
 import {
 	type CaseErrors,
 	caseHref,
-	clientName,
 	NO_ERRORS,
 	shiftMonths,
 	useCaseLookups,
@@ -364,7 +364,15 @@ export default function CasesWatchListPage() {
 		{
 			id: "client",
 			name: "Client",
-			render: (r) => clientName(lookups.clientById(r.kase.fkClientID)),
+			render: (r) => (
+				<Link
+					className="block truncate"
+					data-testid="cases-watch-list-link-client"
+					href={`/clients/${r.kase.fkClientID}`}
+				>
+					{clientTableName(lookups.clientById(r.kase.fkClientID))}
+				</Link>
+			),
 		},
 		{
 			id: "court",

@@ -1,5 +1,6 @@
 "use client";
 
+import { Plus } from "lucide-react";
 import { useParams, useRouter } from "next/navigation";
 import { useMemo, useState } from "react";
 import type { Disclosure } from "@/entities/disclosure";
@@ -297,6 +298,7 @@ export default function DisclosureCase() {
 						onPress={() => goNew(true)}
 						variant="secondary"
 					>
+						<Plus aria-hidden="true" className="-ml-1 size-4" strokeWidth={2} />
 						New Additional Request
 					</Button>,
 				]}

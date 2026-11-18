@@ -1,6 +1,7 @@
 "use client";
 
 import { parseDate } from "@internationalized/date";
+import { Plus } from "lucide-react";
 import { useRouter, useSearchParams } from "next/navigation";
 import { useState } from "react";
 import { logAudit } from "@/entities/audit-entry";
@@ -302,6 +303,11 @@ function CutOffForm({
 							isDisabled={locked || !typedDate}
 							onPress={() => setAdding(true)}
 						>
+							<Plus
+								aria-hidden="true"
+								className="-ml-1 size-4"
+								strokeWidth={2}
+							/>
 							Add Opening Item
 						</Button>
 					</div>

@@ -1,5 +1,6 @@
 "use client";
 
+import { Plus } from "lucide-react";
 import { usePathname, useRouter, useSearchParams } from "next/navigation";
 import { type ReactNode, useState } from "react";
 import {
@@ -552,6 +553,11 @@ function ItemForm({
 							type="button"
 							variant="secondary"
 						>
+							<Plus
+								aria-hidden="true"
+								className="-ml-1 size-4"
+								strokeWidth={2}
+							/>
 							Add Note
 						</Button>
 					) : undefined

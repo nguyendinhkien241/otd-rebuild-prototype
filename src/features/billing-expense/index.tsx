@@ -295,7 +295,7 @@ function ExpenseDialogBody({
 				}}
 				onSubmit={submit}
 				slug="billing-expense"
-				title={`${existing ? "Edit Disbursement" : "Add Disbursement"}${ticket ? ` · ${ticket.POT}` : ""}`}
+				title={`${existing ? "Edit Disbursement" : "Add Disbursement"}${ticket ? `: ${ticket.POT}` : ""}`}
 			>
 				<FormSection title="Disbursement">
 					<FieldSpan span={3}>

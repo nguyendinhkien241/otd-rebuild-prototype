@@ -100,7 +100,11 @@ function TransferForm({
 			size="md"
 			slug={SLUG}
 			submitLabel="Transfer"
-			title="Transfer Tasks"
+			title={`Transfer Tasks${
+				initialFrom
+					? `: ${users.find((u) => u.id === initialFrom)?.FullName ?? ""}`
+					: ""
+			}`}
 		>
 			<FormSection>
 				<FieldSpan span={3}>

@@ -15,7 +15,7 @@ import { useBankAccountReconcileds } from "@/entities/bank-account-reconciled";
 import { useBankTypes } from "@/entities/bank-type";
 import { useBillableItems } from "@/entities/billable-item";
 import { useCases } from "@/entities/case";
-import { useClients } from "@/entities/client";
+import { clientTitleName, useClients } from "@/entities/client";
 import { useCosts } from "@/entities/cost";
 import { useInvoices } from "@/entities/invoice";
 import { useOffices } from "@/entities/office";
@@ -718,7 +718,7 @@ function PaymentDialogBody({
 		id: a.id,
 		label: a.AccountName,
 	}));
-	const title = `${editing ? "Edit Payment" : "Payment Form"}${ticket ? ` · ${ticket.POT}` : ""}${clientLabel ? ` · ${clientLabel}` : ""}`;
+	const title = `${editing ? "Edit Payment" : "Payment Form"}${ticket ? `: ${ticket.POT}` : client ? `: ${clientTitleName(client)}` : ""}`;
 
 	const node = (
 		<FormDialog

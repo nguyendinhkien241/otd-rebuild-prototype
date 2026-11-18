@@ -161,7 +161,7 @@ export default function BillingItemsPage() {
 						? "billing-item-delete"
 						: "billing-items-delete"
 				}
-				title="Delete Billable Item"
+				title={`Delete Billable Item: ${items.find((i) => i.id === deleting?.id)?.Description ?? ""}`}
 				tone="danger"
 			/>
 			{rateType ? (

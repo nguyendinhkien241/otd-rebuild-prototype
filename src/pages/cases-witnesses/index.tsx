@@ -1,5 +1,6 @@
 "use client";
 
+import { Plus } from "lucide-react";
 import {
 	useParams,
 	usePathname,
@@ -428,6 +429,7 @@ export default function CasesWitnessesPage() {
 						onPress={() => select("new")}
 						variant="secondary"
 					>
+						<Plus aria-hidden="true" className="-ml-1 size-4" strokeWidth={2} />
 						Add Witness
 					</Button>,
 					<Button

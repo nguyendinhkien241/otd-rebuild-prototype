@@ -1,5 +1,6 @@
 "use client";
 
+import { Plus } from "lucide-react";
 import { useRouter, useSearchParams } from "next/navigation";
 import { type ReactNode, useEffect, useMemo, useState } from "react";
 import { historyRows, logAudit, useAuditEntries } from "@/entities/audit-entry";
@@ -1089,6 +1090,7 @@ export default function TrustAccountingLedgerPage() {
 						onPress={receiptDialog.open}
 						variant="primary"
 					>
+						<Plus aria-hidden="true" className="-ml-1 size-4" strokeWidth={2} />
 						Trust Payment
 					</Button>
 				}
@@ -1101,6 +1103,11 @@ export default function TrustAccountingLedgerPage() {
 									onPress={disbursementDialog.open}
 									variant="secondary"
 								>
+									<Plus
+										aria-hidden="true"
+										className="-ml-1 size-4"
+										strokeWidth={2}
+									/>
 									Trust Disbursement
 								</Button>,
 							]

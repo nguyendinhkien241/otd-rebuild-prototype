@@ -527,6 +527,7 @@ function ReceiptForm({ onDone }: TrustAccountingReceiptDialogProps) {
 								setAmounts({});
 							}}
 							options={clientOptions}
+							placeholder="Search by client"
 							selectedKey={pickedClient}
 						/>
 					</FieldSpan>

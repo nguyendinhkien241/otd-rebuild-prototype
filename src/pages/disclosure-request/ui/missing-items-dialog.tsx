@@ -1,5 +1,6 @@
 "use client";
 
+import { Plus } from "lucide-react";
 import { useState } from "react";
 import {
 	type AdditionalDisclosureItem,
@@ -161,6 +162,11 @@ export function MissingItemsDialog({
 							onPress={() => pick(undefined)}
 							variant="secondary"
 						>
+							<Plus
+								aria-hidden="true"
+								className="-ml-1 size-4"
+								strokeWidth={2}
+							/>
 							New item
 						</Button>
 					</div>

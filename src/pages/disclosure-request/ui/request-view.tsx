@@ -137,7 +137,7 @@ export function RequestView({
 						: "Disclosure Request"
 				}
 			/>
-			<div className="flex max-w-5xl flex-col gap-6">
+			<div className="flex flex-col gap-6">
 				{status === "Cancelled" ? (
 					<Banner
 						data-testid="banner-disclosure-request-cancelled"

@@ -21,7 +21,7 @@ import {
 	useTaskRows,
 	useTicketOptions,
 } from "@/features/tasks-core";
-import { formatTime, localDate } from "@/shared/lib/format";
+import { formatDateTime, localDate } from "@/shared/lib/format";
 import { msg } from "@/shared/lib/messages";
 import { useSession } from "@/shared/lib/session";
 import { useDialogParam } from "@/shared/lib/use-dialog-param";
@@ -32,7 +32,6 @@ import {
 	type Column,
 	ComboBox,
 	DataTable,
-	DateCell,
 	DateRangePicker,
 	type DateValue,
 	EmptyState,
@@ -356,20 +355,38 @@ export default function TasksListPage() {
 					</Link>
 				) : null,
 		},
-		{ id: "client", name: "Client", width: 152, render: (r) => r.client },
+		{
+			id: "client",
+			name: "Client",
+			width: 152,
+			render: (r) => (
+				<Link
+					className="block truncate"
+					data-testid="tasks-link-client"
+					href={`/clients/${r.ticket.fkClientID}`}
+				>
+					{r.client}
+				</Link>
+			),
+		},
 		{
 			id: "due",
 			name: "Due",
 			width: 184,
 			allowsSorting: true,
 			render: (r) => (
-				<span className="flex items-baseline gap-2">
-					<DateCell overdue={r.overdue} value={r.task.DateDue} />
-					{r.task.TimeDue ? (
-						<span className="text-fg-muted tabular-nums">
-							{formatTime(r.task.TimeDue)}
-						</span>
-					) : null}
+				<span
+					className={
+						r.overdue ? "text-danger font-medium tabular-nums" : "tabular-nums"
+					}
+				>
+					{r.task.DateDue
+						? formatDateTime(
+								r.task.TimeDue
+									? `${r.task.DateDue}T${r.task.TimeDue}`
+									: r.task.DateDue,
+							)
+						: ""}
 				</span>
 			),
 		},
@@ -517,6 +534,11 @@ export default function TasksListPage() {
 									onPress={newTask}
 									variant="secondary"
 								>
+									<Plus
+										aria-hidden="true"
+										className="-ml-1 size-4"
+										strokeWidth={2}
+									/>
 									New Task
 								</Button>
 							) : (

@@ -1,6 +1,6 @@
 import { useAgentCompanies } from "@/entities/agent-company";
 import { useCases } from "@/entities/case";
-import { useClients } from "@/entities/client";
+import { clientTableName, useClients } from "@/entities/client";
 import { type SubPayment, useSubPayments } from "@/entities/sub-payment";
 import { useTickets } from "@/entities/ticket";
 import { type PaymentStatus, paymentStatus } from "./derive";
@@ -14,6 +14,7 @@ export interface PaymentRow {
 	caseId: string;
 	fileNumber: number | undefined;
 	client: string;
+	clientId: string | undefined;
 	agentCompany: string;
 	status: PaymentStatus;
 }
@@ -44,7 +45,8 @@ export function usePaymentRows(): PaymentRow[] {
 			pot: t?.POT ?? "",
 			caseId: t?.fkTicketFileNumberID ?? "",
 			fileNumber: kase?.FileNumber,
-			client: c ? `${c.Lastname}${c.FirstName ? `, ${c.FirstName}` : ""}` : "",
+			client: clientTableName(c),
+			clientId: c?.id,
 			agentCompany:
 				companies.find((x) => x.id === p.fkAgentID)?.CompanyName ?? "",
 			status: paymentStatus(p),

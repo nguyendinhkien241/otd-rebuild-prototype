@@ -7,7 +7,7 @@ import { useBankAccounts } from "@/entities/bank-account";
 import { useBankTypes } from "@/entities/bank-type";
 import { useBillableItems } from "@/entities/billable-item";
 import { useCases } from "@/entities/case";
-import { useClients } from "@/entities/client";
+import { clientTitleName, useClients } from "@/entities/client";
 import { useClientTrustTransfers } from "@/entities/client-trust-transfer";
 import { updateCost, useCosts } from "@/entities/cost";
 import { useInvoices } from "@/entities/invoice";
@@ -49,6 +49,7 @@ import {
 	type Column,
 	ComboBox,
 	DataTable,
+	EmptyState,
 	type FieldErrorRef,
 	FieldSpan,
 	FormDialog,
@@ -606,7 +607,7 @@ function RefundBody({
 			onSubmit={submit}
 			slug={SLUG}
 			submitLabel={isBadDebt ? "Process Bad Debt" : "Process Refund"}
-			title={`Refund Form${ticket ? ` · ${ticket.POT}` : ""}${client ? ` · ${client.FirstName ? `${client.Lastname}, ${client.FirstName}` : client.Lastname}` : ""}`}
+			title={`Refund Form${ticket ? `: ${ticket.POT}` : client ? `: ${clientTitleName(client)}` : ""}`}
 		>
 			<FormSection title="Refund">
 				{!ticketParam ? (
@@ -669,12 +670,11 @@ function RefundBody({
 									data-testid={F.lines}
 									dependencies={[order, amounts, isBadDebt]}
 									empty={
-										<p
-											className="text-body text-fg-muted py-4 text-center"
+										<EmptyState
+											className="py-8"
 											data-testid="payments-refund-lines-empty"
-										>
-											Select an offence first.
-										</p>
+											title="Select an offence first."
+										/>
 									}
 									getRowId={(l) => l.id}
 									onSelectionChange={changeSelection}

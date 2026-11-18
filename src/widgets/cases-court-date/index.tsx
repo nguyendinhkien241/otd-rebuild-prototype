@@ -318,7 +318,7 @@ function CourtDateForm({
 			size="md"
 			slug={SLUG}
 			submitLabel="Save"
-			title={`New Court Date · Case ${caseRow.FileNumber}`}
+			title={`New Court Date: Case ${caseRow.FileNumber}`}
 		>
 			<FormSection>
 				{warning ? (

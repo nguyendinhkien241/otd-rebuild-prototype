@@ -12,7 +12,6 @@ import {
 import { useSession } from "@/shared/lib/session";
 import { useDialogParam } from "@/shared/lib/use-dialog-param";
 import {
-	Button,
 	type Column,
 	DataTable,
 	DateCell,
@@ -124,7 +123,18 @@ export default function SubcontractingListPage() {
 			id: "client",
 			name: "Client",
 			allowsSorting: true,
-			render: (r) => r.client,
+			render: (r) =>
+				r.clientId ? (
+					<Link
+						className="block truncate"
+						data-testid="subcontracting-payments-link-client"
+						href={`/clients/${r.clientId}`}
+					>
+						{r.client}
+					</Link>
+				) : (
+					r.client
+				),
 		},
 		{
 			id: "agent-company",
@@ -171,17 +181,19 @@ export default function SubcontractingListPage() {
 		<PageBody data-testid="page-subcontracting-list" fill>
 			<PageHeader
 				className="pt-0"
-				primary={
-					isAdmin ? (
-						<Button
-							data-testid="subcontracting-list-btn-reports"
-							onPress={() => router.push("/subcontracting/reports")}
-							variant="primary"
-						>
-							Reports
-						</Button>
-					) : undefined
+				more={
+					isAdmin
+						? [
+								{
+									id: "reports",
+									label: "Reports",
+									"data-testid": "subcontracting-list-btn-reports",
+									href: "/subcontracting/reports",
+								},
+							]
+						: []
 				}
+				moreTestId="subcontracting-list-btn-more"
 				title="Subcontracting"
 			/>
 			<DataTable

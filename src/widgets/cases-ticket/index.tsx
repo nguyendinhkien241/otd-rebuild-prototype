@@ -773,8 +773,8 @@ function TicketForm({ caseRow, ticket, officeParam, ask, onClose }: FormProps) {
 				submitLabel="Save"
 				title={
 					ticket
-						? `Ticket ${ticket.POT} · Case ${caseRow.FileNumber}`
-						: `New Ticket · Case ${caseRow.FileNumber}`
+						? `Ticket ${ticket.POT}: Case ${caseRow.FileNumber}`
+						: `New Ticket: Case ${caseRow.FileNumber}`
 				}
 			>
 				{blockers.length > 0 ? (
@@ -1151,7 +1151,7 @@ function TicketForm({ caseRow, ticket, officeParam, ask, onClose }: FormProps) {
 				onOpenChange={setDeleting}
 				requiredMessage={msg("MSG_GLOBAL_E01")}
 				slug="cases-ticket-delete"
-				title="Delete Ticket"
+				title={`Delete Ticket${ticket ? `: ${ticket.POT}` : ""}`}
 				tone="danger"
 			/>
 			{/* MSG_CASE_C05: before saving a disposition on a ticket whose disclosure was requested but not received */}

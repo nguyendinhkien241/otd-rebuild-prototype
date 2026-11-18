@@ -305,7 +305,7 @@ function LineDialogBody({
 			}}
 			onSubmit={submit}
 			slug="billing-line"
-			title={`${existing ? "Edit Billing" : "Add Billing"}${ticket ? ` · ${ticket.POT}` : ""}`}
+			title={`${existing ? "Edit Billing" : "Add Billing"}${ticket ? `: ${ticket.POT}` : ""}`}
 		>
 			<FormSection title="Billing line">
 				<FieldSpan span={4}>

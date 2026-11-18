@@ -150,6 +150,11 @@ export default function TasksDescriptionsPage() {
 									onPress={create}
 									variant="secondary"
 								>
+									<Plus
+										aria-hidden="true"
+										className="-ml-1 size-4"
+										strokeWidth={2}
+									/>
 									New Description
 								</Button>
 							}

@@ -5,7 +5,7 @@ import { useState } from "react";
 import { useAgents } from "@/entities/agent";
 import { useAgentCompanies } from "@/entities/agent-company";
 import { useCases } from "@/entities/case";
-import { useClients } from "@/entities/client";
+import { clientTitleName, useClients } from "@/entities/client";
 import { useCourts } from "@/entities/court";
 import { useIcons } from "@/entities/icon";
 import { useProgramSettings } from "@/entities/program-settings";
@@ -109,9 +109,7 @@ export default function SubcontractingCasePage() {
 	const companyName = (id?: string) =>
 		companies.find((c) => c.id === id)?.CompanyName ?? "";
 
-	const clientName = client
-		? `${client.Lastname}${client.FirstName ? `, ${client.FirstName}` : ""}`
-		: "";
+	const clientName = clientTitleName(client);
 
 	// BR-SUB-13: active, not deleted, and not the office's own company.
 	const options = companies

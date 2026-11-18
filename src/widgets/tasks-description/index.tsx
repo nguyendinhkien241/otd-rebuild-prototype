@@ -205,7 +205,7 @@ function DescriptionForm({
 				message={msg("MSG_TSK_W02")}
 				onConfirm={persist}
 				onOpenChange={setWarn}
-				title="Rename Description"
+				title={`Rename Description: ${row?.CaseTaskDescription ?? ""}`}
 			/>
 			{deleter.dialog}
 		</>

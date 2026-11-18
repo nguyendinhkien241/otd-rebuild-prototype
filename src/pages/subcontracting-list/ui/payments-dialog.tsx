@@ -7,7 +7,7 @@ import { useState } from "react";
 import { useAgentCompanies } from "@/entities/agent-company";
 import { historyRows, useAuditEntries } from "@/entities/audit-entry";
 import { useCases } from "@/entities/case";
-import { useClients } from "@/entities/client";
+import { clientTitleName, useClients } from "@/entities/client";
 import type { SubPayment } from "@/entities/sub-payment";
 import { type Ticket, useTickets } from "@/entities/ticket";
 import { useUsers } from "@/entities/user";
@@ -166,9 +166,7 @@ function PaymentsBody({
 	const [removing, setRemoving] = useState(false);
 
 	const feeValue = Number.isFinite(fee) ? fee : undefined;
-	const clientName = client
-		? `${client.Lastname}${client.FirstName ? `, ${client.FirstName}` : ""}`
-		: "";
+	const clientName = clientTitleName(client);
 	const caseId = ticket.fkTicketFileNumberID;
 	const companyName = (id: string) =>
 		companies.find((c) => c.id === id)?.CompanyName ?? "";

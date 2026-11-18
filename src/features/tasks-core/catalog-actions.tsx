@@ -86,7 +86,7 @@ export function useDeleteDescription(options: { onDone?: () => void } = {}): {
 				if (!open) setTarget(null);
 			}}
 			slug="tasks-description-delete"
-			title="Delete Description"
+			title={`Delete Description${target ? `: ${target.CaseTaskDescription}` : ""}`}
 			tone="danger"
 		/>
 	);
@@ -133,7 +133,7 @@ export function useDeleteInitialTask(options: { onDone?: () => void } = {}): {
 				if (!open) setTarget(null);
 			}}
 			slug="tasks-initial-task-delete"
-			title="Delete Initial Task"
+			title={`Delete Initial Task${target ? `: ${target.TaskDescription}` : ""}`}
 			tone="danger"
 		/>
 	);
