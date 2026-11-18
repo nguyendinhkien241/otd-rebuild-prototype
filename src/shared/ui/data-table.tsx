@@ -53,7 +53,12 @@ export interface RowAction<T> {
 	id: string;
 	label: string | ((row: T) => string);
 	onAction: (row: T) => void;
+	/** No permission for the role (rbac X): the item is not shown. */
 	isHidden?: (row: T) => boolean;
+	/** Not possible in the row's state: the item shows dimmed with `disabledReason` under its label. */
+	isDisabled?: (row: T) => boolean;
+	/** Why the item is dimmed (required with `isDisabled`); linked with aria-describedby. */
+	disabledReason?: (row: T) => string;
 	danger?: boolean;
 	/** Default `<slug>-btn-<id>`. */
 	"data-testid"?: string;
@@ -414,7 +419,9 @@ export function DataTable<T>({
 																data-testid={
 																	a["data-testid"] ?? `${slug}-btn-${a.id}`
 																}
+																disabledReason={a.disabledReason?.(row)}
 																id={a.id}
+																isDisabled={a.isDisabled?.(row) ?? false}
 																key={a.id}
 															>
 																{typeof a.label === "function"

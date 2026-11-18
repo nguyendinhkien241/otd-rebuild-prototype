@@ -1,3 +1,4 @@
+export { openSnapshot } from "./api/openSnapshot";
 export {
 	allSnapShots,
 	createSnapShot,

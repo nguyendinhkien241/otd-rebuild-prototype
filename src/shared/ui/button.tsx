@@ -57,7 +57,8 @@ const sizes: Record<ButtonSize, string> = {
 	"icon-sm": "size-8",
 };
 
-/** The one button of the app. One `primary` per page or dialog; `danger-solid` only inside ConfirmDialog. */
+/** The one button of the app. One `primary` per page or dialog; `danger-solid` only inside ConfirmDialog and a
+ *  ReasonDialog with tone="danger" (both role=alertdialog). */
 export function Button({
 	variant = "secondary",
 	size = "md",

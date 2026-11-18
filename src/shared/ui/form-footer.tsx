@@ -10,8 +10,10 @@ export interface FormFooterProps {
 	onCancel: () => void;
 	submitLabel?: string;
 	isPending?: boolean;
-	/** Adds Delete (danger outline) at the far left; usually opens a ConfirmDialog. */
+	/** Adds Delete (danger outline) at the far left; usually opens a ConfirmDialog or ReasonDialog. */
 	onDelete?: () => void;
+	/** Label of that button (default "Delete", e.g. "Cancel Request"); its test id stays `<scope>-btn-delete`. */
+	deleteLabel?: string;
 	isDeleteDisabled?: boolean;
 	deleteDisabledReason?: string;
 	/** Other buttons (Complete, Reopen…), placed before Cancel. */
@@ -28,6 +30,7 @@ export function FormFooter({
 	submitLabel = "Save",
 	isPending,
 	onDelete,
+	deleteLabel = "Delete",
 	isDeleteDisabled,
 	deleteDisabledReason,
 	extraActions,
@@ -53,7 +56,7 @@ export function FormFooter({
 						onPress={onDelete}
 						variant="danger"
 					>
-						Delete
+						{deleteLabel}
 					</Button>
 				</div>
 			) : (

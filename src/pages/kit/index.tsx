@@ -8,6 +8,7 @@ import { KitFields } from "./fields";
 import { KitHomeSample } from "./home-sample";
 import { KitListSample } from "./list-sample";
 import { KitOverviewSample } from "./overview-sample";
+import { KitSharedSample } from "./shared-sample";
 import { KitTokens } from "./tokens";
 
 const CHAPTERS = [
@@ -19,6 +20,7 @@ const CHAPTERS = [
 	{ id: "kit-overview", label: "Overview" },
 	{ id: "kit-dialog", label: "Dialog form" },
 	{ id: "kit-home", label: "Home" },
+	{ id: "kit-shared", label: "Shared patterns" },
 ];
 
 function Kit() {
@@ -47,12 +49,13 @@ function Kit() {
 			<KitOverviewSample />
 			<KitDialogSample />
 			<KitHomeSample />
+			<KitSharedSample />
 		</PageBody>
 	);
 }
 
 /** /_kit: foundation components and screen patterns (not linked from any user page).
- *  The app shell's <Suspense> covers useSearchParams (?edit=1, ?dialog=kit-form). */
+ *  The app shell's <Suspense> covers useSearchParams (?edit=1, ?dialog=kit-form, ?dialog=kit-reason). */
 export default function KitPage() {
 	return <Kit />;
 }

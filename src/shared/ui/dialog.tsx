@@ -29,6 +29,8 @@ export interface DialogProps {
 	size?: "sm" | "md" | "lg";
 	/** Backdrop click closes (default false: long forms are not lost by a stray click). Esc always closes. */
 	isDismissable?: boolean;
+	/** Always `dlg-<slug>` (the default). Module code writes it out: check's static lint looks for it on the tag. */
+	"data-testid"?: `dlg-${string}`;
 }
 
 /** Plain modal dialog: header with title and close button, then DialogBody and DialogFooter. Use FormDialog for forms. */
@@ -40,6 +42,7 @@ export function Dialog({
 	children,
 	size = "md",
 	isDismissable = false,
+	...rest
 }: DialogProps) {
 	return (
 		<ModalOverlay
@@ -52,7 +55,10 @@ export function Dialog({
 				className={cn("w-full outline-none", widths[size])}
 				data-testid={`modal-${slug}`}
 			>
-				<RACDialog className={dialogSurface} data-testid={`dlg-${slug}`}>
+				<RACDialog
+					className={dialogSurface}
+					data-testid={rest["data-testid"] ?? `dlg-${slug}`}
+				>
 					{({ close }) => (
 						<>
 							<DialogHeader onClose={close} title={title} />

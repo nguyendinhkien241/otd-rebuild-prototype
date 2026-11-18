@@ -42,6 +42,7 @@ export { Dialog, DialogBody, DialogFooter, type DialogProps } from "./dialog";
 export { EmptyState, type EmptyStateProps } from "./empty-state";
 export { ErrorSummary, type FieldErrorRef, focusField } from "./error-summary";
 export { FileField, type FileFieldProps } from "./file-field";
+export { FilterBar, type FilterBarProps } from "./filter-bar";
 export { FormDialog, type FormDialogProps } from "./form-dialog";
 export { FormFooter, type FormFooterProps } from "./form-footer";
 export { FormPage, type FormPageProps } from "./form-page";
@@ -51,6 +52,13 @@ export {
 	ReadOnlyField,
 	RequiredNote,
 } from "./form-section";
+export {
+	HistoryDialog,
+	type HistoryDialogProps,
+	type HistoryRow,
+	HistoryTable,
+	type HistoryTableProps,
+} from "./history-table";
 export { IconButton, type IconButtonProps } from "./icon-button";
 export { type IncompleteMode, useIncompleteGuard } from "./incomplete-guard";
 export { DataField, type InfoGroup, InfoPanel } from "./info-panel";
@@ -65,6 +73,7 @@ export {
 } from "./menu";
 export { MultiSelect, type MultiSelectProps } from "./multi-select";
 export { NavLink, type NavLinkProps } from "./nav-link";
+export { NoAccess, type NoAccessProps } from "./no-access";
 export { CAD, NumberField, type NumberFieldProps } from "./number-field";
 export type { SelectOption } from "./options";
 export { PageBody, type PageBodyProps } from "./page-body";
@@ -80,6 +89,7 @@ export {
 	type RadioGroupProps,
 	type RadioProps,
 } from "./radio-group";
+export { ReasonDialog, type ReasonDialogProps } from "./reason-dialog";
 export { SearchField, type SearchFieldProps } from "./search-field";
 export {
 	SearchBox,

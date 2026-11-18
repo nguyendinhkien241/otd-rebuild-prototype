@@ -25,6 +25,8 @@ export interface FormPageProps {
 	submitLabel?: string;
 	isPending?: boolean;
 	onDelete?: () => void;
+	/** Label of the Delete button (default "Delete"); test id stays `<slug>-btn-delete`. */
+	deleteLabel?: string;
 	isDeleteDisabled?: boolean;
 	deleteDisabledReason?: string;
 	extraActions?: ReactNode;
@@ -50,6 +52,7 @@ export function FormPage({
 	submitLabel,
 	isPending,
 	onDelete,
+	deleteLabel,
 	isDeleteDisabled,
 	deleteDisabledReason,
 	extraActions,
@@ -86,6 +89,7 @@ export function FormPage({
 				</div>
 				<FormFooter
 					deleteDisabledReason={deleteDisabledReason}
+					deleteLabel={deleteLabel}
 					extraActions={extraActions}
 					isDeleteDisabled={isDeleteDisabled}
 					isPending={isPending}

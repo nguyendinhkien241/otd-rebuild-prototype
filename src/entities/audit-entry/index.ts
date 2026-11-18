@@ -1,4 +1,10 @@
 export {
+	type AuditValue,
+	historyRows,
+	type LogAuditInput,
+	logAudit,
+} from "./api/logAudit";
+export {
 	allAuditEntries,
 	createAuditEntry,
 	getAuditEntry,
