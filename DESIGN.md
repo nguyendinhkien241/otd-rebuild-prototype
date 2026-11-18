@@ -50,7 +50,7 @@ Dark mode: không `[ĐỀ XUẤT — khách chưa nói]`. Token đã tách theo 
 | Hàng bảng / ô nhập và nút / mục menu | 40px (`--spacing-row`) / 36px (`--spacing-control`) / 32px |
 | Lề | nội dung trang 32px hai bên; khoảng cách giữa các khối lớn 24–32px |
 | Thang bo góc | 6px cho nút, ô nhập, menu, dialog, banner (`--radius-control`, `--radius-surface`); 4px cho badge và mục trong danh sách chọn (`--radius-badge`) |
-| Đổ bóng | chỉ cho lớp nổi (popover, dialog, toast), nhuộm zinc (`--shadow-popover`, `--shadow-dialog`). Bề mặt trong trang không có bóng; nhóm bằng hairline và khoảng trắng |
+| Đổ bóng | chỉ cho lớp nổi (popover, dialog, toast), nhuộm zinc (`--shadow-popover`, `--shadow-dialog`). Bề mặt trong trang không có bóng; trang tổng quan thực thể dùng thẻ viền 1px (`Card`: nền `--color-paper`, viền `--color-line`, `--radius-surface`), nơi khác nhóm bằng hairline và khoảng trắng |
 | Chuyển động | thấp: chỉ transition hover/focus (≤ 150ms), `:active` nhích 1px; tôn trọng `prefers-reduced-motion` |
 
 ## 5. Mẫu màn
@@ -74,7 +74,9 @@ Luật có số; `check` và vòng tự soi đối chiếu mục này.
   6. danh sách con nằm trong tab, toàn chiều rộng, dưới khối thông tin;
   7. không đặt ô tìm trên trang chi tiết.
 
-  Thị giác theo B: không thẻ, không bóng; dải tóm tắt và khối thông tin ngăn bằng hairline. Lựa chọn giữa thẻ viền 1px (như ảnh C) và hairline được chốt bằng ảnh `/_kit` ở ◆B.
+  Thẻ viền 1px (`Card`, bo 6px, không bóng) cho dải tóm tắt (4 thẻ rời), khối thông tin và khối tab — người dùng chốt ở ◆B 2026-11-18; danh sách và form vẫn không thẻ.
+
+  Ghép: banner, dải tóm tắt, thẻ thông tin và thẻ tab cách nhau 24px (`flex flex-col gap-6`); khối tab dùng `<Tabs variant="card">` (DataTable trong panel tự lấp thẻ, không thêm khung).
 
   Chế độ chọn theo dòng **Chế độ** của SCR. SCR không ghi thì mặc định: sửa liền `[ĐỀ XUẤT — khách chưa nói]`. Client và Case: theo dòng Chế độ của SCR (xem trước, sửa sau).
   - *Xem trước, sửa sau:* trang mặc định chỉ đọc. Nút "Edit" mở chế độ sửa bằng `?edit=1` (đọc và ghi bằng `useEditParam()` ở `src/shared/lib/use-edit-param.ts`); Save hoặc Cancel đưa về chế độ xem. Plan ghi hai dòng cùng `page-<slug>`. Dòng gốc ghi SCR tổng quan nếu spec có (mọi trường Sửa được = Không), không thì `entity:<Tên>`. Dòng `…?edit=1` ghi SCR có trường sửa được. Không ghi SCR có trường sửa được vào dòng gốc: ở chế độ xem các ô chưa hiện nên `check` sẽ báo `missing`.
@@ -124,9 +126,10 @@ Hợp đồng mà `check` đọc (chi tiết ở `references/stack-react-aria-fs
 | Dialog (DialogBody, DialogFooter), FormDialog, FormPage, FormFooter, ConfirmDialog | `FormDialog` cho thêm/sửa: dialog (`dlg-<slug>`) + `<form noValidate>` (`page-<slug>`) + ErrorSummary trên thân + chân luôn thấy (Cancel/Save, `onDelete`, `isDeleteDisabled`, `extraActions`); chỉ thân dialog cuộn; `FormPage` cho form ở trang riêng; `ConfirmDialog` xác nhận thao tác phá dữ liệu (tên truy cập từ `title`); `useDialogParam` (shared/lib) lo `?dialog=<slug>` |
 | Toast (`toast.success/info/warning/error`) | thông báo thành công, lỗi nhẹ |
 | EmptyState, ErrorSummary, Banner | trạng thái rỗng (nút ở `action`); tóm tắt lỗi form có link vào ô (tiêu đề mặc định `MSG_GLOBAL_E13`); thông báo nằm sẵn trong trang (`banner-<slug>`, `tone`, `action`) |
-| FormSection (FieldSpan), InfoPanel, DataField | nhóm trường của form; khối thông tin chỉ đọc của trang tổng quan (nhóm xếp ngang tối đa 3, hairline dọc); một cặp nhãn/giá trị chỉ đọc |
-| PageHeader, PageBody, Breadcrumbs, Tabs (TabList, Tab `count?`, TabPanel), MenuTrigger + Menu (MenuItem, MenuGroup), Link (`tone` accent · plain), Mono | đầu trang: breadcrumbs ở trên tiêu đề, tiêu đề, `status` (badge cạnh tiêu đề), `meta`, bên phải `more` (menu ⋯, testid `moreTestId`, mặc định `header-btn-more`) · `secondary` (tối đa 2) · `primary` (1 nút, sát phải); MenuItem nhận `isDisabled` + `disabledReason` (chữ lý do dưới nhãn, nối `aria-describedby`), `danger`, `icon`; `<MenuTrigger>` bọc nút mở và `<Menu>` (Menu `standalone` chỉ cho /_kit); số đếm của Tab nằm ngoài tên tab (`aria-describedby`); `Mono` cho mã định danh |
-| SummaryStrip | dải tóm tắt của trang tổng quan thực thể: tối đa 4 ô `{ id, label, value, tone, hint, href }` (`<testid>-<id>`); số cỡ metric; `hint` tối đa 2 dòng (`line-clamp-2` + `title`) |
+| FormSection (FieldSpan), InfoPanel, DataField | nhóm trường của form; khối thông tin chỉ đọc của trang tổng quan (một `Card`, nhóm xếp ngang tối đa 3, hairline dọc trong thẻ); một cặp nhãn/giá trị chỉ đọc |
+| Card | thẻ viền 1px của trang tổng quan thực thể (◆B): `<Card data-testid? aria-label? className? padding?: "none" \| "md">`; nền paper, viền `line`, bo `--radius-surface` 6px, không bóng; `padding="md"` 20px trên dưới · 24px hai bên, `"none"` cho bảng và khối tab (DataTable, TabList bên trong tự lùi 24px và bỏ đường viền ngoài trùng viền thẻ); có `aria-label` thì render `<section>`; Card đặt trong Card chỉ còn là khối thường (không thẻ lồng thẻ). Không dùng cho danh sách và form |
+| PageHeader, PageBody, Breadcrumbs, Tabs (TabList, Tab `count?`, TabPanel), MenuTrigger + Menu (MenuItem, MenuGroup), Link (`tone` accent · plain), Mono | đầu trang: breadcrumbs ở trên tiêu đề, tiêu đề, `status` (badge cạnh tiêu đề), `meta`, bên phải `more` (menu ⋯, testid `moreTestId`, mặc định `header-btn-more`) · `secondary` (tối đa 2) · `primary` (1 nút, sát phải); MenuItem nhận `isDisabled` + `disabledReason` (chữ lý do dưới nhãn, nối `aria-describedby`), `danger`, `icon`; `<MenuTrigger>` bọc nút mở và `<Menu>` (Menu `standalone` chỉ cho /_kit); số đếm của Tab nằm ngoài tên tab (`aria-describedby`); `Tabs variant="card"` đặt cả khối tab (danh sách tab trên cùng, hairline dưới, panel bên dưới) trong một `Card` không padding: danh sách con của trang tổng quan dùng nó; panel không phải bảng tự thêm `className="p-6"`; `Mono` cho mã định danh |
+| SummaryStrip | dải tóm tắt của trang tổng quan thực thể: tối đa 4 thẻ rời (`Card`, cách nhau 16px, đệm 20px) `{ id, label, value, tone, hint, href }` (`<testid>-<id>`); nhãn caption, số cỡ metric tabular; `hint` tối đa 2 dòng (`line-clamp-2` + `title`) |
 | TodayCard | một khối của trang đầu: tiêu đề, số đếm (Badge theo `tone`), tối đa 5 dòng tóm tắt, link sang trang của hàng đợi (`<testid>-link`) |
 | GlobalSearch (widget app-shell), SearchBox, SearchResultList | ô tìm toàn cục ở header (combobox `shell-search`, nhóm đăng ký ở `SEARCH_GROUPS` của `src/app/search.ts`, nhóm không có kết quả thì ẩn). `SearchBox` là phần combobox của nền mà GlobalSearch dùng; module chỉ viết `Group` trả `<SearchResultList items onNavigate data-testid>` (mỗi kết quả `<testid>-<id>`) |
 | TodayLine | một dòng tóm tắt trong TodayCard (chữ chính trái, sự kiện ngắn phải) |

@@ -2,6 +2,7 @@
 
 import type { ReactNode } from "react";
 import { cn } from "@/shared/lib/cn";
+import { Card } from "./card";
 import { Link } from "./link";
 
 export interface SummaryItem {
@@ -29,8 +30,8 @@ const cols: Record<number, string> = {
 	4: "grid-cols-4",
 };
 
-/** Ledger strip of an entity overview: up to 4 large tabular figures between two hairlines,
- *  divided by vertical hairlines. No cards. Each cell `<testid>-<id>`. An empty value stays blank. */
+/** Summary strip of an entity overview: up to 4 separate 1px bordered cards (16px apart), each with a
+ *  caption label and a large tabular figure (DESIGN.md §5, ◆B). Each cell `<testid>-<id>`. An empty value stays blank. */
 export function SummaryStrip({
 	items,
 	...rest
@@ -42,17 +43,15 @@ export function SummaryStrip({
 	const shown = items.slice(0, 4);
 	return (
 		<dl
-			className={cn(
-				"border-line -mx-3 grid border-y",
-				cols[shown.length] ?? "grid-cols-4",
-			)}
+			className={cn("grid gap-4", cols[shown.length] ?? "grid-cols-4")}
 			data-testid={testId}
 		>
 			{shown.map((it) => (
-				<div
-					className="border-line flex min-w-0 flex-col gap-1 border-l px-6 py-5 first:border-l-0 first:pl-3"
+				<Card
+					className="flex flex-col gap-1 p-5"
 					data-testid={`${testId}-${it.id}`}
 					key={it.id}
+					padding="none"
 				>
 					<dt className="text-caption text-fg-muted font-medium">{it.label}</dt>
 					<dd
@@ -82,7 +81,7 @@ export function SummaryStrip({
 							{it.hint}
 						</dd>
 					) : null}
-				</div>
+				</Card>
 			))}
 		</dl>
 	);

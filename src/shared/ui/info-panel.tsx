@@ -1,5 +1,6 @@
 import type { ReactNode } from "react";
 import { cn } from "@/shared/lib/cn";
+import { Card } from "./card";
 
 export interface InfoGroup {
 	id: string;
@@ -16,8 +17,8 @@ const cols: Record<number, string> = {
 	3: "grid-cols-3",
 };
 
-/** Read-only fields of an entity overview: up to 3 titled groups side by side, divided by vertical
- *  hairlines, closed by a hairline below. No cards, no right column. Each group `<testid>-<id>`. */
+/** Read-only fields of an entity overview: one 1px bordered card (DESIGN.md §5, ◆B) holding up to 3 titled
+ *  groups side by side, divided by vertical hairlines. No right column. Each group `<testid>-<id>`. */
 export function InfoPanel({
 	groups,
 	...rest
@@ -29,17 +30,14 @@ export function InfoPanel({
 	const testId = rest["data-testid"];
 	const shown = groups.slice(0, 3);
 	return (
-		<section
+		<Card
 			aria-label={rest["aria-label"]}
-			className={cn(
-				"border-line -mx-3 grid border-b py-6",
-				cols[shown.length] ?? "grid-cols-3",
-			)}
+			className={cn("grid", cols[shown.length] ?? "grid-cols-3")}
 			data-testid={testId}
 		>
 			{shown.map((g) => (
 				<div
-					className="border-line min-w-0 border-l px-6 first:border-l-0 first:pl-3"
+					className="border-line min-w-0 border-l px-6 first:border-l-0 first:pl-0 last:pr-0"
 					data-testid={`${testId}-${g.id}`}
 					key={g.id}
 				>
@@ -54,7 +52,7 @@ export function InfoPanel({
 					</dl>
 				</div>
 			))}
-		</section>
+		</Card>
 	);
 }
 

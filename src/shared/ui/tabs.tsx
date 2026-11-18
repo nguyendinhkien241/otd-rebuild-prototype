@@ -12,16 +12,21 @@ import {
 	type TabsProps as RACTabsProps,
 } from "react-aria-components";
 import { cn } from "@/shared/lib/cn";
+import { Card, useCard } from "./card";
 
 export interface TabsProps extends Omit<RACTabsProps, "className" | "style"> {
+	/** "card": the whole block (tab list on top, hairline under it, panels below) sits in one flush Card;
+	 *  a DataTable in a panel fills the card without its own outer lines. Child lists of an entity overview use it. */
+	variant?: "plain" | "card";
 	className?: string;
 	"data-testid": string;
 }
 
-export function Tabs({ className, ...props }: TabsProps) {
-	return (
+export function Tabs({ variant = "plain", className, ...props }: TabsProps) {
+	const tabs = (
 		<RACTabs {...props} className={cn("flex min-h-0 flex-col", className)} />
 	);
+	return variant === "card" ? <Card padding="none">{tabs}</Card> : tabs;
 }
 
 export interface TabListProps<T>
@@ -35,11 +40,13 @@ export function TabList<T extends object>({
 	className,
 	...props
 }: TabListProps<T>) {
+	const flush = useCard()?.flush;
 	return (
 		<RACTabList
 			{...props}
 			className={cn(
-				"border-line -mx-3 flex items-end gap-6 border-b px-3",
+				"border-line flex items-end gap-6 border-b",
+				flush ? "px-6" : "-mx-3 px-3",
 				className,
 			)}
 		/>

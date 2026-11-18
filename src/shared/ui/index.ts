@@ -17,6 +17,7 @@ export {
 	type ButtonSize,
 	type ButtonVariant,
 } from "./button";
+export { Card, type CardProps } from "./card";
 export { DateCell, MoneyCell, Mono } from "./cells";
 export {
 	Checkbox,

@@ -27,6 +27,7 @@ import {
 	TableHeader,
 } from "react-aria-components";
 import { cn } from "@/shared/lib/cn";
+import { useCard } from "./card";
 import { CheckboxBox } from "./checkbox";
 import { EmptyState } from "./empty-state";
 import { IconButton } from "./icon-button";
@@ -156,6 +157,7 @@ export function DataTable<T>({
 		setPage(1);
 	}
 
+	const card = useCard();
 	const pageCount = Math.max(1, Math.ceil(rows.length / pageSize));
 	const current = Math.min(page, pageCount);
 	const pageRows = rows.slice((current - 1) * pageSize, current * pageSize);
@@ -170,7 +172,16 @@ export function DataTable<T>({
 	const selectable = selectionMode === "multiple";
 	const byId = new Map(pageRows.map((r) => [getRowId(r), r] as const));
 
-	const cellBase = "h-row border-line border-b px-3 align-middle text-fg";
+	// Inside a flush Card (e.g. Tabs variant="card"): inset 24px instead of bleeding 12px past the text,
+	// and drop the last row's line so it does not double the card border.
+	const flush = Boolean(card?.flush);
+	const bleed = flush ? "px-6" : "-mx-3 px-3";
+	const edge = flush ? "first:pl-6 last:pr-6" : null;
+	const cellBase = cn(
+		"h-row border-line text-fg border-b px-3 align-middle",
+		edge,
+		flush && "group-last/row:border-b-0",
+	);
 
 	return (
 		<div
@@ -179,7 +190,12 @@ export function DataTable<T>({
 			data-testid={testId}
 		>
 			{toolbarStart || search ? (
-				<div className="border-line -mx-3 flex shrink-0 items-end justify-between gap-6 border-b px-3">
+				<div
+					className={cn(
+						"border-line flex shrink-0 items-end justify-between gap-6 border-b",
+						bleed,
+					)}
+				>
 					<div className="min-w-0">{toolbarStart}</div>
 					{search ? (
 						<SearchField
@@ -195,7 +211,8 @@ export function DataTable<T>({
 			) : null}
 			<div
 				className={cn(
-					"-mx-3 overflow-x-hidden",
+					"overflow-x-hidden",
+					!flush && "-mx-3",
 					fillHeight && "min-h-0 flex-1 overflow-y-auto",
 				)}
 			>
@@ -221,7 +238,10 @@ export function DataTable<T>({
 					<TableHeader className={cn(fillHeight && "sticky top-0 z-10")}>
 						{selectable ? (
 							<RACColumn
-								className="border-line bg-paper h-10 w-12 border-b px-3 text-left"
+								className={cn(
+									"border-line bg-paper h-10 w-12 border-b px-3 text-left",
+									edge,
+								)}
 								id="__select"
 							>
 								<RACCheckbox
@@ -239,6 +259,7 @@ export function DataTable<T>({
 								allowsSorting={c.allowsSorting}
 								className={cn(
 									"group border-line bg-paper text-caption text-fg-muted h-10 border-b px-3 font-medium whitespace-nowrap outline-none",
+									edge,
 									c.align === "right" ? "text-right" : "text-left",
 									c.allowsSorting && "data-[hovered]:text-fg cursor-default",
 									"data-[focus-visible]:outline-accent data-[focus-visible]:outline-2 data-[focus-visible]:-outline-offset-2",
@@ -276,7 +297,10 @@ export function DataTable<T>({
 						))}
 						{hasActions ? (
 							<RACColumn
-								className="border-line bg-paper h-10 w-14 border-b px-3"
+								className={cn(
+									"border-line bg-paper h-10 w-14 border-b px-3",
+									edge,
+								)}
 								id="__actions"
 							>
 								<span className="sr-only">Actions</span>
@@ -304,7 +328,10 @@ export function DataTable<T>({
 								>
 									{[0, 1, 2, 3, 4].map((i) => (
 										<div
-											className="h-row border-line flex items-center gap-6 border-b px-3"
+											className={cn(
+												"h-row border-line flex items-center gap-6 border-b",
+												flush ? "px-6 last:border-b-0" : "px-3",
+											)}
 											key={i}
 										>
 											<Skeleton className="w-16" />
@@ -408,7 +435,11 @@ export function DataTable<T>({
 			</div>
 			{state === "rows" && pageCount > 1 ? (
 				<div
-					className="text-body text-fg-muted -mx-3 flex h-12 shrink-0 items-center justify-between px-3"
+					className={cn(
+						"text-body text-fg-muted flex h-12 shrink-0 items-center justify-between",
+						bleed,
+						flush && "border-line border-t",
+					)}
 					data-part="pagination"
 				>
 					<span className="tabular-nums">

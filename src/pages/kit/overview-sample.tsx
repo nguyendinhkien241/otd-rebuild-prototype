@@ -300,6 +300,7 @@ function OverviewView({ onEdit }: { onEdit: () => void }) {
 					data-testid="kit-overview-tabs"
 					onSelectionChange={(k) => setTab(String(k))}
 					selectedKey={tab}
+					variant="card"
 				>
 					<TabList aria-label="Case sections">
 						<Tab
@@ -499,7 +500,7 @@ export function KitOverviewSample() {
 	return (
 		<KitSection
 			id="kit-overview"
-			note="Pattern: entity overview, view first and edit after. Breadcrumb, header (status, 1 primary, 2 secondary, ⋯), warning banner, summary strip, read-only groups divided by vertical hairlines, then child lists in full-width tabs. Edit opens the form in place (?edit=1); Save in the footer is the primary."
+			note="Pattern: entity overview, view first and edit after. Breadcrumb, header (status, 1 primary, 2 secondary, ⋯), warning banner, then 1px bordered cards: four summary cards, one card of read-only groups divided by vertical hairlines, one card of child lists in tabs. Lists and forms elsewhere stay without cards. Edit opens the form in place (?edit=1); Save in the footer is the primary."
 			title="Overview pattern"
 		>
 			<PatternNote>Sample page{isEditing ? " (edit mode)" : ""}</PatternNote>
