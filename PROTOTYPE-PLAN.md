@@ -1,4 +1,5 @@
 <!-- SUBAGENT: sonnet medium -->
+<!-- CONFIRMED: 2026-11-18 người dùng (◆C plan 3) -->
 
 # PROTOTYPE-PLAN — OTD v4
 
@@ -291,27 +292,27 @@ Ghi chú: `/subcontracting/[id]` là SCR-SUB-01 (id là Case; mở từ Case Det
 
 | Route | Tham số | Giá trị |
 |---|---|---|
-| /clients/[id] | id | TBD |
-| /clients/[id]?dialog=clients-conflict-check | id | TBD |
-| /clients/[id]?dialog=clients-financial-report | id | TBD |
-| /clients/[id]/history | id | TBD |
-| /cases/[id] | id | TBD |
-| /cases/[id]?edit=1&tab=financial | id | TBD |
-| /cases/[id]?dialog=cases-ticket | id | TBD |
-| /cases/[id]?dialog=cases-court-date | id | TBD |
-| /cases/[id]?dialog=cases-court-history | id | TBD |
-| /cases/[id]?dialog=cases-court-documents | id | TBD |
-| /cases/[id]?dialog=cases-history | id | TBD |
-| /cases/[id]/witnesses | id | TBD |
-| /cases/[id]/letters | id | TBD |
-| /cases/[id]/ticket-history | id | TBD |
-| /cases/[id]/work-sheet | id | TBD |
-| /disclosure/[id] | id | TBD |
-| /disclosure/[id]?dialog=disclosure-missing-items | id | TBD |
-| /disclosure/cases/[id] | id | TBD |
-| /disclosure/cases/[id]?dialog=disclosure-ticket | id | TBD |
-| /billing/[id] | id | TBD |
-| /billing/[id]?dialog=billing-line | id | TBD |
-| /billing/[id]?dialog=billing-expense | id | TBD |
-| /billing/[id]?dialog=billing-statement | id | TBD |
-| /subcontracting/[id] | id | TBD |
+| /clients/[id] | id | cli-0001 |
+| /clients/[id]?dialog=clients-conflict-check | id | cli-0002 |
+| /clients/[id]?dialog=clients-financial-report | id | cli-0001 |
+| /clients/[id]/history | id | cli-0001 |
+| /cases/[id] | id | case-24117 |
+| /cases/[id]?edit=1&tab=financial | id | case-24117 |
+| /cases/[id]?dialog=cases-ticket | id | case-24117 |
+| /cases/[id]?dialog=cases-court-date | id | case-24117 |
+| /cases/[id]?dialog=cases-court-history | id | case-24083 |
+| /cases/[id]?dialog=cases-court-documents | id | case-24117 |
+| /cases/[id]?dialog=cases-history | id | case-24117 |
+| /cases/[id]/witnesses | id | case-24117 |
+| /cases/[id]/letters | id | case-24117 |
+| /cases/[id]/ticket-history | id | case-24117 |
+| /cases/[id]/work-sheet | id | case-24117 |
+| /disclosure/[id] | id | dsc-0036 |
+| /disclosure/[id]?dialog=disclosure-missing-items | id | dsc-0036 |
+| /disclosure/cases/[id] | id | case-24035 |
+| /disclosure/cases/[id]?dialog=disclosure-ticket | id | case-24117 |
+| /billing/[id] | id | tkt-0002 |
+| /billing/[id]?dialog=billing-line | id | tkt-0004 |
+| /billing/[id]?dialog=billing-expense | id | tkt-0014 |
+| /billing/[id]?dialog=billing-statement | id | tkt-0002 |
+| /subcontracting/[id] | id | case-24077 |

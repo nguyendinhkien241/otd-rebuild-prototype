@@ -58,7 +58,7 @@ export const mockPaymentTypes: PaymentType[] = [
 	},
 	{
 		id: "pty-0008",
-		Description: "Refund — cash",
+		Description: "Refund (cash)",
 		ynRefund: true,
 		SystemCode: "refund_cash",
 		ynIsActive: true,
@@ -66,7 +66,7 @@ export const mockPaymentTypes: PaymentType[] = [
 	},
 	{
 		id: "pty-0009",
-		Description: "Refund — cheque",
+		Description: "Refund (cheque)",
 		ynRefund: true,
 		SystemCode: "refund_cheque",
 		ynIsActive: true,
@@ -74,7 +74,7 @@ export const mockPaymentTypes: PaymentType[] = [
 	},
 	{
 		id: "pty-0010",
-		Description: "Refund — debit",
+		Description: "Refund (debit)",
 		ynRefund: true,
 		SystemCode: "refund_debit",
 		ynIsActive: true,
@@ -82,7 +82,7 @@ export const mockPaymentTypes: PaymentType[] = [
 	},
 	{
 		id: "pty-0011",
-		Description: "Refund — credit card",
+		Description: "Refund (credit card)",
 		ynRefund: true,
 		SystemCode: "refund_credit_card",
 		ynIsActive: true,
@@ -90,7 +90,7 @@ export const mockPaymentTypes: PaymentType[] = [
 	},
 	{
 		id: "pty-0012",
-		Description: "Refund — e-transfer",
+		Description: "Refund (e-transfer)",
 		ynRefund: true,
 		SystemCode: "refund_e_transfer",
 		ynIsActive: true,

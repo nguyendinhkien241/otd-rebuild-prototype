@@ -68,7 +68,7 @@ Luật có số; `check` và vòng tự soi đối chiếu mục này.
 - **Bộ lọc** (một chỗ cho mỗi loại, mọi trang như nhau):
   - một ô lọc ngang hàng tab hoặc ô tìm (vd "Type", "Search by", "Sort By"): trong `toolbarStart` của DataTable, sau `StatusTabs`;
   - từ hai ô lọc trở lên (khoảng ngày, nhiều `Select`, hộp tích "… only"): trong `FilterBar`, một hàng riêng ngay trên DataTable (dưới `PageHeader` và `Banner`), mỗi ô rộng 256px, không thẻ;
-  - chọn thực thể hoặc danh mục cho cả trang (tài khoản, tháng, danh mục): trong `PageHeader.children`.
+  - chọn thực thể hoặc danh mục cho cả trang (tài khoản, tháng, danh mục): trong `PageHeader.children`; liên kết sang các hàng đợi cùng module (điều hướng, không phải lọc, vd ba hàng đợi của disclosure) cũng đặt ở đây.
 - **Quyền:**
   - mục menu, nút và mục ⋯ mà vai không có quyền (rbac `X`) thì ẩn hẳn: không render nút, mục ⋯ dùng `isHidden`;
   - mục ⋯ vai có quyền nhưng bản ghi không ở trạng thái cho phép: mờ kèm lý do (`isDisabled` + `disabledReason` của `RowAction`), trừ khi SCR ghi rõ "ẩn" thì theo SCR;
@@ -79,7 +79,7 @@ Luật có số; `check` và vòng tự soi đối chiếu mục này.
   - nút hoặc mục ⋯ "History": `HistoryDialog` với `rows = historyRows(useAuditEntries(), { entity, recordIds, userName })` của `@/entities/audit-entry`; lịch sử nằm trong trang: `HistoryTable`;
   - ghi audit: `logAudit({ entity, recordId, action, field?, oldValue?, newValue?, reason?, userId })` của `@/entities/audit-entry`, ngay sau lệnh ghi nó mô tả;
   - mở PDF đã lưu: `openSnapshot(snapshotId)` của `@/entities/snap-shot` (toast "Opened <ReportName>", không thấy thì `MSG_GLOBAL_E14`).
-- **Tiền:** mọi số tiền của ticket, Case, invoice, trust và đối chiếu chỉ tính qua `@/shared/lib/ticket-money`, `@/shared/lib/trust-balance`, `@/shared/lib/reconcile`; trang, widget, feature không viết lại công thức. Chữ ký đầy đủ và ví dụ: `plan/_shared.md`.
+- **Tiền:** số còn nợ (REQ-BIL-09), trust (sổ sách/khả dụng), CAP, phát hành invoice, dòng phí tự lập (REQ-BIL-03/04) và số đối chiếu chỉ tính qua `@/shared/lib/ticket-money`, `@/shared/lib/trust-balance`, `@/shared/lib/reconcile`; trang, widget, feature không viết lại các công thức đó. Công thức chỉ một màn dùng (vd CAP gồm HST khi nhập Fee, BR-CASE-44) được viết tại module, ghi nguồn BR. Chữ ký đầy đủ và ví dụ: `plan/_shared.md`.
 
   | Hàm | Trả | Nguồn |
   |---|---|---|
