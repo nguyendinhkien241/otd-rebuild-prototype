@@ -208,3 +208,4 @@ Lưu ý cho builder:
 <!-- FOUNDATION-CONFIRMED: 2026-11-18 người dùng (sau đợt 1 plan 3: tab aria-label, History xl, MultiSelect) @a4720a6 -->
 <!-- FOUNDATION-CONFIRMED: 2026-11-18 người dùng (sau đợt 2 plan 3: app-shell chờ hydrate + skip link, toast trên FormFooter) @f18982f -->
 <!-- FOUNDATION-CONFIRMED: 2026-11-18 người dùng (sau đợt 3 plan 3: DataTable Column.headerWrap) @96416b5 -->
+<!-- FOUNDATION-CONFIRMED: 2026-11-18 người dùng (sau review cuối plan 3: locale en-US, tiêu đề tab theo trang, sidebar) @cca48ec -->
