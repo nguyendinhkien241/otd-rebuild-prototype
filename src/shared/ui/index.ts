@@ -19,15 +19,22 @@ export {
 } from "./button";
 export { Card, type CardProps } from "./card";
 export { DateCell, MoneyCell, Mono } from "./cells";
-export { CountChip, type CountChipProps, type CountTone } from "./count-chip";
 export {
 	Checkbox,
 	CheckboxGroup,
 	type CheckboxGroupProps,
 	type CheckboxProps,
 } from "./checkbox";
+export {
+	Checklist,
+	type ChecklistProps,
+	ChecklistRow,
+	type ChecklistRowProps,
+} from "./checklist";
+export { ColumnChart, type ColumnDatum } from "./column-chart";
 export { ComboBox, type ComboBoxProps } from "./combo-box";
 export { ConfirmDialog, type ConfirmDialogProps } from "./confirm-dialog";
+export { CountChip, type CountChipProps, type CountTone } from "./count-chip";
 export {
 	type Column,
 	DataTable,
@@ -65,11 +72,6 @@ export { type IncompleteMode, useIncompleteGuard } from "./incomplete-guard";
 export { DataField, type InfoGroup, InfoPanel } from "./info-panel";
 export { Link, type LinkProps, type LinkTone } from "./link";
 export {
-	LinkCard,
-	type LinkCardProps,
-	type LinkCardStatus,
-} from "./link-card";
-export {
 	Menu,
 	MenuGroup,
 	MenuItem,
@@ -104,7 +106,19 @@ export {
 	type SearchResultEntry,
 	SearchResultList,
 } from "./search-result";
+export {
+	SectionNav,
+	type SectionNavItem,
+	type SectionNavProps,
+} from "./section-nav";
+export { type Segment, SegmentBar } from "./segment-bar";
 export { Select, type SelectProps } from "./select";
+export {
+	StatStrip,
+	StatTile,
+	type StatTileProps,
+	type StatTone,
+} from "./stat-tile";
 export {
 	type StatusTab,
 	StatusTabs,
@@ -117,17 +131,10 @@ export { TextField, type TextFieldProps } from "./text-field";
 export { TimeField, type TimeFieldProps } from "./time-field";
 export { ToastPreview, ToastRegionHost, toast } from "./toast";
 export {
-	StatStrip,
-	StatTile,
-	type StatTileProps,
-	type StatTone,
-} from "./stat-tile";
-export {
 	TodayCard,
 	type TodayCardProps,
-	TodayGroup,
 	TodayLine,
-	TodayQuiet,
+	type TodayTone,
 } from "./today-card";
 export { Tooltip, type TooltipProps } from "./tooltip";
 export { Avatar, Separator, Skeleton, Spinner } from "./utility";

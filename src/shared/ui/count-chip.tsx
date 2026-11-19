@@ -18,6 +18,8 @@ export interface CountChipProps {
 	/** Default "neutral". A zero count always renders neutral: nothing is waiting. */
 	tone?: CountTone;
 	size?: "sm" | "md";
+	/** Words after the number inside the chip, e.g. "overdue" gives "2 overdue". */
+	suffix?: string;
 	className?: string;
 	id?: string;
 	"aria-hidden"?: boolean;
@@ -29,6 +31,7 @@ export function CountChip({
 	count,
 	tone = "neutral",
 	size = "sm",
+	suffix,
 	className,
 	...rest
 }: CountChipProps) {
@@ -37,7 +40,7 @@ export function CountChip({
 		<span
 			aria-hidden={rest["aria-hidden"]}
 			className={cn(
-				"rounded-badge inline-flex items-center justify-center font-semibold tabular-nums",
+				"rounded-badge inline-flex items-center justify-center font-semibold whitespace-nowrap tabular-nums",
 				size === "sm"
 					? "text-caption h-5 min-w-5 px-1.5"
 					: "text-body h-6 min-w-7 px-2",
@@ -48,7 +51,7 @@ export function CountChip({
 			data-tone={shown}
 			id={rest.id}
 		>
-			{count}
+			{suffix ? `${count} ${suffix}` : count}
 		</span>
 	);
 }

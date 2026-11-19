@@ -2,6 +2,7 @@
 
 import { Link, PageBody, PageHeader } from "@/shared/ui";
 import { KitButtons } from "./buttons";
+import { KitDashboardParts } from "./dashboard-parts";
 import { KitDialogSample } from "./dialog-sample";
 import { KitFeedback } from "./feedback";
 import { KitFields } from "./fields";
@@ -19,6 +20,7 @@ const CHAPTERS = [
 	{ id: "kit-list", label: "List" },
 	{ id: "kit-overview", label: "Overview" },
 	{ id: "kit-dialog", label: "Dialog form" },
+	{ id: "kit-dashboard", label: "Dashboard parts" },
 	{ id: "kit-home", label: "Home" },
 	{ id: "kit-shared", label: "Shared patterns" },
 ];
@@ -48,6 +50,7 @@ function Kit() {
 			<KitListSample />
 			<KitOverviewSample />
 			<KitDialogSample />
+			<KitDashboardParts />
 			<KitHomeSample />
 			<KitSharedSample />
 		</PageBody>

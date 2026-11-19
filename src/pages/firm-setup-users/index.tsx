@@ -18,7 +18,6 @@ import {
 	isLastActiveAdmin,
 	isMfaEnrolled,
 	resetMfa,
-	SetupNav,
 	unlockAccount,
 	useLockedEmails,
 	useMfaEnrolled,
@@ -214,12 +213,14 @@ function UsersList() {
 	return (
 		<PageBody data-testid="page-firm-setup-users" fill>
 			<PageHeader
-				breadcrumbs={[{ label: "Firm Setup", href: "/firm-setup" }]}
+				breadcrumbs={[
+					{ label: "Firm Setup", href: "/firm-setup" },
+					{ label: "Users" },
+				]}
 				className="pt-0"
 				primary={newButton("primary")}
 				title="Users"
 			/>
-			<SetupNav />
 			<DataTable
 				aria-label="Users"
 				columns={columns}

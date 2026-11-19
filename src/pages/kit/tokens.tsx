@@ -1,21 +1,66 @@
 import { KitSection } from "./section";
 
 const SWATCHES: { name: string; className: string; use: string }[] = [
-	{ name: "paper", className: "bg-paper", use: "Page" },
-	{ name: "rail", className: "bg-rail", use: "Sidebar, read-only" },
+	{ name: "paper", className: "bg-paper", use: "Page, cards" },
+	{
+		name: "rail",
+		className: "bg-rail",
+		use: "Sidebar, section menu, read-only",
+	},
 	{ name: "hover", className: "bg-hover", use: "Row hover" },
-	{ name: "subtle", className: "bg-subtle", use: "Current nav, counts" },
+	{ name: "subtle", className: "bg-subtle", use: "Neutral counts, stubs" },
 	{ name: "line", className: "bg-line", use: "Hairlines" },
 	{ name: "line-strong", className: "bg-line-strong", use: "Input borders" },
 	{ name: "fg", className: "bg-fg", use: "Text" },
 	{ name: "fg-2", className: "bg-fg-2", use: "Secondary text" },
 	{ name: "fg-muted", className: "bg-fg-muted", use: "Labels, meta" },
-	{ name: "ink", className: "bg-ink", use: "Primary button" },
-	{ name: "accent", className: "bg-accent", use: "Links, focus, tab rule" },
-	{ name: "open", className: "bg-open", use: "Status Open" },
+	{
+		name: "brand",
+		className: "bg-brand",
+		use: "Logo green: nav rule, chart columns, bar segment. Never text",
+	},
+	{
+		name: "primary",
+		className: "bg-primary",
+		use: "Primary button, checked controls, selected tab",
+	},
+	{
+		name: "primary-fg",
+		className: "bg-primary-fg",
+		use: "Green text: current nav, brand figures",
+	},
+	{
+		name: "primary-bg",
+		className: "bg-primary-bg",
+		use: "Current nav fill, brand icon tile and chip",
+	},
+	{
+		name: "primary-line",
+		className: "bg-primary-line",
+		use: "Border of a brand tinted tile",
+	},
+	{ name: "ink", className: "bg-ink", use: "Tooltip, toast" },
+	{ name: "accent", className: "bg-accent", use: "Text links, focus ring" },
+	{ name: "open", className: "bg-open", use: "Status Open, OK checks" },
 	{ name: "closed", className: "bg-closed", use: "Status Closed" },
 	{ name: "danger", className: "bg-danger", use: "Owing, overdue, errors" },
-	{ name: "warning", className: "bg-warning", use: "Warning banner" },
+	{ name: "warning", className: "bg-warning", use: "Warning text" },
+	{
+		name: "warning-mark",
+		className: "bg-warning-mark",
+		use: "Amber rule and bar segment. Never text",
+	},
+	{
+		name: "danger-tint",
+		className: "bg-danger-tint",
+		use: "Danger count chip",
+	},
+	{
+		name: "warning-tint",
+		className: "bg-warning-tint",
+		use: "Warning count chip, attention note",
+	},
+	{ name: "open-tint", className: "bg-open-tint", use: "Open count chip" },
 ];
 
 const TYPE: { token: string; className: string; sample: string }[] = [
@@ -66,7 +111,7 @@ export function KitTokens() {
 	return (
 		<KitSection
 			id="kit-tokens"
-			note="One neutral family; ink for the one primary action; cobalt only for links, focus and the selected tab. Status colours carry meaning only. The logo red stays in the logo."
+			note="One zinc family for text, lines and quiet surfaces; the logo green, deepened to pass AA, for the one primary action, the current nav item, the selected tab and headline figures; cobalt only for text links and focus. Status colours carry meaning only. The logo red and yellow stay in the logo."
 			title="Tokens"
 		>
 			<div className="grid grid-cols-5 gap-x-6 gap-y-6">
@@ -126,7 +171,7 @@ export function KitTokens() {
 					<div className="mt-2">control 36px</div>
 				</div>
 				<div>
-					<div className="h-menu-item rounded-control bg-subtle" />
+					<div className="h-menu-item rounded-control bg-primary-bg" />
 					<div className="mt-2">menu item 32px</div>
 				</div>
 			</div>

@@ -93,6 +93,10 @@
 	--color-warning-tint: #f7efd6;
 	--color-open-tint: #e3f3e7;
 
+	/* Marks that carry no text (the top rule of a waiting home card, a segment of a bar): the warning
+	 * text colour is too dark to read as amber in a 3px mark. Never used for text. */
+	--color-warning-mark: #d69e2e;
+
 	/* Type scale. Body is 14px; 13px (caption) only for column headers, field labels and help text. */
 	--text-*: initial;
 	--text-caption: 0.8125rem;

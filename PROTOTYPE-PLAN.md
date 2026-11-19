@@ -12,9 +12,10 @@ Viết mới từ spec (build-frontend 0.2). Mỗi module một mục; subagent 
 |---|---|---|---|---|
 | /login | page-firm-setup-login | SCR-FIRM-01 | REQ-FIRM-15 | MSG_FIRM_E16, MSG_GLOBAL_E12 |
 | /account/password | page-firm-setup-password | SCR-FIRM-02 | REQ-FIRM-15 | MSG_FIRM_E14, MSG_FIRM_E16, MSG_GLOBAL_E13, MSG_FIRM_E18 |
-| /firm-setup | page-firm-setup-users | entity:User | REQ-FIRM-01 |  |
-| /firm-setup?dialog=firm-setup-user | page-firm-setup-user | entity:User | REQ-FIRM-01 | MSG_FIRM_E01, MSG_FIRM_E02, MSG_FIRM_E14, MSG_FIRM_W02, MSG_GLOBAL_E05, MSG_GLOBAL_E13, MSG_GLOBAL_E31 |
-| /firm-setup?dialog=firm-setup-history | page-firm-setup-history | entity:AuditEntry | REQ-FIRM-10 |  |
+| /firm-setup | page-firm-setup-overview | entity:ProgramSettings |  |  |
+| /firm-setup/users | page-firm-setup-users | entity:User | REQ-FIRM-01 |  |
+| /firm-setup/users?dialog=firm-setup-user | page-firm-setup-user | entity:User | REQ-FIRM-01 | MSG_FIRM_E01, MSG_FIRM_E02, MSG_FIRM_E14, MSG_FIRM_W02, MSG_GLOBAL_E05, MSG_GLOBAL_E13, MSG_GLOBAL_E31 |
+| /firm-setup/users?dialog=firm-setup-history | page-firm-setup-history | entity:AuditEntry | REQ-FIRM-10 |  |
 | /firm-setup/settings | page-firm-setup-settings | entity:ProgramSettings | REQ-FIRM-02 | MSG_FIRM_E07, MSG_FIRM_E14, MSG_GLOBAL_E05, MSG_GLOBAL_E11, MSG_GLOBAL_E13, MSG_GLOBAL_E14, MSG_GLOBAL_E31 |
 | /firm-setup/offices | page-firm-setup-offices | entity:Office | REQ-FIRM-03 |  |
 | /firm-setup/offices?dialog=firm-setup-office | page-firm-setup-office | entity:Office | REQ-FIRM-03 | MSG_FIRM_E05, MSG_GLOBAL_E05, MSG_GLOBAL_E13, MSG_GLOBAL_E24, MSG_GLOBAL_E31 |
@@ -32,7 +33,7 @@ Viết mới từ spec (build-frontend 0.2). Mỗi module một mục; subagent 
 | /firm-setup/catalogs?dialog=firm-setup-catalog-item | page-firm-setup-catalog-item | entity:Court | REQ-FIRM-08 | MSG_FIRM_E05, MSG_FIRM_E14, MSG_FIRM_W01, MSG_GLOBAL_E05, MSG_GLOBAL_E13, MSG_GLOBAL_E24, MSG_GLOBAL_E28, MSG_GLOBAL_E31 |
 | /firm-setup/catalogs?dialog=firm-setup-court-note | page-firm-setup-court-note | entity:CourtNote | REQ-FIRM-16 | MSG_GLOBAL_E05, MSG_GLOBAL_E13 |
 
-Ghi chú: Module không có SCR: mọi màn suy từ thực thể. `/firm-setup` là danh sách người dùng; các trang con nằm dưới `/firm-setup/...`.
+Ghi chú: Module không có SCR: mọi màn suy từ thực thể. `/firm-setup` là trang tổng quan (Overview, chỉ ROLE-ADMIN; STAFF bị chuyển về `/firm-setup/catalogs` theo R18), danh sách người dùng ở `/firm-setup/users`; các trang con nằm dưới `/firm-setup/...` và dùng chung menu con dọc bên trái (layout `app/firm-setup/layout.tsx`). Overview và menu dọc chỉ trình bày lại dữ liệu đã có, người dùng chọn ở khảo sát v5 2026-11-19.
 
 Ghi chú: `/firm-setup/catalogs` là một màn danh mục chung: chọn một trong các danh mục của REQ-FIRM-08 (`?catalog=<tên>`, vd `?catalog=agent-company`); dialog `firm-setup-court-note` mở từ dòng Court. `/firm-setup/payment-types` có thêm danh sách BankType (hai mã hệ thống, chỉ sửa nhãn) theo REQ-FIRM-06. Dialog `firm-setup-payment-type` nhận `&type=bank-type` để sửa nhãn BankType (hai mã hệ thống), dùng chung dialog, không có dòng riêng.
 

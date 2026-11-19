@@ -1,113 +1,125 @@
 "use client";
 
 import { ArrowRight } from "lucide-react";
-import { createContext, type ReactNode, useContext } from "react";
+import type { ReactNode } from "react";
 import { cn } from "@/shared/lib/cn";
-
-const TodayQuietContext = createContext(false);
-
-/** Wraps the lower-priority blocks of the home dashboard: their TodayCards render quiet (rail fill, no border,
- *  no level rule, grey icon); the count chip keeps its level. */
-export function TodayQuiet({ children }: { children: ReactNode }) {
-	return (
-		<TodayQuietContext.Provider value={true}>{children}</TodayQuietContext.Provider>
-	);
-}
-import { CountChip } from "./count-chip";
 import { Link } from "./link";
+
+/** Level of a home block. danger: overdue or blocking work · warning: needs attention soon · brand: a headline queue
+ *  with no urgency · neutral: just a size. A count of 0 always reads neutral (nothing is waiting). */
+export type TodayTone = "neutral" | "brand" | "warning" | "danger";
 
 export interface TodayCardProps {
 	title: string;
 	count: number;
-	/** Level of the queue: "danger" for overdue or blocking work, "warning" for attention. A count of 0 is quiet. */
-	tone?: "default" | "warning" | "danger";
+	/** Level of the queue: colours the big count and the icon tile; danger and warning also draw the 3px top
+	 *  rule while the count is above zero. Default "neutral". */
+	tone?: TodayTone;
 	/** A lucide icon element that names the queue (shown in a tinted square before the title). */
 	icon?: ReactNode;
-	/** One caption line under the title (e.g. the range the count covers). */
-	subtitle?: ReactNode;
+	/** Words after the big count, e.g. "due today or earlier". */
+	caption?: ReactNode;
+	/** Right of the count: a second figure, e.g. a CountChip "2 overdue" or "15 in the next 7 days". */
+	aside?: ReactNode;
 	/** The page of the queue. */
 	href: string;
-	/** Link text, e.g. "Open tasks". */
+	/** Link text, e.g. "Open my tasks". */
 	linkLabel: string;
-	/** Summary lines (TodayCard renders them as given). */
+	/** Summary lines, a chart or a breakdown (TodayCard renders them as given). */
 	children?: ReactNode;
+	className?: string;
 	/** `card-<slug>`; the link gets `<testid>-link`. */
 	"data-testid": string;
 }
 
-const chipTone = {
-	default: "neutral",
-	warning: "warning",
-	danger: "danger",
-} as const;
-const iconTone = {
-	default: "bg-primary-bg text-primary-fg",
+const countTone: Record<TodayTone, string> = {
+	neutral: "text-fg",
+	brand: "text-primary-fg",
+	warning: "text-warning",
+	danger: "text-danger",
+};
+const iconTone: Record<TodayTone, string> = {
+	neutral: "bg-subtle text-fg-2",
+	brand: "bg-primary-bg text-primary-fg",
 	warning: "bg-warning-bg text-warning",
 	danger: "bg-danger-bg text-danger",
-} as const;
-const ruleTone = {
-	default: "border-l-line",
-	warning: "border-l-warning",
-	danger: "border-l-danger",
-} as const;
+};
+const ruleTone: Partial<Record<TodayTone, string>> = {
+	warning: "bg-warning-mark",
+	danger: "bg-danger",
+};
 
-/** One block of the home dashboard (v5): a 1px hairline box whose left edge carries the level of the queue
- *  (3px danger or warning rule while work is waiting), an icon that names the queue, a tinted count, the summary
- *  lines and a link to the queue. */
+/** One block of the home bento (v5): 1px hairline box, a 3px level rule on the top edge while urgent work waits,
+ *  an icon tile and title, a large count in the level colour with its caption and an optional second figure,
+ *  then lines or a chart, and the link to the queue at the bottom. */
 export function TodayCard({
 	title,
 	count,
-	tone = "default",
+	tone = "neutral",
 	icon,
-	subtitle,
+	caption,
+	aside,
 	href,
 	linkLabel,
 	children,
+	className,
 	...rest
 }: TodayCardProps) {
 	const testId = rest["data-testid"];
-	const level = count === 0 ? "default" : tone;
-	const quiet = useContext(TodayQuietContext);
+	const level: TodayTone = count === 0 ? "neutral" : tone;
+	const rule = ruleTone[level];
 	return (
 		<section
 			aria-label={title}
 			className={cn(
-				"rounded-surface flex min-w-0 flex-col border px-5 pt-4 pb-4",
-				quiet ? "bg-rail border-transparent" : "border-line bg-paper",
-				!quiet && level !== "default" && cn("border-l-3", ruleTone[level]),
+				"rounded-surface border-line bg-paper relative flex min-w-0 flex-col overflow-hidden border px-5 pt-5 pb-4",
+				className,
 			)}
-			data-quiet={quiet ? "" : undefined}
-			data-testid={testId}
 			data-level={level}
+			data-testid={testId}
 		>
+			{rule ? (
+				<span
+					aria-hidden="true"
+					className={cn("absolute inset-x-0 top-0 h-0.75", rule)}
+				/>
+			) : null}
 			<div className="flex items-center gap-3">
 				{icon ? (
 					<span
 						aria-hidden="true"
 						className={cn(
 							"rounded-control flex size-8 shrink-0 items-center justify-center [&_svg]:size-4",
-							quiet ? "bg-paper text-fg-2" : iconTone[level],
+							iconTone[level],
 						)}
 					>
 						{icon}
 					</span>
 				) : null}
-				<div className="min-w-0 flex-1">
-					<h2 className="text-fg text-lead truncate font-semibold">{title}</h2>
-					{subtitle ? (
-						<p className="text-caption text-fg-muted truncate">{subtitle}</p>
+				<h2 className="text-fg text-lead truncate font-semibold">{title}</h2>
+			</div>
+			<div className="mt-3 flex items-end justify-between gap-4">
+				<p className="flex min-w-0 items-baseline gap-2">
+					<span
+						className={cn(
+							"text-metric font-semibold tabular-nums",
+							countTone[level],
+						)}
+						data-testid={`${testId}-count`}
+					>
+						{count}
+					</span>
+					{caption ? (
+						<span className="text-body text-fg-muted truncate">{caption}</span>
 					) : null}
-				</div>
-				<CountChip count={count} size="md" tone={chipTone[tone]} />
+				</p>
+				{aside ? <div className="mb-1 shrink-0">{aside}</div> : null}
 			</div>
 			{children ? (
-				<div className="text-body text-fg-2 mt-3 flex flex-1 flex-col">
-					{children}
-				</div>
-			) : (
-				<div className="flex-1" />
-			)}
-			<div className="mt-3">
+				<div className="text-body text-fg-2 mt-3 flex flex-col">{children}</div>
+			) : null}
+			<div className="mt-auto pt-3" />
+			<div className="border-line border-t pt-3">
 				<Link
 					className="text-body inline-flex items-center gap-1.5 font-medium"
 					data-testid={`${testId}-link`}
@@ -143,28 +155,14 @@ export function TodayLine({
 				<span
 					className={cn(
 						"shrink-0 tabular-nums",
-						asideTone === "danger" ? "text-danger font-medium" : "text-fg-muted",
+						asideTone === "danger"
+							? "text-danger font-medium"
+							: "text-fg-muted",
 					)}
 				>
 					{aside}
 				</span>
 			) : null}
-		</div>
-	);
-}
-
-/** A caption heading inside a TodayCard that groups the lines under it (e.g. a day). */
-export function TodayGroup({
-	label,
-	aside,
-}: {
-	label: ReactNode;
-	aside?: ReactNode;
-}) {
-	return (
-		<div className="text-caption text-fg-muted flex items-center justify-between pt-3 pb-1 font-medium first:pt-0">
-			<span>{label}</span>
-			{aside ? <span className="tabular-nums">{aside}</span> : null}
 		</div>
 	);
 }

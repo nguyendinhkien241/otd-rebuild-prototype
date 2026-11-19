@@ -43,13 +43,16 @@ export function MonthsToReconcileToday() {
 
 	return (
 		<TodayCard
+			caption={
+				rows.length === 1 ? "trust account behind" : "trust accounts behind"
+			}
 			count={rows.length}
 			data-testid="card-months-to-reconcile"
 			href={monthsToReconcileHref(rows)}
 			icon={<ArrowLeftRight strokeWidth={1.75} />}
 			linkLabel="Open reconciliation"
 			title="Months to reconcile"
-			tone={rows.length > 0 ? "warning" : "default"}
+			tone="warning"
 		>
 			{rows.length === 0 ? (
 				<TodayLine>Every trust account is up to date.</TodayLine>

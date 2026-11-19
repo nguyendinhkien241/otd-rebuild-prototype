@@ -16,7 +16,6 @@ import {
 	type FieldIssue,
 	HistoryUrlDialog,
 	rangeError,
-	SetupNav,
 	useFieldIssues,
 } from "@/features/firm-setup-core";
 import { msg } from "@/shared/lib/messages";
@@ -477,7 +476,6 @@ function SettingsForm() {
 	return (
 		<>
 			<FormPage
-				before={<SetupNav />}
 				breadcrumbs={[
 					{ label: "Firm Setup", href: "/firm-setup" },
 					{ label: "Settings" },

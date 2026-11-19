@@ -16,7 +16,6 @@ import {
 	StatusTabs,
 } from "@/shared/ui";
 import { HistoryUrlDialog } from "./history-url-dialog";
-import { SetupNav } from "./setup-nav";
 
 export interface ConfigRow {
 	id: string;
@@ -61,7 +60,8 @@ export interface ConfigListProps<R extends ConfigRow> {
 	historyEntity?: string | ((row: R) => string);
 	/** In the header, under the title (the catalog picker). */
 	headerChildren?: ReactNode;
-	/** Under SetupNav, above the table (the catalog picker): SetupNav keeps the same place on every page. */
+	/** Under the header, above the table (the catalog picker). The section menu (SetupNav) is the vertical menu of
+	 *  the Firm Setup layout (app/firm-setup/layout.tsx), not part of the page. */
 	belowNav?: ReactNode;
 	/** More header items (⋯). */
 	more?: PageHeaderMoreItem[];
@@ -76,7 +76,7 @@ export interface ConfigListProps<R extends ConfigRow> {
 	"aria-label"?: string;
 }
 
-/** The list page of Firm Setup (DESIGN §5 list pattern): header with one primary, SetupNav, status tabs with counts and
+/** The list page of Firm Setup (DESIGN §5 list pattern): header with one primary, status tabs with counts and
  *  search on one row, whole-row click opens the edit dialog, ⋯ with Edit, Deactivate / Activate, extras, History.
  *  "Deleted" is a tab and History is a menu item for ROLE-ADMIN only (rbac). */
 export function ConfigList<R extends ConfigRow>({
@@ -206,7 +206,6 @@ export function ConfigList<R extends ConfigRow>({
 			>
 				{headerChildren}
 			</PageHeader>
-			<SetupNav />
 			{belowNav ? <div className="mb-4 shrink-0">{belowNav}</div> : null}
 			<DataTable
 				aria-label={rest["aria-label"] ?? title}

@@ -58,4 +58,9 @@ export { ConfigDialog } from "./ui/config-dialog";
 export { ConfigList, type ConfigRow } from "./ui/config-list";
 export { DuplicateConfirm } from "./ui/duplicate-confirm";
 export { HistoryUrlDialog } from "./ui/history-url-dialog";
-export { SetupNav } from "./ui/setup-nav";
+export {
+	SETUP_SECTIONS,
+	SetupLayout,
+	SetupNav,
+	type SetupSection,
+} from "./ui/setup-nav";

@@ -1,6 +1,6 @@
 # Module firm-setup — plan chi tiết (v4)
 
-Nguồn: `specs/modules/01_firm-setup` (SCR-FIRM-01/02 và các thực thể trong `data.md`; REQ-FIRM-01…10, 15, 16; BR-FIRM-*, VAL-FIRM-*, MSG_FIRM_*), `specs/registry/rbac.md` § firm-setup, `PROTOTYPE-PLAN.md` mục `## Module firm-setup` (21 dòng = 21 khối dưới đây). Module không có SCR cho phần lớn trang: mọi màn danh mục và cấu hình suy từ thực thể (`entity:<X>`), nên **toàn bộ thiết kế từng khối đó là `[ĐỀ XUẤT]`** (dựa trên trường của `data.md`); chỉ `/login` và `/account/password` có SCR. Chữ giao diện tiếng Anh; chữ nghiệp vụ lấy bằng `msg("MSG_…")`.
+Nguồn: `specs/modules/01_firm-setup` (SCR-FIRM-01/02 và các thực thể trong `data.md`; REQ-FIRM-01…10, 15, 16; BR-FIRM-*, VAL-FIRM-*, MSG_FIRM_*), `specs/registry/rbac.md` § firm-setup, `PROTOTYPE-PLAN.md` mục `## Module firm-setup` (22 dòng = 22 khối dưới đây; v5 thêm khối Overview ở `/firm-setup` và dời Users sang `/firm-setup/users`). Module không có SCR cho phần lớn trang: mọi màn danh mục và cấu hình suy từ thực thể (`entity:<X>`), nên **toàn bộ thiết kế từng khối đó là `[ĐỀ XUẤT]`** (dựa trên trường của `data.md`); chỉ `/login` và `/account/password` có SCR. Chữ giao diện tiếng Anh; chữ nghiệp vụ lấy bằng `msg("MSG_…")`.
 
 ## Dùng chung trong module
 
@@ -20,10 +20,10 @@ Nguồn: `specs/modules/01_firm-setup` (SCR-FIRM-01/02 và các thực thể tro
 ### Phân tầng (FSD)
 - `src/features/firm-setup-core/` — **một** feature dùng chung (page import; feature không import feature):
   - `model/auth-mock.ts` (hằng và hàm giả cho đăng nhập, xem khối `/login`), `model/lifecycle.ts` (`isUsed`, `lifecycleBlock`, `findDuplicate`, `rangeError`), `model/catalogs.ts` (cấu hình 26 danh mục ở khối `/firm-setup/catalogs`);
-  - `ui/setup-nav.tsx` (`SetupNav`), `ui/admin-gate.tsx` (`AdminOnly`), `ui/history-url-dialog.tsx` (`HistoryUrlDialog`: chỉ đọc `entity`, `record` từ URL rồi dựng `HistoryDialog` của `@/shared/ui`), `ui/active-badge.tsx` (`ActiveBadge({ active, retired? })`), `ui/duplicate-confirm.tsx` (`ConfirmDialog` MSG_FIRM_W01).
+  - `ui/setup-nav.tsx` (`SETUP_SECTIONS`, `SetupNav` dựng `SectionNav` của `@/shared/ui`, `SetupLayout` cho `app/firm-setup/layout.tsx`), `ui/admin-gate.tsx` (`AdminOnly`), `ui/history-url-dialog.tsx` (`HistoryUrlDialog`: chỉ đọc `entity`, `record` từ URL rồi dựng `HistoryDialog` của `@/shared/ui`), `ui/active-badge.tsx` (`ActiveBadge({ active, retired? })`), `ui/duplicate-confirm.tsx` (`ConfirmDialog` MSG_FIRM_W01).
 - Pages (mỗi trang một thư mục; dialog mở bằng `?dialog=` nằm trong `ui/` của trang cha, không phải slice riêng):
-  - `src/pages/firm-setup-login/`, `firm-setup-password/`, `firm-setup-users/` (+ `ui/user-dialog.tsx`), `firm-setup-settings/`, `firm-setup-offices/` (+ `ui/office-dialog.tsx`), `firm-setup-tax-rates/` (+ `ui/tax-rate-dialog.tsx`), `firm-setup-bank-accounts/` (+ `ui/bank-account-dialog.tsx`), `firm-setup-payment-types/` (+ `ui/payment-type-dialog.tsx`), `firm-setup-number-sequences/` (+ `ui/number-sequence-dialog.tsx`), `firm-setup-surcharge/` (+ `ui/surcharge-tier-dialog.tsx`), `firm-setup-catalogs/` (+ `ui/catalog-item-dialog.tsx`, `ui/court-note-dialog.tsx`).
-  - `HistoryUrlDialog` (dòng `/firm-setup?dialog=firm-setup-history`) nằm ở feature và được **mọi trang quản trị** mount (không chỉ `/firm-setup`).
+  - `src/pages/firm-setup-login/`, `firm-setup-password/`, `firm-setup-overview/`, `firm-setup-users/` (+ `ui/user-dialog.tsx`), `firm-setup-settings/`, `firm-setup-offices/` (+ `ui/office-dialog.tsx`), `firm-setup-tax-rates/` (+ `ui/tax-rate-dialog.tsx`), `firm-setup-bank-accounts/` (+ `ui/bank-account-dialog.tsx`), `firm-setup-payment-types/` (+ `ui/payment-type-dialog.tsx`), `firm-setup-number-sequences/` (+ `ui/number-sequence-dialog.tsx`), `firm-setup-surcharge/` (+ `ui/surcharge-tier-dialog.tsx`), `firm-setup-catalogs/` (+ `ui/catalog-item-dialog.tsx`, `ui/court-note-dialog.tsx`).
+  - `HistoryUrlDialog` (dòng `/firm-setup/users?dialog=firm-setup-history`) nằm ở feature và được **mọi trang quản trị** mount (không chỉ `/firm-setup/users`).
   - Không có `ReasonDialog`, `HistoryDialog`, `logAudit` riêng: dùng bản của Đợt 0 (`plan/_shared.md`): `ReasonDialog`, `HistoryDialog`, `NoAccess` của `@/shared/ui`; `logAudit`, `historyRows` của `@/entities/audit-entry`.
   - `useDialogParam(slug, { clear })` của từng dialog: `firm-setup-user` `["id"]`; `firm-setup-history` `["entity", "record"]`; `firm-setup-office`, `-tax-rate`, `-bank-account`, `-number-sequence`, `-surcharge-tier` `["id"]`; `firm-setup-payment-type` `["id", "type"]`; `firm-setup-catalog-item` `["id", "tab"]` (giữ `catalog`); `firm-setup-court-note` `["court", "note"]`. Mở kèm tham số bằng `openWith`.
 - `app/login/page.tsx`, `app/account/password/page.tsx`, `app/firm-setup/page.tsx`, `app/firm-setup/{settings,offices,tax-rates,bank-accounts,payment-types,number-sequences,surcharge,catalogs}/page.tsx` chỉ re-export `export { default } from "@/pages/<slug>"`.
@@ -43,7 +43,8 @@ Nguồn: `specs/modules/01_firm-setup` (SCR-FIRM-01/02 và các thực thể tro
 
 ### Nav
 Mục `Firm Setup` (`id: "firm-setup"`, `/firm-setup`, nhóm Admin, **cả hai vai** theo controller ruling R18) đã có trong `src/app/nav.ts`, không sửa. `/login` là route trần (`BARE_ROUTES`); `/account/password` mở từ menu người dùng của shell (mục "Change password" đã có), không có mục menu.
-Điều hướng trong module: mục menu chỉ có một cửa vào, nên mọi trang của module (trừ `/login`, `/account/password`) dựng `SetupNav` ngay dưới `PageHeader`: một thanh liên kết ngang `<nav aria-label="Firm setup sections">` (testid `firm-setup-nav`), mỗi mục là `Link tone="plain"` (`firm-setup-nav-<id>`), mục đang xem `aria-current="page"` có chữ `text-fg` đậm vừa và gạch chân 2px `border-accent` (cùng kiểu gạch chân tab). Thứ tự: "Users" `/firm-setup` · "Settings" `/firm-setup/settings` · "Offices" `/firm-setup/offices` · "Tax Rates" `/firm-setup/tax-rates` · "Bank Accounts" `/firm-setup/bank-accounts` · "Payment Types" `/firm-setup/payment-types` · "Number Sequences" `/firm-setup/number-sequences` · "Surcharge" `/firm-setup/surcharge` · "Catalogs" `/firm-setup/catalogs`. ROLE-STAFF chỉ thấy "Surcharge" và "Catalogs".
+Điều hướng trong module (v5): mục menu chỉ có một cửa vào, nên mọi trang của module (trừ `/login`, `/account/password`) nằm trong layout chung `app/firm-setup/layout.tsx` (`SetupLayout`): **menu con dọc bên trái** trong vùng nội dung (`SetupNav` = `SectionNav` 224px, nền `rail`, kẻ `line` bên phải, tiêu đề nhóm "Firm Setup"), trang ở cột phải tự cuộn. `<nav aria-label="Firm setup sections">` (testid `firm-setup-nav`), mỗi mục là `NavLink` có icon (`firm-setup-nav-<id>`), mục đang xem `aria-current="page"` theo kiểu mục sidebar đang mở (nền `primary-bg`, chữ và icon `primary-fg`, vạch `brand` 2px). Thứ tự: "Overview" `/firm-setup` (chỉ ROLE-ADMIN) · "Users" `/firm-setup/users` · "Settings" `/firm-setup/settings` · "Offices" `/firm-setup/offices` · "Tax Rates" `/firm-setup/tax-rates` · "Bank Accounts" `/firm-setup/bank-accounts` · "Payment Types" `/firm-setup/payment-types` · "Number Sequences" `/firm-setup/number-sequences` · "Surcharge" `/firm-setup/surcharge` · "Catalogs" `/firm-setup/catalogs`. ROLE-STAFF chỉ thấy "Surcharge" và "Catalogs".
+Vì sao có Overview và menu dọc: trình bày lại dữ liệu đã có, người dùng chọn ở khảo sát v5 2026-11-19 (bố cục hướng B "Dark Rail Command", thị giác hướng A "Brand Green Ledger"). Không thêm trường, luật, trạng thái hay MSG.
 
 ### Quyền theo vai
 `useSession()?.role` (rbac § firm-setup):
@@ -69,12 +70,13 @@ Trong `model/lifecycle.ts` và `model/auth-mock.ts`:
 | Từ (trang/nút) | Thao tác | Tới | Sau khi lưu / xong | Hành trình |
 |---|---|---|---|---|
 | Sidebar "Firm Setup" | bấm | `/firm-setup` (ADMIN) hoặc `/firm-setup/catalogs` (STAFF, qua `AdminOnly`) | — | — |
-| `SetupNav` (mọi trang quản trị) | bấm mục | trang tương ứng | — | — |
+| `SetupNav` (menu dọc, mọi trang quản trị) | bấm mục | trang tương ứng | — | — |
+| `/firm-setup` (Overview) | bấm ô số có link hoặc một dòng checklist | trang của mục | — | — |
 | Sidebar user menu "Sign out" | bấm | `/login` | phiên xoá | — |
 | `/login` | "Sign in" đúng | `/` (trang đầu) hoặc bước kế (đổi mật khẩu, MFA) | `signIn(...)` | — |
 | User menu "Change password" | bấm | `/account/password` | "Change password" → toast, `router.back()`; "Cancel" → `router.back()` | — |
-| `/firm-setup` | "New User" | `?dialog=firm-setup-user` | lưu → toast, đóng dialog | — |
-| `/firm-setup` | bấm cả hàng hoặc ⋯ "Edit" | `?dialog=firm-setup-user&id=<usr>` | lưu → toast, đóng dialog | — |
+| `/firm-setup/users` | "New User" | `?dialog=firm-setup-user` | lưu → toast, đóng dialog | — |
+| `/firm-setup/users` | bấm cả hàng hoặc ⋯ "Edit" | `?dialog=firm-setup-user&id=<usr>` | lưu → toast, đóng dialog | — |
 | mọi trang quản trị | ⋯ "History" (ADMIN) | `?dialog=firm-setup-history&entity=<Tên>&record=<id>` | đóng bỏ cả ba tham số | — |
 | dialog `firm-setup-user` | cảnh báo MSG_FIRM_W02, link "Transfer Tasks" | `/tasks?dialog=tasks-transfer&from=<userId>` (module tasks) | — | — |
 | `/firm-setup/<trang cấu hình>` | "New …" hoặc bấm cả hàng | `?dialog=<slug>[&id=<id>]` | lưu → toast, đóng dialog | — |
@@ -88,7 +90,7 @@ Trong `model/lifecycle.ts` và `model/auth-mock.ts`:
 Quy ước: bấm cả hàng mở dialog sửa; nút chính ở đầu trang; dialog mở bằng `?dialog=`, đóng bỏ mọi tham số của dialog (`dialog`, `id`, `type`, `tab`, `court`, `note`, `entity`, `record`; giữ `catalog`); lưu → toast; không có trang con riêng cho bản ghi.
 
 ### Mẫu trang danh sách quản trị (dùng cho users, offices, tax-rates, bank-accounts, payment-types, surcharge, catalogs)
-- `PageBody fill` · `PageHeader` (`breadcrumbs=[{label:"Firm Setup", href:"/firm-setup"}, {label:<tên mục>}]` ở mọi trang con; riêng `/firm-setup` chỉ `[{label:"Firm Setup"}]` không `href`; title = tên mục, `primary` = nút "New …") · `SetupNav` · `DataTable fillHeight`.
+- `PageBody fill` · `PageHeader` (`breadcrumbs=[{label:"Firm Setup", href:"/firm-setup"}, {label:<tên mục>}]` ở mọi trang con (kể cả `/firm-setup/users`); title = tên mục, `primary` = nút "New …") · `DataTable fillHeight` (menu `SetupNav` nằm ở layout bên trái, không trong trang).
 - `toolbarStart` = `StatusTabs aria-label="Status"`: "All" (chưa xoá mềm, mặc định), "Active", "Inactive", và **"Deleted" chỉ ROLE-ADMIN** (bộ lọc "hiện mục đã xoá", CBR-21); mỗi tab có số đếm. Ô tìm `searchLabel="Search"` khi trang có cột chữ.
 - Cột đầu là tên (`Link` mở dialog sửa, `isRowHeader`); cột "Status" cuối (`ActiveBadge`). Bấm cả hàng = mở dialog sửa. Hàng đã xoá mềm (tab "Deleted") chỉ còn ⋯ "History".
 - ⋯ hàng (`<tbl>-btn-<id>`): "Edit"; "Deactivate" hoặc "Activate" (theo trạng thái). Bị chặn theo BR (F2) thì mục **mờ**: `RowAction.isDisabled: (r) => !!lifecycleBlock(...).deactivate`, `disabledReason: (r) => lifecycleBlock(...).deactivate` (chữ của MSG_GLOBAL_E28 / MSG_FIRM_E05 / MSG_FIRM_E01…), không dùng toast. Thành công `toast.success("<Tên> deactivated")` / `"... activated"` + `logAudit`. "History" (`isHidden` với ROLE-STAFF, rbac).
@@ -158,7 +160,16 @@ Quy ước: bấm cả hàng mở dialog sửa; nút chính ở đầu trang; di
 | "Cancel" (`firm-setup-password-btn-cancel`) | luôn | không đổi gì | `router.back()` |
 **Rỗng / lỗi / chỉ xem:** như "Trạng thái màn".
 
-## /firm-setup — `page-firm-setup-users` (trang) · nguồn entity:User
+## /firm-setup — `page-firm-setup-overview` (trang) · nguồn entity:ProgramSettings
+**Thiết kế** `[ĐỀ XUẤT]` (v5, người dùng chọn ở khảo sát 2026-11-19; trình bày lại dữ liệu đã có)
+- **Mục đích:** ROLE-ADMIN nhìn một lượt cấu hình của hãng và mở mục cần sửa.
+- **Phải thấy ngay:** `PageHeader` breadcrumb "Firm Setup", title "Overview". Dải 4 `StatTile` (`pnl-firm-setup-overview-kpis`, ô `pnl-firm-setup-overview-kpis-<id>`): "Needs attention" (số mục checklist cần chú ý; warning có vạch khi > 0, brand khi 0), "Active users" (`User.ynIsActive`; gợi ý số tài khoản khoá `useLockedEmails`), "Bank accounts" (`BankAccount.ynIsActive` và chưa xoá; trust/general theo `BankType.SystemCode`), "Payment types" (`PaymentType.ynIsActive`, `ynRefund`). Dưới đó `Checklist` "Configuration checklist" (`pnl-firm-setup-overview-checklist`, tóm tắt "N of 9 ok"): mỗi mục một `ChecklistRow` (`data-row="setup-section" data-section=<id>`, link `firm-setup-overview-link-<id>`), cả dòng là link sang trang của mục.
+- **Số liệu từng dòng:** Users: active/inactive, cần chú ý khi có tài khoản khoá. Settings: `CompanyName`, `DaysChequeClears`, `LoginTimeoutMin`; cần chú ý khi thiếu `LetterHeadFile`/`SignatureFile`. Offices: active/inactive (bỏ `ynDeleted`). Tax Rates: số active, thuế mặc định `ProgramSettings.fkTaxRateID`; cần chú ý khi không có. Bank Accounts: active, trust/general. Payment Types: active, cho receipt/refund. Number Sequences: next receipt #, next file # (`nextSequenceNumber`, BR-FIRM-14), số dãy; cần chú ý khi có dãy chưa có số bắt đầu. Surcharge: bậc active/inactive. Catalogs: số danh mục và 4 tên đầu (`CATALOGS`).
+- **Trạng thái màn:** chỉ ROLE-ADMIN; STAFF mở `/firm-setup` bị `AdminOnly` chuyển sang `/firm-setup/catalogs` (R18).
+- **Nút:** không có nút; ô số (trừ "Needs attention") và dòng checklist là link.
+**Rỗng / lỗi / chỉ xem:** chỉ đọc.
+
+## /firm-setup/users — `page-firm-setup-users` (trang) · nguồn entity:User
 **Thiết kế** `[ĐỀ XUẤT]`
 - **Mục đích:** ROLE-ADMIN tạo, sửa, tắt người dùng, mở khoá và đặt lại MFA (REQ-FIRM-01).
 - **Phải thấy ngay:** `User.FullName`, `Email`, `Role`, office mặc định, trạng thái `ynIsActive`; user trùng `FullName` hiện kèm `(Initials)` (BR-FIRM-02).
@@ -190,7 +201,7 @@ Quy ước: bấm cả hàng mở dialog sửa; nút chính ở đầu trang; di
 | ⋯ "History" (`firm-setup-users-btn-history`) | `isHidden` với ROLE-STAFF (rbac) | `openWith({ entity: "User", record: id })` của `firm-setup-history` | — |
 **Rỗng / lỗi / chỉ xem:** như "Trạng thái màn".
 
-## /firm-setup?dialog=firm-setup-user — `page-firm-setup-user` (dialog trên /firm-setup) · nguồn entity:User
+## /firm-setup/users?dialog=firm-setup-user — `page-firm-setup-user` (dialog trên /firm-setup/users) · nguồn entity:User
 **Thiết kế** `[ĐỀ XUẤT]`
 - **Mục đích:** tạo hoặc sửa một tài khoản (REQ-FIRM-01 bước 2).
 - **Phải thấy ngay:** `Email`, `FullName`, `Initials`, `SignatureLine`, `Role`, office, `ynIsActive`, mật khẩu tạm; khi tắt user còn task mở: `Banner` MSG_FIRM_W02.
@@ -219,7 +230,7 @@ Quy ước: bấm cả hàng mở dialog sửa; nút chính ở đầu trang; di
 | "Cancel" (`firm-setup-user-btn-cancel`) | luôn | đóng, bỏ nháp | — |
 **Rỗng / lỗi / chỉ xem:** như "Trạng thái màn". Lỗi khoá lạc quan (MSG_GLOBAL_E05) không mô phỏng.
 
-## /firm-setup?dialog=firm-setup-history — `page-firm-setup-history` (dialog trên /firm-setup và mọi trang quản trị) · nguồn entity:AuditEntry
+## /firm-setup/users?dialog=firm-setup-history — `page-firm-setup-history` (dialog trên /firm-setup/users và mọi trang quản trị) · nguồn entity:AuditEntry
 **Thiết kế** `[ĐỀ XUẤT]`
 - **Mục đích:** xem lịch sử thay đổi của một bản ghi cấu hình hoặc danh mục (REQ-FIRM-10).
 - **Phải thấy ngay:** các `AuditEntry` của bản ghi, mới nhất trước: ai, khi nào, hành động, trường, giá trị cũ và mới, lý do.

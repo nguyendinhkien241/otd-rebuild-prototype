@@ -16,14 +16,14 @@ export function OverdueDisclosureToday() {
 	const rows = useOverdueRows();
 	return (
 		<TodayCard
+			caption={rows.length === 1 ? "request past due" : "requests past due"}
 			count={rows.length}
 			data-testid="card-disclosure-overdue"
 			href="/disclosure/overdue"
 			icon={<FileWarning strokeWidth={1.75} />}
 			linkLabel="Open overdue list"
-			subtitle="Oldest request first"
 			title="Overdue disclosure"
-			tone={rows.length > 0 ? "danger" : "default"}
+			tone="danger"
 		>
 			{rows.slice(0, 5).map((r) => (
 				<TodayLine aside={`${r.days} days`} asideTone="danger" key={r.key}>
@@ -39,13 +39,18 @@ export function ReadyForPickupToday() {
 	const rows = useReadyRows();
 	return (
 		<TodayCard
+			caption={
+				rows.length === 1
+					? "ticket with disclosure to pick up"
+					: "tickets with disclosure to pick up"
+			}
 			count={rows.length}
 			data-testid="card-disclosure-ready"
 			href="/disclosure/ready"
 			icon={<PackageCheck strokeWidth={1.75} />}
 			linkLabel="Open ready list"
-			subtitle="Nearest court date first"
 			title="Ready for pickup"
+			tone="brand"
 		>
 			{rows.slice(0, 5).map((r) => (
 				<TodayLine aside={formatDate(r.courtDate)} key={r.key}>
@@ -62,14 +67,14 @@ export function UnsentRequestsToday() {
 	const today = localDate();
 	return (
 		<TodayCard
+			caption="not sent yet"
 			count={rows.length}
 			data-testid="card-disclosure-unsent"
 			href="/disclosure/unsent"
 			icon={<Send strokeWidth={1.75} />}
 			linkLabel="Open unsent requests"
-			subtitle="Newest request first"
 			title="Unsent disclosure requests"
-			tone={rows.length > 0 ? "warning" : "default"}
+			tone="warning"
 		>
 			{rows.slice(0, 5).map((r) => (
 				<TodayLine

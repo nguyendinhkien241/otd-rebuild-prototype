@@ -15,7 +15,8 @@ import { msg } from "@/shared/lib/messages";
 import { shortfallTickets, trustBalances } from "@/shared/lib/trust-balance";
 import { Mono, TodayCard, TodayLine } from "@/shared/ui";
 
-export const TRUST_SHORTFALLS_HREF = "/trust-accounting?tab=balances&shortfalls=1";
+export const TRUST_SHORTFALLS_HREF =
+	"/trust-accounting?tab=balances&shortfalls=1";
 
 /** Tickets whose trust book balance is negative (REQ-TRU-12, BR-TRU-04), lowest first, with that balance. */
 export function useTrustShortfalls() {
@@ -53,18 +54,32 @@ export function useTrustShortfalls() {
 export function TrustAccountingTodayShortfalls() {
 	const rows = useTrustShortfalls();
 	const clients = useClients();
+	const total = rows.reduce((s, r) => s + r.book, 0);
 
 	return (
 		<TodayCard
+			aside={
+				rows.length > 0 ? (
+					<span className="text-body text-fg-muted">
+						<span className="text-danger font-semibold tabular-nums">
+							{formatMoney(total)}
+						</span>{" "}
+						in total
+					</span>
+				) : null
+			}
+			caption={rows.length === 1 ? "ticket below zero" : "tickets below zero"}
 			count={rows.length}
 			data-testid="card-trust-shortfalls"
 			href={TRUST_SHORTFALLS_HREF}
 			icon={<Landmark strokeWidth={1.75} />}
 			linkLabel="Open balances"
 			title="Trust shortfalls"
-			tone={rows.length > 0 ? "danger" : "default"}
+			tone="danger"
 		>
-			<p className="text-caption text-fg-muted mb-2">{msg("MSG_GLOBAL_W01")}</p>
+			<p className="text-caption text-fg-2 bg-rail rounded-badge mb-2 px-3 py-2">
+				{msg("MSG_GLOBAL_W01")}
+			</p>
 			{rows.length === 0 ? (
 				<TodayLine>No ticket is in shortfall.</TodayLine>
 			) : (
