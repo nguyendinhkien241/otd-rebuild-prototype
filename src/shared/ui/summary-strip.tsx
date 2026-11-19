@@ -9,7 +9,13 @@ export interface SummaryItem {
 	id: string;
 	label: string;
 	value: ReactNode;
-	tone?: "default" | "success" | "warning" | "danger";
+	/** Level of the figure: tints the number and the icon box. "default" and "neutral" are the same. */
+	tone?: "default" | "neutral" | "brand" | "success" | "warning" | "danger";
+	/** A lucide icon element that names the figure, shown in a 32px box left of the label. */
+	icon?: ReactNode;
+	/** Force the figure size: "figure" (metric) or "text" (heading). Default: a plain string with no digit
+	 *  (e.g. "Email", "Not sent", "Up to date") is text, anything else is a figure. */
+	valueKind?: "figure" | "text";
 	/** Caption under the value, at most 2 lines (full text in the tooltip). */
 	hint?: string;
 	/** Makes the value a link (e.g. to the list behind a count). */
@@ -18,10 +24,27 @@ export interface SummaryItem {
 
 const tones: Record<NonNullable<SummaryItem["tone"]>, string> = {
 	default: "text-fg",
+	neutral: "text-fg",
+	brand: "text-primary-fg",
 	success: "text-open",
 	warning: "text-warning",
 	danger: "text-danger",
 };
+const iconTones: Record<NonNullable<SummaryItem["tone"]>, string> = {
+	default: "bg-subtle text-fg-2",
+	neutral: "bg-subtle text-fg-2",
+	brand: "bg-primary-bg text-primary-fg",
+	success: "bg-open-tint text-open",
+	warning: "bg-warning-bg text-warning",
+	danger: "bg-danger-bg text-danger",
+};
+
+function isText(it: SummaryItem): boolean {
+	if (it.valueKind) return it.valueKind === "text";
+	return (
+		typeof it.value === "string" && it.value !== "" && !/\d/.test(it.value)
+	);
+}
 
 const cols: Record<number, string> = {
 	1: "grid-cols-1",
@@ -53,10 +76,26 @@ export function SummaryStrip({
 					key={it.id}
 					padding="none"
 				>
-					<dt className="text-caption text-fg-muted font-medium">{it.label}</dt>
+					<div className="flex items-center gap-2.5">
+						{it.icon ? (
+							<span
+								aria-hidden="true"
+								className={cn(
+									"rounded-control flex size-8 shrink-0 items-center justify-center [&_svg]:size-4",
+									iconTones[it.tone ?? "default"],
+								)}
+							>
+								{it.icon}
+							</span>
+						) : null}
+						<dt className="text-caption text-fg-muted truncate font-medium">
+							{it.label}
+						</dt>
+					</div>
 					<dd
 						className={cn(
-							"text-metric min-h-9 truncate font-medium tabular-nums",
+							"min-h-9 truncate font-medium tabular-nums",
+							isText(it) ? "text-heading flex items-center" : "text-metric",
 							tones[it.tone ?? "default"],
 						)}
 					>

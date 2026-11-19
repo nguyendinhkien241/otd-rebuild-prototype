@@ -183,6 +183,7 @@ export default function BankReconciliationMonthPage() {
 						data-testid={`${SLUG}-btn-mark-${r.id}`}
 						onPress={() => view.markCheque(r, !r.cleared)}
 						size="sm"
+						variant="ghost"
 					>
 						{r.cleared ? "Unmark" : "Mark Cleared"}
 					</Button>
@@ -246,6 +247,7 @@ export default function BankReconciliationMonthPage() {
 						data-testid={`${SLUG}-btn-mark-${r.id}`}
 						onPress={() => view.markDeposit(r, r.status === "Outstanding")}
 						size="sm"
+						variant="ghost"
 					>
 						{r.status === "Reconciled" ? "Unmark" : "Mark Reconciled"}
 					</Button>

@@ -183,7 +183,6 @@ function Overview() {
 	return (
 		<PageBody data-testid="page-firm-setup-overview">
 			<PageHeader
-				breadcrumbs={[{ label: "Firm Setup" }]}
 				description="How the firm is configured. Open a section to change it."
 				title="Overview"
 			/>
@@ -203,7 +202,7 @@ function Overview() {
 						}
 						icon={<TriangleAlert {...ICON} />}
 						label="Needs attention"
-						tone={attention.length > 0 ? "warning" : "brand"}
+						tone={attention.length > 0 ? "warning" : "neutral"}
 						value={attention.length}
 					/>
 					<StatTile
@@ -217,7 +216,7 @@ function Overview() {
 						href="/firm-setup/users"
 						icon={<Users {...ICON} />}
 						label="Active users"
-						tone="brand"
+						tone="neutral"
 						value={facts.activeUsers}
 					/>
 					<StatTile

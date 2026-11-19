@@ -1,6 +1,13 @@
 "use client";
 
-import { Pencil, Plus } from "lucide-react";
+import {
+	CalendarDays,
+	HandCoins,
+	Landmark,
+	Pencil,
+	Plus,
+	Receipt,
+} from "lucide-react";
 import { usePathname, useRouter, useSearchParams } from "next/navigation";
 import { useMemo } from "react";
 import type { Case } from "@/entities/case";
@@ -345,6 +352,14 @@ export function CasesDetailOverview({ kase }: { kase: Case }) {
 						{
 							id: "next-court-date",
 							label: "Next Court Date",
+							icon: <CalendarDays />,
+							tone:
+								kase["1stApp"] &&
+								kase["1stApp"] >= localDate() &&
+								kase["1stApp"] <=
+									localDate(new Date(Date.now() + 7 * 86_400_000))
+									? "warning"
+									: "neutral",
 							value: kase["1stApp"] ? (
 								<>
 									{formatDate(kase["1stApp"])}
@@ -369,20 +384,23 @@ export function CasesDetailOverview({ kase }: { kase: Case }) {
 						{
 							id: "total-fee",
 							label: "Total Fee",
+							icon: <Receipt />,
 							value: formatMoney(kase.FeeTotal),
 							hint: kase.FeeTotal === undefined ? undefined : "Includes HST",
 						},
 						{
 							id: "amount-in-trust",
 							label: "Amount in Trust",
+							icon: <Landmark />,
 							value: formatMoney(money?.inTrust ?? 0),
 							hint: money?.hasUnavailable ? "Available funds only" : undefined,
 						},
 						{
 							id: "balance-owing",
 							label: "Balance Owing",
+							icon: <HandCoins />,
 							value: formatMoney(money?.owing ?? 0),
-							tone: (money?.owing ?? 0) > 0 ? "danger" : "default",
+							tone: (money?.owing ?? 0) > 0 ? "danger" : "neutral",
 							hint: money?.beforeCap ? "Not yet capped" : undefined,
 						},
 					]}

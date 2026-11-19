@@ -31,7 +31,7 @@ export function NavLink({
 				"is-hover:bg-hover is-hover:text-fg",
 				"is-focus:outline-2 is-focus:outline-accent is-focus:-outline-offset-2",
 				isCurrent &&
-					"bg-primary-bg text-primary-fg is-hover:bg-primary-bg is-hover:text-primary-fg before:bg-brand font-medium before:absolute before:inset-y-1.5 before:left-0 before:w-0.5 before:rounded-full",
+					"bg-primary-bg text-primary-fg is-hover:bg-primary-bg is-hover:text-primary-fg before:bg-brand before:absolute before:inset-y-1.5 before:left-0 before:w-0.5 before:rounded-full",
 			)}
 			data-force={forceState}
 			data-testid={rest["data-testid"]}

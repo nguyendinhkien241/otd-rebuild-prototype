@@ -20,6 +20,7 @@ import { useDialogParam } from "@/shared/lib/use-dialog-param";
 import {
 	Button,
 	type Column,
+	CountChip,
 	DataTable,
 	DateCell,
 	EmptyState,
@@ -199,7 +200,11 @@ export default function DisclosureList() {
 							>
 								Overdue
 							</Link>
-							<span className="text-fg-muted tabular-nums">{overdue}</span>
+							<CountChip
+								count={overdue}
+								data-testid="disclosure-list-count-overdue"
+								tone="danger"
+							/>
 						</span>
 						<span className="flex items-center gap-2">
 							<Link
@@ -208,7 +213,11 @@ export default function DisclosureList() {
 							>
 								Ready for Pickup
 							</Link>
-							<span className="text-fg-muted tabular-nums">{ready}</span>
+							<CountChip
+								count={ready}
+								data-testid="disclosure-list-count-ready"
+								tone="brand"
+							/>
 						</span>
 						<span className="flex items-center gap-2">
 							<Link
@@ -217,7 +226,11 @@ export default function DisclosureList() {
 							>
 								Unsent requests
 							</Link>
-							<span className="text-fg-muted tabular-nums">{unsent}</span>
+							<CountChip
+								count={unsent}
+								data-testid="disclosure-list-count-unsent"
+								tone="warning"
+							/>
 						</span>
 					</nav>
 				}
@@ -301,7 +314,12 @@ export default function DisclosureList() {
 							data-testid="disclosure-list-tabs"
 							items={[
 								{ id: "all", label: "All", count: counts.all },
-								{ id: "unsent", label: "Unsent", count: counts.unsent },
+								{
+									id: "unsent",
+									label: "Unsent",
+									count: counts.unsent,
+									tone: "warning",
+								},
 								{ id: "sent", label: "Sent", count: counts.sent },
 								{
 									id: "cancelled",

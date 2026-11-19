@@ -29,8 +29,6 @@ export interface ConfigListProps<R extends ConfigRow> {
 	/** `page-<slug>`, `tbl-<slug>`, `<slug>-btn-*`, `<slug>-tabs`, `input-<slug>-search`. */
 	slug: string;
 	title: string;
-	/** Name of the current section as a breadcrumb (default `title`). */
-	crumb?: string;
 	/** "New Office"; leave out when the list has no create button (number sequences). */
 	newLabel?: string;
 	/** Plural in lower case, for the empty sentences ("offices"). */
@@ -82,7 +80,6 @@ export interface ConfigListProps<R extends ConfigRow> {
 export function ConfigList<R extends ConfigRow>({
 	slug,
 	title,
-	crumb,
 	newLabel,
 	noun,
 	onNew,
@@ -194,10 +191,6 @@ export function ConfigList<R extends ConfigRow>({
 	return (
 		<PageBody data-testid={`page-${slug}`} fill={fill}>
 			<PageHeader
-				breadcrumbs={[
-					{ label: "Firm Setup", href: "/firm-setup" },
-					{ label: crumb ?? title },
-				]}
 				className="pt-0"
 				more={more}
 				moreTestId={`${slug}-btn-more`}

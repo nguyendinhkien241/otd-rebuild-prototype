@@ -88,6 +88,12 @@ export function TasksTodayMine() {
 						},
 					]}
 				/>
+				<p
+					className="text-caption text-fg-muted mt-1.5"
+					data-testid="card-tasks-my-tasks-scope"
+				>
+					All open tasks assigned to you or unassigned, by due date.
+				</p>
 			</div>
 			{next.map((r) => (
 				<TodayLine

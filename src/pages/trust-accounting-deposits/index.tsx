@@ -1,5 +1,6 @@
 "use client";
 
+import { Plus } from "lucide-react";
 import { useMemo, useState } from "react";
 import { historyRows, useAuditEntries } from "@/entities/audit-entry";
 import { useBankAccounts } from "@/entities/bank-account";
@@ -192,6 +193,7 @@ export default function TrustAccountingDepositsPage() {
 						onPress={dialog.open}
 						variant="primary"
 					>
+						<Plus aria-hidden="true" className="-ml-1 size-4" strokeWidth={2} />
 						Trust Deposit
 					</Button>
 				}
@@ -211,6 +213,11 @@ export default function TrustAccountingDepositsPage() {
 									onPress={dialog.open}
 									variant="secondary"
 								>
+									<Plus
+										aria-hidden="true"
+										className="-ml-1 size-4"
+										strokeWidth={2}
+									/>
 									Trust Deposit
 								</Button>
 							)

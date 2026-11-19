@@ -1,5 +1,6 @@
 import { useMemo } from "react";
 import type { Case } from "@/entities/case";
+import { clientTableName } from "@/entities/client";
 import type { Disclosure } from "@/entities/disclosure";
 import type { Ticket } from "@/entities/ticket";
 import { localDate } from "@/shared/lib/format";
@@ -10,7 +11,6 @@ import {
 	daysBetween,
 	latestPdf,
 	lineState,
-	nameOf,
 	type RequestStatus,
 	requestStatus,
 	ticketState,
@@ -48,7 +48,9 @@ export function buildRequestRows(data: DisclosureData): RequestRow[] {
 				id: d.id,
 				disclosure: d,
 				clientId: d.fkClientID,
-				client: nameOf(data.clients.find((c) => c.id === d.fkClientID)),
+				client: clientTableName(
+					data.clients.find((c) => c.id === d.fkClientID),
+				),
 				caseId: d.fkTicketFileNumberID,
 				fileNumber: kase ? String(kase.FileNumber) : "",
 				type: typeLabel(d),
@@ -108,7 +110,7 @@ export function buildOverdueRows(data: DisclosureData): OverdueRow[] {
 			ticket: t,
 			kase,
 			caseId: t.fkTicketFileNumberID,
-			client: nameOf(data.clients.find((c) => c.id === t.fkClientID)),
+			client: clientTableName(data.clients.find((c) => c.id === t.fkClientID)),
 			court: courtName(data, kase),
 			courtDate: kase?.["1stApp"],
 			icon: data.icons.find((i) => i.id === kase?.fkIconID)?.ICON ?? "",
@@ -150,7 +152,7 @@ export function buildReadyRows(data: DisclosureData): ReadyRow[] {
 			ticket: t,
 			kase,
 			caseId: t.fkTicketFileNumberID,
-			client: nameOf(data.clients.find((c) => c.id === t.fkClientID)),
+			client: clientTableName(data.clients.find((c) => c.id === t.fkClientID)),
 			court: courtName(data, kase),
 			courtDate: kase?.["1stApp"],
 			icon: data.icons.find((i) => i.id === kase?.fkIconID)?.ICON ?? "",
@@ -229,7 +231,7 @@ export function useQueuedRows(): QueuedRow[] {
 			const app = kase?.["1stApp"];
 			rows.push({
 				key: t.id,
-				client: nameOf(client),
+				client: clientTableName(client),
 				pot: t.POT,
 				trialDate: app,
 				sendBy: app ? shiftDays(app, -63) : undefined,

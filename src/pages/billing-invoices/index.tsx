@@ -1,9 +1,14 @@
 "use client";
 
+import { Ban, HandCoins, ReceiptText } from "lucide-react";
 import { useRouter } from "next/navigation";
 import { useMemo, useState } from "react";
+import { useCosts } from "@/entities/cost";
 import { openSnapshot } from "@/entities/snap-shot";
+import { useTicketBillables } from "@/entities/ticket-billable";
+import { formatMoney, localDate } from "@/shared/lib/format";
 import { useSession } from "@/shared/lib/session";
+import { owingByTicket } from "@/shared/lib/ticket-money";
 import {
 	Badge,
 	type Column,
@@ -17,6 +22,8 @@ import {
 	PageHeader,
 	type PageHeaderMoreItem,
 	type SortDescriptor,
+	StatStrip,
+	StatTile,
 	StatusTabs,
 } from "@/shared/ui";
 import { type InvoiceRow, useInvoiceRows } from "@/widgets/billing-core";
@@ -101,6 +108,79 @@ const columns: Column<InvoiceRow>[] = [
 	{ id: "issued-by", name: "Issued By", width: 160, render: (r) => r.issuedBy },
 ];
 
+const invoices = (n: number) => `${n} ${n === 1 ? "invoice" : "invoices"}`;
+
+/** Three figures above the tabs (v5): what was issued this month (Invoice.InvoiceDate, total by `invoiceTotal`,
+ *  BR-BIL-15), voided invoices (Invoice.Status, BR-BIL-11), and what is still owing on tickets that have an issued
+ *  invoice (`owingByTicket`, REQ-BIL-09): the money to chase, so that tile is the emphasised one. */
+function BillingSummary({ rows }: { rows: InvoiceRow[] }) {
+	const fees = useTicketBillables();
+	const costs = useCosts();
+	const month = localDate().slice(0, 7);
+	const issued = rows.filter((r) => r.status === "Issued");
+	const issuedThisMonth = issued.filter(
+		(r) => r.invoiceDate.slice(0, 7) === month,
+	);
+	const voided = rows.filter((r) => r.status === "Void");
+	const owing = useMemo(() => {
+		const byTicket = owingByTicket(fees, costs);
+		const ids = new Set(issued.map((r) => r.ticketId));
+		let sum = 0;
+		let withOwing = 0;
+		for (const id of ids) {
+			const v = byTicket.get(id) ?? 0;
+			if (v > 0) {
+				sum += v;
+				withOwing += 1;
+			}
+		}
+		return { sum, withOwing };
+	}, [fees, costs, issued]);
+	return (
+		<StatStrip
+			aria-label="Invoice totals"
+			columns={3}
+			data-testid="pnl-billing-invoices-summary"
+		>
+			<StatTile
+				data-testid="pnl-billing-invoices-summary-issued-month"
+				hint={invoices(issuedThisMonth.length)}
+				icon={<ReceiptText strokeWidth={1.75} />}
+				label="Issued this month"
+				size="sm"
+				tone="brand"
+				value={formatMoney(
+					issuedThisMonth.reduce((s, r) => s + (r.total ?? 0), 0),
+				)}
+			/>
+			<StatTile
+				count={owing.withOwing}
+				data-testid="pnl-billing-invoices-summary-owing"
+				emphasis
+				hint={
+					owing.withOwing > 0
+						? `${owing.withOwing} ${owing.withOwing === 1 ? "ticket" : "tickets"} with a balance`
+						: "Nothing owing"
+				}
+				icon={<HandCoins strokeWidth={1.75} />}
+				label="Owing on issued tickets"
+				size="sm"
+				tone="danger"
+				value={formatMoney(owing.sum)}
+			/>
+			<StatTile
+				data-testid="pnl-billing-invoices-summary-void"
+				hint="Not counted in totals"
+				icon={<Ban strokeWidth={1.75} />}
+				label="Void invoices"
+				size="sm"
+				tone="neutral"
+				value={String(voided.length)}
+			/>
+		</StatStrip>
+	);
+}
+
 /** Invoices issued, newest first (SCR-BIL-06): find one, reopen its PDF or go to the billing of its ticket. */
 export default function BillingInvoicesPage() {
 	const router = useRouter();
@@ -169,7 +249,9 @@ export default function BillingInvoicesPage() {
 				more={more}
 				moreTestId="billing-invoices-btn-more"
 				title="Billing"
-			/>
+			>
+				<BillingSummary rows={all} />
+			</PageHeader>
 			<DataTable
 				aria-label="Invoices"
 				columns={columns}

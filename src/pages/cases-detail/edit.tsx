@@ -186,7 +186,7 @@ export function CasesDetailEdit({
 					submit();
 				}}
 			>
-				<div className="max-w-5xl">
+				<div>
 					{errors.missing.length ? (
 						<div className="mb-5">
 							<ErrorSummary errors={errors.missing} scope="cases-detail" />

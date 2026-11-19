@@ -1,6 +1,6 @@
 "use client";
 
-import { Plus } from "lucide-react";
+import { ArrowDownToLine, ArrowUpFromLine, Landmark, Plus } from "lucide-react";
 import { useRouter, useSearchParams } from "next/navigation";
 import { type ReactNode, useEffect, useMemo, useState } from "react";
 import { historyRows, logAudit, useAuditEntries } from "@/entities/audit-entry";
@@ -50,6 +50,7 @@ import {
 	entryCode,
 	type TrustEntry,
 	type TrustEntryTicket,
+	trustLiabilities,
 } from "@/shared/lib/trust-balance";
 import { useDialogParam } from "@/shared/lib/use-dialog-param";
 import {
@@ -75,6 +76,8 @@ import {
 	ReasonDialog,
 	Select,
 	type SortDescriptor,
+	StatStrip,
+	StatTile,
 	StatusTabs,
 	toast,
 } from "@/shared/ui";
@@ -1114,7 +1117,16 @@ export default function TrustAccountingLedgerPage() {
 						: undefined
 				}
 				title="Trust Accounting"
-			/>
+			>
+				{isAdmin ? (
+					<TrustSummary
+						disbursements={disbursementRows}
+						entries={entries}
+						entryTickets={entryTickets}
+						receipts={receiptRows}
+					/>
+				) : null}
+			</PageHeader>
 			{isAdmin && shortfallCount > 0 ? (
 				<div className="mb-4 shrink-0">
 					<Banner
@@ -1557,6 +1569,77 @@ export default function TrustAccountingLedgerPage() {
 				title={history?.title ?? "History"}
 			/>
 		</PageBody>
+	);
+}
+
+/** Four figures above the tabs (v5, ADMIN only): tickets in shortfall first (REQ-TRU-12, CBR-17), then this month's
+ *  receipts (Effective, opening balances left out, BR-TRU-09/10) and disbursement orders (not Undone, REQ-TRU-06),
+ *  then trust liabilities of the trust accounts at today (BR-BNK-03, REQ-TRU-28; `trustLiabilities`). */
+function TrustSummary({
+	receipts,
+	disbursements,
+	entries,
+	entryTickets,
+}: {
+	receipts: ReceiptRow[];
+	disbursements: DisbursementRow[];
+	entries: TrustEntry[];
+	entryTickets: TrustEntryTicket[];
+}) {
+	const today = localDate();
+	const month = today.slice(0, 7);
+	const receiptsInMonth = receipts.filter(
+		(r) =>
+			r.state === "Effective" && !r.isOpening && r.date.slice(0, 7) === month,
+	);
+	const ordersInMonth = disbursements.filter(
+		(d) => d.state !== "Undone" && d.date.slice(0, 7) === month,
+	);
+	const sum = (xs: { amount: number }[]) =>
+		xs.reduce((s, x) => s + x.amount, 0);
+	const liabilities = [
+		...new Set(entries.map((e) => e.fkBankAccountID)),
+	].reduce(
+		(s, id) => s + trustLiabilities(entries, entryTickets, id, today),
+		0,
+	);
+	return (
+		<StatStrip
+			aria-label="Trust totals"
+			columns={3}
+			data-testid="pnl-trust-accounting-ledger-summary"
+		>
+			<StatTile
+				data-testid="pnl-trust-accounting-ledger-summary-receipts-month"
+				hint={`${receiptsInMonth.length} this month`}
+				href="/trust-accounting"
+				icon={<ArrowDownToLine strokeWidth={1.75} />}
+				label="Receipts"
+				size="sm"
+				tone="brand"
+				value={formatMoney(sum(receiptsInMonth))}
+			/>
+			<StatTile
+				data-testid="pnl-trust-accounting-ledger-summary-disbursements-month"
+				hint={`${ordersInMonth.length} this month`}
+				href="/trust-accounting?tab=disbursements"
+				icon={<ArrowUpFromLine strokeWidth={1.75} />}
+				label="Disbursed"
+				size="sm"
+				tone="neutral"
+				value={formatMoney(sum(ordersInMonth))}
+			/>
+			<StatTile
+				data-testid="pnl-trust-accounting-ledger-summary-liabilities"
+				hint="Held in trust"
+				href="/trust-accounting?tab=balances"
+				icon={<Landmark strokeWidth={1.75} />}
+				label="Liabilities"
+				size="sm"
+				tone="neutral"
+				value={formatMoney(liabilities)}
+			/>
+		</StatStrip>
 	);
 }
 

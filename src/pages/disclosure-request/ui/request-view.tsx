@@ -1,5 +1,6 @@
 "use client";
 
+import { CalendarDays, FileText, Send, Ticket } from "lucide-react";
 import { useState } from "react";
 import type { Disclosure } from "@/entities/disclosure";
 import {
@@ -149,18 +150,30 @@ export function RequestView({
 				<SummaryStrip
 					data-testid="pnl-disclosure-request-summary"
 					items={[
-						{ id: "type", label: "Type", value: typeLabel(d) },
-						{ id: "tickets", label: "Tickets", value: String(lines.length) },
+						{
+							id: "type",
+							label: "Type",
+							icon: <Send />,
+							value: typeLabel(d),
+						},
+						{
+							id: "tickets",
+							label: "Tickets",
+							icon: <Ticket />,
+							value: String(lines.length),
+						},
 						{
 							id: "date-sent",
 							label: "Date Sent",
+							icon: <CalendarDays />,
 							value: d.DateRequested ? formatDate(d.DateRequested) : "Not sent",
 						},
 						{
 							id: "pdf",
 							label: "PDF",
+							icon: <FileText />,
 							value: pdfState,
-							tone: pdfState === "Out of date" ? "danger" : "default",
+							tone: pdfState === "Out of date" ? "danger" : "neutral",
 						},
 					]}
 				/>

@@ -252,7 +252,12 @@ export default function SubcontractingListPage() {
 						data-testid="subcontracting-list-tabs"
 						items={[
 							{ id: "all", label: "All", count: counts.all },
-							{ id: "unpaid", label: "Unpaid", count: counts.unpaid },
+							{
+								id: "unpaid",
+								label: "Unpaid",
+								count: counts.unpaid,
+								tone: "warning",
+							},
 							{ id: "paid", label: "Paid", count: counts.paid },
 							{ id: "voided", label: "Voided", count: counts.voided },
 							{

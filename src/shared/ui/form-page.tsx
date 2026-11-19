@@ -78,7 +78,7 @@ export function FormPage({
 					onSubmit();
 				}}
 			>
-				<div className="max-w-5xl">
+				<div>
 					{errors?.length ? (
 						<div className="mb-6">
 							<ErrorSummary errors={errors} scope={slug} />

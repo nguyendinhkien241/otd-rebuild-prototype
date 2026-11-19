@@ -12,11 +12,10 @@ import {
 	ConfigList,
 	type ConfigRow,
 } from "@/features/firm-setup-core";
-import { formatMoney } from "@/shared/lib/format";
 import { msg } from "@/shared/lib/messages";
 import { useSession } from "@/shared/lib/session";
 import { useDialogParam } from "@/shared/lib/use-dialog-param";
-import { type Column, Link, MoneyCell, toast } from "@/shared/ui";
+import { type Column, MoneyCell, toast } from "@/shared/ui";
 import { overlappingTier } from "./overlap";
 import { SurchargeTierDialog } from "./ui/surcharge-tier-dialog";
 
@@ -45,14 +44,9 @@ export default function FirmSetupSurchargePage() {
 			id: "lower",
 			name: "Lower Range",
 			isRowHeader: true,
-			render: (r) => (
-				<Link
-					data-testid="firm-setup-surcharge-link-lower"
-					onPress={() => dialog.openWith({ id: r.id })}
-				>
-					{formatMoney(r.tier.LowerRange)}
-				</Link>
-			),
+			width: 160,
+			align: "right",
+			render: (r) => <MoneyCell value={r.tier.LowerRange} />,
 		},
 		{
 			id: "upper",

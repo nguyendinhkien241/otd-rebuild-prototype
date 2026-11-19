@@ -1,6 +1,13 @@
 "use client";
 
-import { Pencil, Plus } from "lucide-react";
+import {
+	Briefcase,
+	CalendarDays,
+	MessageSquare,
+	Pencil,
+	Plus,
+	Ticket as TicketIcon,
+} from "lucide-react";
 import { useRouter, useSearchParams } from "next/navigation";
 import { type ReactNode, useEffect, useState } from "react";
 import { useCases } from "@/entities/case";
@@ -412,16 +419,28 @@ export function ClientOverview({ client }: { client: Client }) {
 				<SummaryStrip
 					data-testid="pnl-clients-detail-summary"
 					items={[
-						{ id: "cases", label: "Cases", value: cases.length },
-						{ id: "tickets", label: "Tickets", value: tickets.length },
+						{
+							id: "cases",
+							label: "Cases",
+							icon: <Briefcase />,
+							value: cases.length,
+						},
+						{
+							id: "tickets",
+							label: "Tickets",
+							icon: <TicketIcon />,
+							value: tickets.length,
+						},
 						{
 							id: "intake-date",
 							label: "Intake Date",
+							icon: <CalendarDays />,
 							value: formatDate(client.IntakeDate),
 						},
 						{
 							id: "contact-method",
 							label: "Contact Method",
+							icon: <MessageSquare />,
 							value: method?.Description ?? "",
 						},
 					]}

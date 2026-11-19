@@ -213,10 +213,6 @@ function UsersList() {
 	return (
 		<PageBody data-testid="page-firm-setup-users" fill>
 			<PageHeader
-				breadcrumbs={[
-					{ label: "Firm Setup", href: "/firm-setup" },
-					{ label: "Users" },
-				]}
 				className="pt-0"
 				primary={newButton("primary")}
 				title="Users"

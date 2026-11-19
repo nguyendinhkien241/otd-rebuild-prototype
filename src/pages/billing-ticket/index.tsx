@@ -1,6 +1,12 @@
 "use client";
 
-import { Plus } from "lucide-react";
+import {
+	CircleCheck,
+	FileClock,
+	FileText,
+	HandCoins,
+	Plus,
+} from "lucide-react";
 import { useParams, useRouter, useSearchParams } from "next/navigation";
 import { useMemo, useState } from "react";
 import { historyRows, logAudit, useAuditEntries } from "@/entities/audit-entry";
@@ -615,20 +621,28 @@ export default function BillingTicketPage() {
 						{
 							id: "invoiced",
 							label: "Invoiced",
+							icon: <FileText />,
 							value: formatMoney(invoicedAmount),
 						},
 						{
 							id: "uninvoiced",
 							label: "Uninvoiced",
+							icon: <FileClock />,
 							value: formatMoney(uninvoicedAmount),
 							hint: beforeCap ? "Before the CAP discount" : undefined,
 						},
-						{ id: "paid", label: "Paid", value: formatMoney(paid) },
+						{
+							id: "paid",
+							label: "Paid",
+							icon: <CircleCheck />,
+							value: formatMoney(paid),
+						},
 						{
 							id: "balance-owing",
 							label: "Balance Owing",
+							icon: <HandCoins />,
 							value: formatMoney(owing),
-							tone: owing > 0 ? "danger" : "default",
+							tone: owing > 0 ? "danger" : "neutral",
 						},
 					]}
 				/>

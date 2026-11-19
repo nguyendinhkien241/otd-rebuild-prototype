@@ -375,11 +375,7 @@ export default function TasksListPage() {
 			width: 184,
 			allowsSorting: true,
 			render: (r) => (
-				<span
-					className={
-						r.overdue ? "text-danger font-medium tabular-nums" : "tabular-nums"
-					}
-				>
+				<span className="tabular-nums">
 					{r.task.DateDue
 						? formatDateTime(
 								r.task.TimeDue
@@ -617,7 +613,12 @@ export default function TasksListPage() {
 									{ id: "all", label: "All", count: counts.all },
 									{ id: "open", label: "Open", count: counts.open },
 									{ id: "complete", label: "Complete", count: counts.complete },
-									{ id: "overdue", label: "Overdue", count: counts.overdue },
+									{
+										id: "overdue",
+										label: "Overdue",
+										count: counts.overdue,
+										tone: "danger",
+									},
 								]}
 								onSelectionChange={(id) => setTab(id as StatusFilter)}
 								selectedKey={tab}

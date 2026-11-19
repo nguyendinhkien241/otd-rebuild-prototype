@@ -476,10 +476,6 @@ function SettingsForm() {
 	return (
 		<>
 			<FormPage
-				breadcrumbs={[
-					{ label: "Firm Setup", href: "/firm-setup" },
-					{ label: "Settings" },
-				]}
 				errors={issues.summary}
 				isPending={saving}
 				more={[

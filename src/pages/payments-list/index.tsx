@@ -616,6 +616,7 @@ function PaymentsSummary({
 			<StatTile
 				count={returned.length}
 				data-testid="pnl-payments-list-summary-returned"
+				emphasis={returned.length > 0}
 				hint={
 					returned.length > 0
 						? `${receipts(returned.length)} (NSF)`
