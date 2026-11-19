@@ -235,3 +235,4 @@ Lưu ý cho builder:
 <!-- FOUNDATION-CONFIRMED: 2026-11-18 người dùng (sau đợt 2 plan 3: app-shell chờ hydrate + skip link, toast trên FormFooter) @f18982f -->
 <!-- FOUNDATION-CONFIRMED: 2026-11-18 người dùng (sau đợt 3 plan 3: DataTable Column.headerWrap) @96416b5 -->
 <!-- FOUNDATION-CONFIRMED: 2026-11-18 người dùng (sau review cuối plan 3: locale en-US, tiêu đề tab theo trang, sidebar) @cca48ec -->
+<!-- FOUNDATION-CONFIRMED: 2026-11-19 người dùng (khảo sát lại v5: trộn A + Today C + Firm Setup B) @a897453 -->
