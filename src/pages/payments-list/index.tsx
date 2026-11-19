@@ -1,11 +1,12 @@
 "use client";
 
-import { Plus } from "lucide-react";
+import { Banknote, Inbox, Plus, Undo2 } from "lucide-react";
 import { useRouter, useSearchParams } from "next/navigation";
 import { useMemo, useState } from "react";
 import { historyRows, useAuditEntries } from "@/entities/audit-entry";
 import { useBillableItems } from "@/entities/billable-item";
 import { useCosts } from "@/entities/cost";
+import { useDeposits } from "@/entities/deposit";
 import {
 	type PaymentRecordType,
 	PaymentRecordTypeLabels,
@@ -41,6 +42,8 @@ import {
 	ReasonDialog,
 	Select,
 	type SortDescriptor,
+	StatStrip,
+	StatTile,
 	StatusTabs,
 	toast,
 } from "@/shared/ui";
@@ -370,7 +373,9 @@ export default function PaymentsListPage() {
 						: undefined
 				}
 				title="Payments"
-			/>
+			>
+				<PaymentsSummary isAdmin={isAdmin} rows={all} />
+			</PageHeader>
 			<DataTable
 				aria-label="Payments"
 				columns={columns}
@@ -462,6 +467,7 @@ export default function PaymentsListPage() {
 									id: "undeposited",
 									label: "Undeposited",
 									count: counts.undeposited,
+									tone: "warning",
 								},
 								{
 									id: "deposited",
@@ -469,7 +475,12 @@ export default function PaymentsListPage() {
 									count: counts.deposited,
 								},
 								{ id: "voided", label: "Voided", count: counts.voided },
-								{ id: "returned", label: "Returned", count: counts.returned },
+								{
+									id: "returned",
+									label: "Returned",
+									count: counts.returned,
+									tone: "danger",
+								},
 							]}
 							onSelectionChange={(id) => setStatus(id as StatusFilter)}
 							selectedKey={status}
@@ -539,5 +550,83 @@ export default function PaymentsListPage() {
 				title={`Payment History: ${history?.receiptNumber ? `Receipt ${history.receiptNumber}` : (history?.pot ?? "")}`}
 			/>
 		</PageBody>
+	);
+}
+
+const sumAmount = (rows: PaymentRow[]) =>
+	rows.reduce((s, r) => s + r.amount, 0);
+const receipts = (n: number) => `${n} ${n === 1 ? "receipt" : "receipts"}`;
+
+/** Three figures above the tabs (v5): the deposit queue first and loudest, then what reached the bank this month,
+ *  then returned receipts. Same status rule as the tabs (`paymentStatus`, SCR-PAY-06); Deposited this month reads
+ *  the date of the deposit slip the receipt is on (Deposit.Date). */
+function PaymentsSummary({
+	rows,
+	isAdmin,
+}: {
+	rows: PaymentRow[];
+	isAdmin: boolean;
+}) {
+	const deposits = useDeposits();
+	const month = localDate().slice(0, 7);
+	const undeposited = rows.filter((r) => r.status === "Undeposited");
+	const returned = rows.filter((r) => r.status === "Returned");
+	const depositedThisMonth = useMemo(() => {
+		const inMonth = new Set(
+			deposits.filter((d) => d.Date.slice(0, 7) === month).map((d) => d.id),
+		);
+		return rows.filter(
+			(r) =>
+				r.status === "Deposited" &&
+				r.payment.fkDepositID !== undefined &&
+				inMonth.has(r.payment.fkDepositID),
+		);
+	}, [deposits, rows, month]);
+	return (
+		<StatStrip
+			aria-label="Payment totals"
+			columns={3}
+			data-testid="pnl-payments-list-summary"
+		>
+			<StatTile
+				count={undeposited.length}
+				data-testid="pnl-payments-list-summary-undeposited"
+				emphasis
+				hint={
+					undeposited.length > 0
+						? `${receipts(undeposited.length)} to deposit`
+						: "Nothing to deposit"
+				}
+				href={isAdmin ? "/payments/deposits" : undefined}
+				icon={<Inbox strokeWidth={1.75} />}
+				label="Undeposited"
+				size="sm"
+				tone="warning"
+				value={formatMoney(sumAmount(undeposited))}
+			/>
+			<StatTile
+				data-testid="pnl-payments-list-summary-deposited-month"
+				hint={receipts(depositedThisMonth.length)}
+				icon={<Banknote strokeWidth={1.75} />}
+				label="Deposited this month"
+				size="sm"
+				tone="brand"
+				value={formatMoney(sumAmount(depositedThisMonth))}
+			/>
+			<StatTile
+				count={returned.length}
+				data-testid="pnl-payments-list-summary-returned"
+				hint={
+					returned.length > 0
+						? `${receipts(returned.length)} (NSF)`
+						: "No returned receipt"
+				}
+				icon={<Undo2 strokeWidth={1.75} />}
+				label="Returned"
+				size="sm"
+				tone="danger"
+				value={formatMoney(sumAmount(returned))}
+			/>
+		</StatStrip>
 	);
 }

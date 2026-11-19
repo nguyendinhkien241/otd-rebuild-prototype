@@ -1,5 +1,6 @@
 "use client";
 
+import { ArrowLeftRight } from "lucide-react";
 import { useMemo } from "react";
 import { useBankAccounts } from "@/entities/bank-account";
 import { useBankAccountReconcileds } from "@/entities/bank-account-reconciled";
@@ -8,13 +9,13 @@ import { localDate } from "@/shared/lib/format";
 import { formatMonth, monthsToReconcile } from "@/shared/lib/reconcile";
 import { Link, TodayCard, TodayLine } from "@/shared/ui";
 
-/** Home block "Months to reconcile" (REQ-BNK-01, BR-BNK-04, BR-BNK-05, BR-BNK-19): trust accounts whose next month has
- *  ended without being reconciled, oldest month first; the link opens the reconciliation page. */
-export function MonthsToReconcileToday() {
+/** Trust accounts whose next month has ended without being reconciled, oldest month first
+ *  (REQ-BNK-01, BR-BNK-04, BR-BNK-05, BR-BNK-19). */
+export function useMonthsToReconcile() {
 	const accounts = useBankAccounts();
 	const types = useBankTypes();
 	const closed = useBankAccountReconcileds();
-	const rows = useMemo(() => {
+	return useMemo(() => {
 		const trust = new Set(
 			types.filter((t) => t.SystemCode === "trust").map((t) => t.id),
 		);
@@ -24,16 +25,28 @@ export function MonthsToReconcileToday() {
 			localDate(),
 		);
 	}, [accounts, types, closed]);
-	const href =
-		rows.length === 1 && rows[0]
-			? `/bank-reconciliation?account=${rows[0].account.id}`
-			: "/bank-reconciliation";
+}
+
+/** Link of the block: straight to the account when only one is behind. */
+export function monthsToReconcileHref(
+	rows: ReturnType<typeof useMonthsToReconcile>,
+): string {
+	return rows.length === 1 && rows[0]
+		? `/bank-reconciliation?account=${rows[0].account.id}`
+		: "/bank-reconciliation";
+}
+
+/** Home block "Months to reconcile" (REQ-BNK-01, BR-BNK-04, BR-BNK-05, BR-BNK-19): trust accounts whose next month has
+ *  ended without being reconciled, oldest month first; the link opens the reconciliation page. */
+export function MonthsToReconcileToday() {
+	const rows = useMonthsToReconcile();
 
 	return (
 		<TodayCard
 			count={rows.length}
 			data-testid="card-months-to-reconcile"
-			href={href}
+			href={monthsToReconcileHref(rows)}
+			icon={<ArrowLeftRight strokeWidth={1.75} />}
 			linkLabel="Open reconciliation"
 			title="Months to reconcile"
 			tone={rows.length > 0 ? "warning" : "default"}
@@ -50,7 +63,7 @@ export function MonthsToReconcileToday() {
 							tone="plain"
 						>
 							<span className="truncate">{account.AccountName}</span>
-							<span className="text-fg-muted shrink-0 tabular-nums">
+							<span className="text-warning shrink-0 font-medium tabular-nums">
 								{formatMonth(month)}
 							</span>
 						</Link>

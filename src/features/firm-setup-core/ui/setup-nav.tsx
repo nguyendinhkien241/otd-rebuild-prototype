@@ -13,7 +13,8 @@ interface SetupSection {
 }
 
 const SECTIONS: SetupSection[] = [
-	{ id: "users", label: "Users", href: "/firm-setup", adminOnly: true },
+	{ id: "overview", label: "Overview", href: "/firm-setup", adminOnly: false },
+	{ id: "users", label: "Users", href: "/firm-setup/users", adminOnly: true },
 	{
 		id: "settings",
 		label: "Settings",
@@ -83,7 +84,7 @@ export function SetupNav() {
 						className={cn(
 							"text-body -mb-px border-b-2 py-2.5 no-underline",
 							current
-								? "border-accent text-fg font-medium"
+								? "border-primary text-fg font-medium"
 								: "text-fg-muted is-hover:text-fg border-transparent",
 						)}
 						data-testid={`firm-setup-nav-${s.id}`}

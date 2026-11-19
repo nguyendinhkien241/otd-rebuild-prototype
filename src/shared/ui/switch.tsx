@@ -36,7 +36,7 @@ export function Switch({
 				aria-hidden="true"
 				className={cn(
 					"bg-line-strong flex h-5 w-9 shrink-0 items-center rounded-full p-0.5 transition-colors duration-150",
-					"group-is-hover:bg-line-hover group-data-[selected]:bg-ink",
+					"group-is-hover:bg-line-hover group-data-[selected]:bg-primary",
 					"group-is-focus:outline-2 group-is-focus:outline-accent group-is-focus:outline-offset-2",
 					"group-data-[disabled]:bg-subtle",
 				)}

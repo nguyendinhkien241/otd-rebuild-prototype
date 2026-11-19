@@ -19,6 +19,7 @@ export {
 } from "./button";
 export { Card, type CardProps } from "./card";
 export { DateCell, MoneyCell, Mono } from "./cells";
+export { CountChip, type CountChipProps, type CountTone } from "./count-chip";
 export {
 	Checkbox,
 	CheckboxGroup,
@@ -63,6 +64,11 @@ export { IconButton, type IconButtonProps } from "./icon-button";
 export { type IncompleteMode, useIncompleteGuard } from "./incomplete-guard";
 export { DataField, type InfoGroup, InfoPanel } from "./info-panel";
 export { Link, type LinkProps, type LinkTone } from "./link";
+export {
+	LinkCard,
+	type LinkCardProps,
+	type LinkCardStatus,
+} from "./link-card";
 export {
 	Menu,
 	MenuGroup,
@@ -110,6 +116,18 @@ export { Tab, TabList, TabPanel, Tabs } from "./tabs";
 export { TextField, type TextFieldProps } from "./text-field";
 export { TimeField, type TimeFieldProps } from "./time-field";
 export { ToastPreview, ToastRegionHost, toast } from "./toast";
-export { TodayCard, type TodayCardProps, TodayLine } from "./today-card";
+export {
+	StatStrip,
+	StatTile,
+	type StatTileProps,
+	type StatTone,
+} from "./stat-tile";
+export {
+	TodayCard,
+	type TodayCardProps,
+	TodayGroup,
+	TodayLine,
+	TodayQuiet,
+} from "./today-card";
 export { Tooltip, type TooltipProps } from "./tooltip";
 export { Avatar, Separator, Skeleton, Spinner } from "./utility";

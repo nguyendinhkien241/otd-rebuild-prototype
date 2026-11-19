@@ -2,11 +2,11 @@
 @plugin "tailwindcss-react-aria-components";
 
 /*
- * OTD v4 tokens (DESIGN.md §3–§4, direction B "Ink Ledger").
- * Paper white, one zinc family for text, hairlines and quiet surfaces,
- * ink (near-black) for the single primary action, cobalt only for links,
- * focus rings and the selected-tab underline. Status colours are desaturated
- * and carry meaning only. The logo red never appears outside the logo image.
+ * OTD v5 tokens, direction A "Brand Green Ledger" (on top of v4 "Ink Ledger").
+ * Paper white, one zinc family for text, hairlines and quiet surfaces; the logo green,
+ * deepened to pass AA, for the primary action, the current nav item, the selected tab
+ * and headline figures; cobalt only for text links and focus rings. Status colours carry
+ * meaning only. The logo yellow and red never become UI colours (red = danger only).
  */
 
 /* State variants: React Aria data attributes, plus data-force for the /_kit state matrix. */
@@ -54,14 +54,28 @@
 	--color-on-ink: #fafafa;
 	--color-on-ink-muted: #b4b4bc;
 
-	/* Cobalt: links, focus, selected tab underline. Nothing else. */
+	/* Brand green (v5 direction A "Brand Green Ledger").
+	 * brand = the logo green #2bb24c: marks only (2.8:1 on white, never text, never a fill under text).
+	 * primary = the deep brand green that carries white text (5.0:1): the one primary button, checked controls.
+	 * primary-fg = green text on paper or on the green tint (7.1:1 / 6.6:1): current nav item, KPI figures.
+	 * primary-bg / primary-line = the very light green tint of the current nav item and brand count chips. */
+	--color-brand: #2bb24c;
+	--color-primary: #15803d;
+	--color-primary-hover: #166534;
+	--color-primary-pressed: #14532d;
+	--color-on-primary: #ffffff;
+	--color-primary-fg: #166534;
+	--color-primary-bg: #eef8f1;
+	--color-primary-line: #cde9d5;
+
+	/* Cobalt: text links and focus rings only (the selected tab is green since v5). */
 	--color-accent: #2f5bd3;
 	--color-accent-hover: #2349b4;
 
-	/* Status (desaturated, meaning only) */
-	--color-open: #2d6a4f;
-	--color-open-bg: #eef5f1;
-	--color-open-line: #cfe2d7;
+	/* Status (meaning only). "open" now sits in the brand green family. */
+	--color-open: #166534;
+	--color-open-bg: #eef8f1;
+	--color-open-line: #cde9d5;
 	--color-closed: #52525b;
 	--color-closed-bg: #f2f2f3;
 	--color-closed-line: #dedee2;
@@ -72,6 +86,12 @@
 	--color-warning: #7a5810;
 	--color-warning-bg: #fbf7ea;
 	--color-warning-line: #eadfbd;
+
+	/* Count chips (tab and block counts): a stronger tint per level, text AA on it.
+	 * danger 5.5:1 · warning 5.7:1 · open 6.2:1 · neutral (fg-2 on subtle) 9.1:1. */
+	--color-danger-tint: #f9e8e6;
+	--color-warning-tint: #f7efd6;
+	--color-open-tint: #e3f3e7;
 
 	/* Type scale. Body is 14px; 13px (caption) only for column headers, field labels and help text. */
 	--text-*: initial;

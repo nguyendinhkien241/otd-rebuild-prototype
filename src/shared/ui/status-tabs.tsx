@@ -6,6 +6,7 @@ import {
 	TabList as RACTabList,
 	Tabs as RACTabs,
 } from "react-aria-components";
+import type { CountTone } from "./count-chip";
 import { TabCount, tabClass } from "./tabs";
 
 export interface StatusTab {
@@ -13,6 +14,8 @@ export interface StatusTab {
 	/** The filter value, e.g. "All", "Open"; this is the tab's whole accessible name. */
 	label: string;
 	count: number;
+	/** Level of the count: "warning" for a queue to work, "danger" for a problem, "open" for done (default neutral). */
+	tone?: CountTone;
 }
 
 export interface StatusTabsProps {
@@ -55,7 +58,7 @@ export function StatusTabs({
 						key={t.id}
 					>
 						{t.label}
-						<TabCount count={t.count} id={`${base}-${t.id}`} />
+						<TabCount count={t.count} id={`${base}-${t.id}`} tone={t.tone} />
 					</RACTab>
 				))}
 			</RACTabList>

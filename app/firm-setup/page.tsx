@@ -1,1 +1,1 @@
-export { default } from "@/pages/firm-setup-users";
+export { default } from "@/pages/firm-setup-overview";

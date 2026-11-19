@@ -1,5 +1,6 @@
 "use client";
 
+import { Landmark } from "lucide-react";
 import { useMemo } from "react";
 import { useClients } from "@/entities/client";
 import { useClientTrustTransactions } from "@/entities/client-trust-transaction";
@@ -14,9 +15,10 @@ import { msg } from "@/shared/lib/messages";
 import { shortfallTickets, trustBalances } from "@/shared/lib/trust-balance";
 import { Mono, TodayCard, TodayLine } from "@/shared/ui";
 
-/** Home block "Trust shortfalls" (REQ-TRU-12, BR-TRU-04, MSG_GLOBAL_W01): tickets whose trust book balance is
- *  negative, lowest first; the link opens the Balances tab on "Shortfalls only". */
-export function TrustAccountingTodayShortfalls() {
+export const TRUST_SHORTFALLS_HREF = "/trust-accounting?tab=balances&shortfalls=1";
+
+/** Tickets whose trust book balance is negative (REQ-TRU-12, BR-TRU-04), lowest first, with that balance. */
+export function useTrustShortfalls() {
 	const [settings] = useProgramSettings();
 	const entries = useClientTrustTransactions();
 	const entryTickets = useClientTrustTransactionTickets();
@@ -24,10 +26,9 @@ export function TrustAccountingTodayShortfalls() {
 	const paymentTypes = usePaymentTypes();
 	const deposits = useDepositTrusts();
 	const tickets = useTickets();
-	const clients = useClients();
 	const days = settings?.DaysChequeClears ?? 0;
 
-	const rows = useMemo(() => {
+	return useMemo(() => {
 		const balances = trustBalances({
 			entries,
 			entryTickets,
@@ -45,12 +46,20 @@ export function TrustAccountingTodayShortfalls() {
 			.filter((r) => r.ticket && !r.ticket.ynDeleted)
 			.sort((a, b) => a.book - b.book);
 	}, [entries, entryTickets, statuses, paymentTypes, deposits, days, tickets]);
+}
+
+/** Home block "Trust shortfalls" (REQ-TRU-12, BR-TRU-04, MSG_GLOBAL_W01): tickets whose trust book balance is
+ *  negative, lowest first; the link opens the Balances tab on "Shortfalls only". */
+export function TrustAccountingTodayShortfalls() {
+	const rows = useTrustShortfalls();
+	const clients = useClients();
 
 	return (
 		<TodayCard
 			count={rows.length}
 			data-testid="card-trust-shortfalls"
-			href="/trust-accounting?tab=balances&shortfalls=1"
+			href={TRUST_SHORTFALLS_HREF}
+			icon={<Landmark strokeWidth={1.75} />}
 			linkLabel="Open balances"
 			title="Trust shortfalls"
 			tone={rows.length > 0 ? "danger" : "default"}
@@ -67,7 +76,11 @@ export function TrustAccountingTodayShortfalls() {
 							: client.Lastname
 						: "";
 					return (
-						<TodayLine aside={formatMoney(book)} key={ticket?.id}>
+						<TodayLine
+							aside={formatMoney(book)}
+							asideTone="danger"
+							key={ticket?.id}
+						>
 							<Mono>{ticket?.POT}</Mono> · {name}
 						</TodayLine>
 					);

@@ -4,6 +4,7 @@ import { useMemo } from "react";
 import {
 	type NumberSequence,
 	NumberSequenceCodeLabels,
+	nextSequenceNumber,
 	useNumberSequences,
 } from "@/entities/number-sequence";
 import {
@@ -19,11 +20,8 @@ interface SequenceRow extends ConfigRow {
 	seq: NumberSequence;
 }
 
-/** "Next Number" of a sequence (BR-FIRM-14); empty until a start number is entered. */
-function nextNumber(s: NumberSequence): number | undefined {
-	if (s.LastIssuedNumber !== undefined) return s.LastIssuedNumber + 1;
-	return s.StartNumber;
-}
+/** "Next Number" of a sequence (BR-FIRM-14), shared with the Firm Setup overview. */
+const nextNumber = nextSequenceNumber;
 
 const num = (n: number | undefined) => (n === undefined ? "" : String(n));
 

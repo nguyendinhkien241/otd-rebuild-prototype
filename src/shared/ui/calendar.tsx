@@ -30,10 +30,10 @@ const navButtonClass =
 	"flex size-8 items-center justify-center rounded-control text-fg-2 outline-none is-focus:outline-2 is-focus:outline-accent is-hover:bg-hover";
 
 const cellClass =
-	"flex size-9 items-center justify-center rounded-control text-body tabular-nums outline-none data-[focus-visible]:outline-2 data-[focus-visible]:outline-accent data-[hovered]:bg-hover data-[disabled]:text-fg-faint data-[outside-month]:text-fg-faint data-[unavailable]:text-fg-faint data-[unavailable]:line-through data-[selected]:bg-ink data-[selected]:text-on-ink";
+	"flex size-9 items-center justify-center rounded-control text-body tabular-nums outline-none data-[focus-visible]:outline-2 data-[focus-visible]:outline-accent data-[hovered]:bg-hover data-[disabled]:text-fg-faint data-[outside-month]:text-fg-faint data-[unavailable]:text-fg-faint data-[unavailable]:line-through data-[selected]:bg-primary data-[selected]:text-on-primary";
 
 const rangeCellClass =
-	"flex size-9 items-center justify-center text-body tabular-nums outline-none data-[focus-visible]:outline-2 data-[focus-visible]:outline-accent data-[hovered]:bg-hover data-[disabled]:text-fg-faint data-[outside-month]:text-fg-faint data-[selected]:bg-subtle data-[selection-end]:rounded-r-control data-[selection-start]:rounded-l-control data-[selection-end]:bg-ink data-[selection-start]:bg-ink data-[selection-end]:text-on-ink data-[selection-start]:text-on-ink";
+	"flex size-9 items-center justify-center text-body tabular-nums outline-none data-[focus-visible]:outline-2 data-[focus-visible]:outline-accent data-[hovered]:bg-hover data-[disabled]:text-fg-faint data-[outside-month]:text-fg-faint data-[selected]:bg-primary-bg data-[selection-end]:rounded-r-control data-[selection-start]:rounded-l-control data-[selection-end]:bg-primary data-[selection-start]:bg-primary data-[selection-end]:text-on-primary data-[selection-start]:text-on-primary";
 
 /** Calendar button inside a date group (`<id>-open`). */
 export function CalendarButton({ testId }: { testId: string }) {

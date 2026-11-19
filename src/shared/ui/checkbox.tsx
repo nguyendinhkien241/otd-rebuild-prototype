@@ -25,18 +25,18 @@ export function CheckboxBox() {
 			className={cn(
 				"rounded-badge border-line-strong bg-paper flex size-4 shrink-0 items-center justify-center border transition-colors",
 				"group-is-hover:border-line-hover",
-				"group-data-[indeterminate]:border-ink group-data-[selected]:border-ink group-data-[indeterminate]:bg-ink group-data-[selected]:bg-ink",
+				"group-data-[indeterminate]:border-primary group-data-[selected]:border-primary group-data-[indeterminate]:bg-primary group-data-[selected]:bg-primary",
 				"group-is-focus:outline-2 group-is-focus:outline-accent group-is-focus:outline-offset-2",
 				"group-data-[invalid]:border-danger",
 				"group-data-[disabled]:border-line group-data-[disabled]:bg-rail",
 			)}
 		>
 			<Check
-				className="text-on-ink hidden size-3 group-data-[indeterminate]:hidden group-data-[selected]:block"
+				className="text-on-primary hidden size-3 group-data-[indeterminate]:hidden group-data-[selected]:block"
 				strokeWidth={3}
 			/>
 			<Minus
-				className="text-on-ink hidden size-3 group-data-[indeterminate]:block"
+				className="text-on-primary hidden size-3 group-data-[indeterminate]:block"
 				strokeWidth={3}
 			/>
 		</span>

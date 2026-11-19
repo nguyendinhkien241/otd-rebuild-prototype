@@ -39,7 +39,7 @@ const base =
 
 const variants: Record<ButtonVariant, string> = {
 	primary:
-		"rounded-control bg-ink text-on-ink is-hover:bg-ink-hover is-pressed:bg-ink-pressed data-[disabled]:bg-subtle data-[disabled]:text-fg-faint",
+		"rounded-control bg-primary text-on-primary is-hover:bg-primary-hover is-pressed:bg-primary-pressed data-[disabled]:bg-subtle data-[disabled]:text-fg-faint",
 	secondary:
 		"rounded-control border border-line-strong bg-paper text-fg is-hover:border-line-hover is-hover:bg-hover data-[disabled]:border-line data-[disabled]:bg-paper data-[disabled]:text-fg-faint",
 	ghost:

@@ -1,5 +1,6 @@
 "use client";
 
+import { FileWarning, PackageCheck, Send } from "lucide-react";
 import {
 	useOverdueRows,
 	useReadyRows,
@@ -18,12 +19,14 @@ export function OverdueDisclosureToday() {
 			count={rows.length}
 			data-testid="card-disclosure-overdue"
 			href="/disclosure/overdue"
+			icon={<FileWarning strokeWidth={1.75} />}
 			linkLabel="Open overdue list"
+			subtitle="Oldest request first"
 			title="Overdue disclosure"
 			tone={rows.length > 0 ? "danger" : "default"}
 		>
 			{rows.slice(0, 5).map((r) => (
-				<TodayLine aside={`${r.days} days`} key={r.key}>
+				<TodayLine aside={`${r.days} days`} asideTone="danger" key={r.key}>
 					{`${lastName(r.client)} · ${r.ticket.POT}`}
 				</TodayLine>
 			))}
@@ -39,7 +42,9 @@ export function ReadyForPickupToday() {
 			count={rows.length}
 			data-testid="card-disclosure-ready"
 			href="/disclosure/ready"
+			icon={<PackageCheck strokeWidth={1.75} />}
 			linkLabel="Open ready list"
+			subtitle="Nearest court date first"
 			title="Ready for pickup"
 		>
 			{rows.slice(0, 5).map((r) => (
@@ -60,7 +65,9 @@ export function UnsentRequestsToday() {
 			count={rows.length}
 			data-testid="card-disclosure-unsent"
 			href="/disclosure/unsent"
+			icon={<Send strokeWidth={1.75} />}
 			linkLabel="Open unsent requests"
+			subtitle="Newest request first"
 			title="Unsent disclosure requests"
 			tone={rows.length > 0 ? "warning" : "default"}
 		>

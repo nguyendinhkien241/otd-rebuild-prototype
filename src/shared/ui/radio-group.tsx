@@ -77,7 +77,7 @@ export function Radio({ children, forceState, ...props }: RadioProps) {
 				className={cn(
 					"border-line-strong bg-paper flex size-4 shrink-0 items-center justify-center rounded-full border transition-colors",
 					"group-is-hover/radio:border-line-hover",
-					"group-data-[selected]/radio:border-ink group-data-[selected]/radio:border-[5px]",
+					"group-data-[selected]/radio:border-primary group-data-[selected]/radio:border-[5px]",
 					"group-is-focus/radio:outline-2 group-is-focus/radio:outline-accent group-is-focus/radio:outline-offset-2",
 					"group-data-[invalid]/radio:border-danger",
 					"group-data-[disabled]/radio:border-line group-data-[disabled]/radio:bg-rail",

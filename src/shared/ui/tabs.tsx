@@ -13,6 +13,7 @@ import {
 } from "react-aria-components";
 import { cn } from "@/shared/lib/cn";
 import { Card, useCard } from "./card";
+import { CountChip, type CountTone } from "./count-chip";
 
 export interface TabsProps extends Omit<RACTabsProps, "className" | "style"> {
 	/** "card": the whole block (tab list on top, hairline under it, panels below) sits in one flush Card;
@@ -56,21 +57,34 @@ export function TabList<T extends object>({
 export const tabClass = cn(
 	"group text-body text-fg-muted relative -mb-px flex h-10 cursor-default items-center gap-2 border-b-2 border-transparent font-medium transition-colors outline-none",
 	"is-hover:text-fg",
-	"data-[selected]:border-accent data-[selected]:text-fg",
+	"data-[selected]:border-primary data-[selected]:text-fg",
 	"is-focus:outline-2 is-focus:outline-accent is-focus:-outline-offset-2",
 	"data-[disabled]:text-fg-faint",
 );
 
-/** Count chip of a tab: visible, outside the accessible name (aria-hidden), linked as the description. */
-export function TabCount({ id, count }: { id: string; count: number }) {
+/** Count chip of a tab: visible, outside the accessible name (aria-hidden), linked as the description.
+ *  The tint follows the level (`tone`); a neutral count of the selected tab turns brand green. */
+export function TabCount({
+	id,
+	count,
+	tone = "neutral",
+}: {
+	id: string;
+	count: number;
+	tone?: CountTone;
+}) {
 	return (
-		<span
-			aria-hidden="true"
-			className="rounded-badge bg-subtle text-caption text-fg-muted group-data-[selected]:text-fg px-1.5 font-medium tabular-nums"
+		<CountChip
+			aria-hidden
+			className={
+				tone === "neutral"
+					? "group-data-[selected]:bg-primary-bg group-data-[selected]:text-primary-fg"
+					: undefined
+			}
+			count={count}
 			id={id}
-		>
-			{count}
-		</span>
+			tone={tone}
+		/>
 	);
 }
 
@@ -80,12 +94,20 @@ export interface TabProps
 	children: ReactNode;
 	/** Shown after the label; never part of the tab name. */
 	count?: number;
+	/** Level of the count (default neutral). */
+	countTone?: CountTone;
 	forceState?: "hover" | "focus";
 	"data-testid": string;
 }
 
-/** Underline tab. Selected: ink label and a 2px cobalt rule. */
-export function Tab({ children, count, forceState, ...props }: TabProps) {
+/** Underline tab. Selected: ink label and a 2px brand green rule. */
+export function Tab({
+	children,
+	count,
+	countTone,
+	forceState,
+	...props
+}: TabProps) {
 	const countId = useId();
 	return (
 		<RACTab
@@ -95,7 +117,9 @@ export function Tab({ children, count, forceState, ...props }: TabProps) {
 			data-force={forceState}
 		>
 			{children}
-			{count === undefined ? null : <TabCount count={count} id={countId} />}
+			{count === undefined ? null : (
+				<TabCount count={count} id={countId} tone={countTone} />
+			)}
 		</RACTab>
 	);
 }
