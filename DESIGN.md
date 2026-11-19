@@ -236,3 +236,4 @@ Lưu ý cho builder:
 <!-- FOUNDATION-CONFIRMED: 2026-11-18 người dùng (sau đợt 3 plan 3: DataTable Column.headerWrap) @96416b5 -->
 <!-- FOUNDATION-CONFIRMED: 2026-11-18 người dùng (sau review cuối plan 3: locale en-US, tiêu đề tab theo trang, sidebar) @cca48ec -->
 <!-- FOUNDATION-CONFIRMED: 2026-11-19 người dùng (khảo sát lại v5: trộn A + Today C + Firm Setup B) @a897453 -->
+<!-- FOUNDATION-CONFIRMED: 2026-11-19 người dùng (sau mắt mới v5: NavLink không đậm, SummaryStrip icon/tone/valueKind, FormPage đủ bề rộng) @064bd3a -->
